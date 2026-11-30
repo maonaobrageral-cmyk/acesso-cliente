@@ -109,19 +109,19 @@
       object-position: center !important;
     }
 
-    /* Trava física de tamanho para o avatar do cabeçalho interno do catálogo */
-    .avatar-header-fixo {
-      width: 44px !important;
-      height: 44px !important;
-      min-width: 44px !important;
-      min-height: 44px !important;
-      max-width: 44px !important;
-      max-height: 44px !important;
+    /* Trava física de tamanho para a foto oficial no cabeçalho congelado */
+    .avatar-cabecalho-fixo {
+      width: 46px !important;
+      height: 46px !important;
+      min-width: 46px !important;
+      min-height: 46px !important;
+      max-width: 46px !important;
+      max-height: 46px !important;
       overflow: hidden !important;
       flex-shrink: 0 !important;
     }
 
-    .avatar-header-fixo img {
+    .avatar-cabecalho-fixo img {
       width: 100% !important;
       height: 100% !important;
       max-width: 100% !important;
@@ -157,101 +157,47 @@
 <body class="bg-white text-slate-800 font-sans antialiased selection:bg-brandOrange selection:text-white">
 
   <!-- =====================================================================
-       TOPO FIXO INTERNO (OCULTO NA TELA INICIAL; EXIBIDO SOMENTE NO CATÁLOGO)
-       1. Cabeçalho Limpo: Foto de Perfil + Marcondes Mão na Obra + Data e Hora
-       2. Faixa de Aviso de Mão de Obra
-       3. Barra abaixo do cabeçalho em linha única: Busca (com Sair embutido) + Agendamentos
+       TOPO CONGELADO INTERNO (OCULTO NA TELA INICIAL; EXIBIDO SOMENTE NO CATÁLOGO)
+       1. Cabeçalho Congelado: Foto Oficial da Empresa + Nome + Data e Hora
+       2. Faixa de Aviso de Mão de Obra logo abaixo do Cabeçalho
+       (A página inteira rola por detrás deste bloco fixo no topo)
        ===================================================================== -->
-  <div id="topo-fixo-principal" class="hidden sticky top-0 z-40 shadow-md w-full max-w-full">
+  <div id="topo-fixo-principal" class="hidden fixed top-0 inset-x-0 z-40 shadow-md w-full max-w-full bg-navy">
     <header class="bg-gradient-to-r from-navy via-navy to-navy-royal text-white">
-      <div class="max-w-7xl mx-auto px-3 py-2.5 sm:px-6 sm:py-3.5">
-        <div class="flex items-center gap-3 min-w-0">
-          <div id="container-foto-perfil" data-acao="clique-avatar-diagnostico" class="avatar-header-fixo rounded-2xl bg-brandOrange flex items-center justify-center shadow-md ring-2 ring-white/30 relative cursor-pointer">
-            <img
-              id="img-foto-perfil"
-              src=""
-              alt="Foto de Perfil Marcondes Mão na Obra"
-              referrerpolicy="no-referrer"
-              class="hidden"
-            />
-            <svg id="svg-logo-padrao" class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z" />
-            </svg>
-          </div>
+      <div class="max-w-7xl mx-auto px-3.5 py-2.5 sm:px-6 sm:py-3 flex items-center gap-3">
+        <!-- Foto Oficial da Empresa no Cabeçalho -->
+        <div id="container-foto-perfil" data-acao="clique-avatar-diagnostico" class="avatar-cabecalho-fixo rounded-2xl bg-brandOrange text-white flex items-center justify-center shadow-sm ring-2 ring-white/30 relative cursor-pointer">
+          <img
+            id="img-foto-cabecalho"
+            src=""
+            alt="Marcondes Mão na Obra"
+            referrerpolicy="no-referrer"
+            class="hidden"
+          />
+          <svg id="svg-foto-cabecalho" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z" />
+          </svg>
+        </div>
 
-          <div class="min-w-0 flex-1">
-            <h1 class="text-[15px] sm:text-xl font-extrabold tracking-tight leading-snug whitespace-nowrap truncate">
-              Marcondes Mão na Obra
-            </h1>
-            <p id="cabecalho-data-hora" class="text-[10.5px] sm:text-xs text-blue-100 font-semibold mt-0.5 leading-snug whitespace-nowrap truncate">
-              Carregando data e hora...
-            </p>
-          </div>
+        <div id="cabecalho-titulo-trigger" data-acao="clique-titulo-diagnostico" class="min-w-0 flex-1 cursor-pointer select-none">
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-snug whitespace-nowrap truncate">
+            Marcondes Mão na Obra
+          </h1>
+          <p id="cabecalho-data-hora" class="text-[11px] sm:text-xs text-blue-100 font-semibold mt-0.5 leading-snug whitespace-nowrap truncate">
+            Carregando data e hora...
+          </p>
         </div>
       </div>
     </header>
 
     <!-- Faixa de Alerta Fixa ABAIXO do Cabeçalho -->
     <div class="bg-amber-400 text-slate-950 border-b border-amber-500/70">
-      <div class="max-w-7xl mx-auto px-3 py-1.5 sm:px-6 sm:py-2">
+      <div class="max-w-7xl mx-auto px-3.5 py-1.5 sm:px-6 sm:py-2">
         <p class="text-[10.5px] sm:text-xs font-semibold leading-snug text-left">
           ⚠️ <strong class="font-extrabold">AVISO:</strong> Valores apenas de
           <strong class="font-extrabold underline decoration-slate-900/70">MÃO DE OBRA</strong>.
           Materiais e peças são por conta do cliente.
         </p>
-      </div>
-    </div>
-
-    <!-- Barra abaixo do cabeçalho em linha única: Busca (com Sair embutido) + Agendamentos -->
-    <div id="barra-acoes-topo" class="hidden bg-navy-dark/95 text-white border-b border-white/10">
-      <div class="max-w-7xl mx-auto px-2.5 py-2 sm:px-6 flex items-center gap-2 flex-nowrap">
-        <div id="box-busca-topo" class="flex-1 min-w-0">
-          <div class="relative flex items-center">
-            <span class="absolute inset-y-0 left-2.5 flex items-center pointer-events-none text-slate-400">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </span>
-            <input
-              id="campo-busca"
-              type="text"
-              maxlength="80"
-              placeholder="Buscar serviço..."
-              class="w-full min-w-0 pl-8 pr-[76px] sm:pr-[88px] py-2 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brandOrange shadow-inner"
-            />
-            <!-- Botões Embutidos Dentro da Caixinha de Busca (Limpar + Sair) -->
-            <div class="absolute inset-y-1 right-1 flex items-center gap-1">
-              <button
-                id="btn-limpar-busca"
-                type="button"
-                data-acao="limpar-busca"
-                aria-label="Limpar busca"
-                class="hidden px-1.5 h-full rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center transition"
-              >
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-              <button
-                id="btn-trocar-usuario-topo"
-                type="button"
-                data-acao="sair-conta"
-                title="Sair do cadastro atual"
-                class="px-2 sm:px-2.5 h-full rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[10.5px] sm:text-xs font-extrabold flex items-center justify-center gap-1 shadow-2xs transition active:scale-95 shrink-0 whitespace-nowrap"
-              >
-                <span>Sair</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          data-acao="abrir-central"
-          class="inline-flex items-center justify-center gap-1 px-2.5 py-2 sm:px-3.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-[10.5px] sm:text-xs font-bold shadow-xs transition active:scale-95 shrink-0 whitespace-nowrap"
-        >
-          <span>📅 Agendamentos</span>
-        </button>
       </div>
     </div>
   </div>
@@ -266,7 +212,7 @@
   <section id="tela-entrada-cliente" class="h-[100dvh] w-full bg-white flex flex-col overflow-hidden relative">
     <!-- PASSO A: CARTÕES FIXOS NO TOPO + ÁREA DE TEXTO ROLANDO ATRÁS DELES -->
     <div id="entrada-escolha-inicial" class="relative h-full w-full overflow-hidden">
-      <!-- Bloco Fixo no Topo: mais para cima, mas com respiro confortável (pt-3.5 sm:pt-5) e z-30 totalmente opaco -->
+      <!-- Bloco Fixo no Topo -->
       <div
         id="container-botoes-cliente-fixos"
         class="fixed top-0 inset-x-0 z-30 bg-white pt-3.5 pb-3.5 px-3.5 sm:pt-5 sm:pb-4 sm:px-6 border-b border-slate-200/90 shadow-[0_12px_28px_-8px_rgba(10,36,99,0.14)]"
@@ -340,7 +286,6 @@
 
       <!-- ===============================================================
            ÁREA COM BARRA DE ROLAGEM QUE ROLA POR TRÁS DOS DOIS CARTÕES FIXOS
-           (Sem caixa de fundo cinza — diretamente na página inteira branca)
            =============================================================== -->
       <div
         id="bloco-orientacao-entrada"
@@ -674,9 +619,9 @@
   </section>
 
   <!-- =====================================================================
-       ÁREA PRINCIPAL DO CATÁLOGO (3 NÍVEIS LIMPOS — SEM EXIBIR ID AO CLIENTE)
+       ÁREA PRINCIPAL DO CATÁLOGO (3 NÍVEIS LIMPOS — ROLA POR TRÁS DO TOPO FIXO)
        ===================================================================== -->
-  <main id="area-principal-catalogo" class="hidden max-w-5xl mx-auto px-3 pt-4 pb-64 md:pb-36 sm:px-6 sm:pt-5 space-y-4">
+  <main id="area-principal-catalogo" class="hidden relative z-10 max-w-5xl mx-auto px-3 pb-80 md:pb-48 sm:px-6 space-y-4" style="padding-top: 112px;">
     <!-- Faixa Compacta do Cliente Conectado (Nome Completo Abaixo do Texto) -->
     <div id="faixa-cliente-conectado" class="bg-white border border-slate-200/90 rounded-2xl px-3.5 py-2.5 flex items-start gap-2.5 shadow-2xs">
       <span class="w-2.5 h-2.5 rounded-full bg-brandGreen shrink-0 mt-1"></span>
@@ -722,9 +667,65 @@
   </main>
 
   <!-- =====================================================================
-       RODAPÉ FIXO RESPONSIVO DO CATÁLOGO (COM BOTÃO VOLTAR EMBUTIDO NO BOTÃO PRINCIPAL)
+       RODAPÉ FIXO RESPONSIVO DO CATÁLOGO
+       1. Barra de Funções: Busca (com Limpar e Sair embutidos) + Agendamentos
+       2. Resumo do Carrinho + Total Mão de Obra + Botão Principal (com Voltar embutido)
        ===================================================================== -->
-  <footer id="footer-principal" class="hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t-2 border-slate-200 shadow-[0_-10px_25px_-5px_rgba(10,36,99,0.14)]">
+  <footer id="footer-principal" class="hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t-2 border-slate-200 shadow-[0_-10px_25px_-5px_rgba(10,36,99,0.16)]">
+    <!-- Barra de Funções no Rodapé: Busca (com Sair embutido) + Agendamentos -->
+    <div id="barra-acoes-rodape" class="bg-navy-dark text-white border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-2.5 py-2 sm:px-6 flex items-center gap-2 flex-nowrap">
+        <div id="box-busca-rodape" class="flex-1 min-w-0">
+          <div class="relative flex items-center">
+            <span class="absolute inset-y-0 left-2.5 flex items-center pointer-events-none text-slate-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </span>
+            <input
+              id="campo-busca"
+              type="text"
+              maxlength="80"
+              placeholder="Buscar serviço..."
+              class="w-full min-w-0 pl-8 pr-[76px] sm:pr-[88px] py-2 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brandOrange shadow-inner"
+            />
+            <!-- Botões Embutidos Dentro da Caixinha de Busca (Limpar + Sair) -->
+            <div class="absolute inset-y-1 right-1 flex items-center gap-1">
+              <button
+                id="btn-limpar-busca"
+                type="button"
+                data-acao="limpar-busca"
+                aria-label="Limpar busca"
+                class="hidden px-1.5 h-full rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center transition"
+              >
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+              <button
+                id="btn-trocar-usuario-rodape"
+                type="button"
+                data-acao="sair-conta"
+                title="Sair do cadastro atual"
+                class="px-2 sm:px-2.5 h-full rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[10.5px] sm:text-xs font-extrabold flex items-center justify-center gap-1 shadow-2xs transition active:scale-95 shrink-0 whitespace-nowrap"
+              >
+                <span>Sair</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          data-acao="abrir-central"
+          class="inline-flex items-center justify-center gap-1 px-2.5 py-2 sm:px-3.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-[10.5px] sm:text-xs font-bold shadow-xs transition active:scale-95 shrink-0 whitespace-nowrap"
+        >
+          <span>📅 Agendamentos</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra Inferior de Resumo do Orçamento + Botão Revisar e Agendar -->
     <div class="max-w-7xl mx-auto px-3 py-2.5 sm:py-3 sm:px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-4">
       <div class="flex flex-col md:flex-row md:items-center gap-1.5 md:gap-4 w-full md:w-auto min-w-0">
         <div id="rodape-resumo-contratados" class="w-full md:w-auto min-w-0">
@@ -897,7 +898,7 @@
 
       <div id="corpo-modal-agendamento" class="p-3.5 sm:p-5 overflow-y-auto space-y-4 flex-1">
         <div id="form-agendamento-wrapper" class="space-y-4">
-          <!-- Chip Compacto com os Dados Já Identificados do Cliente (Nome Completo, Telefone e E-mail Empilhados) -->
+          <!-- Chip Compacto com os Dados Já Identificados do Cliente -->
           <div id="chip-dados-cliente-agend" class="bg-blue-50 border border-blue-200 rounded-2xl p-3 space-y-1">
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-navy-royal block whitespace-nowrap">
               ✅ Cliente Identificado
@@ -1506,7 +1507,7 @@
        ===================================================================== -->
   <div
     id="toast-feedback"
-    class="pointer-events-none fixed top-28 left-3 right-3 sm:left-auto sm:right-4 sm:max-w-md z-50 transform -translate-y-4 opacity-0 transition-all duration-300"
+    class="pointer-events-none fixed top-24 left-3 right-3 sm:left-auto sm:right-4 sm:max-w-md z-50 transform -translate-y-4 opacity-0 transition-all duration-300"
   >
     <div class="bg-navy text-white px-4 py-3 rounded-2xl shadow-xl border border-blue-400/30 flex items-start sm:items-center gap-2.5 text-xs sm:text-sm font-semibold">
       <span class="w-2.5 h-2.5 rounded-full bg-brandOrange shrink-0 mt-1 sm:mt-0"></span>
@@ -1516,7 +1517,7 @@
 
   <!-- =====================================================================
        JAVASCRIPT COMPLETO: VÍNCULO COM A PLANILHA OFICIAL, REGRA ZERO ABREVIAÇÕES,
-       NUMERAÇÃO DINÂMICA POR TIPO DE ENDEREÇO, PROTOCOLOS (Q-, G-, T-),
+       ZERO DUPLICAÇÕES, CONVERSÃO DE DATAS/HORÁRIOS DA PLANILHA,
        DELEGAÇÃO CENTRAL POR ATRIBUTO FIXO (data-acao) E SINCRONIZAÇÃO HÍBRIDA
        ===================================================================== -->
   <script>
@@ -1543,11 +1544,11 @@
       endpointFallback: 'https://script.google.com/macros/s/AKfycbzHqv716oRapGr-nUopRS2qWzVRMalbBkaOzBZ38H1ytNhF49gFFRqyxZpiJ5chNjw6Qw/exec',
     };
 
-    const CHAVE_CACHE_LOCAL = 'mao_na_obra_catalogo_realtime_v27';
-    const CHAVE_CLIENTE_SESSAO = 'mao_na_obra_cliente_conectado_v27';
-    const CHAVE_BANCO_CLIENTES_LOCAL = 'mao_na_obra_clientes_db_v27';
-    const CHAVE_BANCO_AGENDAMENTOS_LOCAL = 'mao_na_obra_agendamentos_db_v27';
-    const CHAVE_CUSTOM_EXEC = 'mao_na_obra_custom_exec_url_v27';
+    const CHAVE_CACHE_LOCAL = 'mao_na_obra_catalogo_realtime_v29';
+    const CHAVE_CLIENTE_SESSAO = 'mao_na_obra_cliente_conectado_v29';
+    const CHAVE_BANCO_CLIENTES_LOCAL = 'mao_na_obra_clientes_db_v29';
+    const CHAVE_BANCO_AGENDAMENTOS_LOCAL = 'mao_na_obra_agendamentos_db_v29';
+    const CHAVE_CUSTOM_EXEC = 'mao_na_obra_custom_exec_url_v29';
 
     // Grade Oficial de Horários de Atendimento (9 horários por dia, intervalo às 12:00)
     const HORARIOS_PERMITIDOS_AGENDA = ['08:00', '09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
@@ -1559,6 +1560,16 @@
       HISTORICO: 'T-',
     };
     const TAXA_ORCAMENTO_VISITA = 100.00;
+
+    const DIAS_SEMANA_POR_EXTENSO = [
+      'Domingo',
+      'Segunda-feira',
+      'Terça-feira',
+      'Quarta-feira',
+      'Quinta-feira',
+      'Sexta-feira',
+      'Sábado',
+    ];
 
     /**
      * =========================================================================
@@ -2517,8 +2528,7 @@
     /**
      * =========================================================================
      * AJUSTE DINÂMICO DE ESPAÇAMENTO PARA OS CARTÕES FIXOS DA TELA INICIAL
-     * (Garante que o texto de orientação comece logo abaixo dos 2 cartões fixos
-     *  e role suavemente por trás deles sem sobreposição inicial)
+     * E PARA O CABEÇALHO CONGELADO DO CATÁLOGO
      * =========================================================================
      */
     function ajustarEspacoTopoCartoesFixos() {
@@ -2529,6 +2539,16 @@
       if (alturaFixa > 0) {
         const alturaSegura = Math.min(alturaFixa, 340);
         areaRolavel.style.paddingTop = `${alturaSegura + 16}px`;
+      }
+    }
+
+    function ajustarEspacoTopoCatalogo() {
+      const topoFixo = document.getElementById('topo-fixo-principal');
+      const areaCatalogo = document.getElementById('area-principal-catalogo');
+      if (!topoFixo || !areaCatalogo || topoFixo.classList.contains('hidden')) return;
+      const alturaTopo = topoFixo.offsetHeight;
+      if (alturaTopo > 0) {
+        areaCatalogo.style.paddingTop = `${alturaTopo + 14}px`;
       }
     }
 
@@ -2590,7 +2610,8 @@
 
     /**
      * =========================================================================
-     * UTILITÁRIOS DE FORMATAÇÃO, MÁSCARAS E FERIADOS NACIONAIS
+     * UTILITÁRIOS DE FORMATAÇÃO, CONVERSÃO DE DATAS/HORÁRIOS DA PLANILHA,
+     * MÁSCARAS E FERIADOS NACIONAIS
      * =========================================================================
      */
     function formatarMoeda(valor) {
@@ -2641,195 +2662,173 @@
     }
 
     /**
-     * Converte valores de Data vindos do Google Sheets / GViz (ex.: "Date(2026,11,7)",
-     * "07/12/2026", "2026-12-07T03:00:00.000Z" ou "2026-12-07") para ISO "YYYY-MM-DD".
+     * Converte qualquer formato de data (ISO "2026-12-07", BR "07/12/2026",
+     * ou objeto Google Sheets "Date(2026,11,7)") para ISO "YYYY-MM-DD"
      */
-    function normalizarDataPlanilhaParaIso(valorBruto, valorFormatado = '') {
-      const fmt = String(valorFormatado || '').trim();
-      const matchFmtBr = fmt.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
-      if (matchFmtBr) {
-        return `${matchFmtBr[3]}-${matchFmtBr[2]}-${matchFmtBr[1]}`;
+    function converterValorDataPlanilha(valor) {
+      const s = String(valor || '').trim();
+      if (!s) return '';
+
+      // Formato Google Visualization: Date(2026,11,7) ou Date(2026, 11, 7, 0, 0, 0) (mês 0-indexado!)
+      const matchGviz = s.match(/^Date\(\s*(\d{4})\s*,\s*(\d{1,2})\s*,\s*(\d{1,2})/i);
+      if (matchGviz) {
+        const ano = Number(matchGviz[1]);
+        const mes = Number(matchGviz[2]) + 1;
+        const dia = Number(matchGviz[3]);
+        if (ano > 1950) {
+          return `${String(ano).padStart(4, '0')}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+        }
       }
 
-      const raw = String(valorBruto || '').trim();
-      if (!raw) return '';
-
-      const matchIso = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      // Formato ISO: 2026-12-07 ou 2026-12-07T00:00:00.000Z
+      const matchIso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
       if (matchIso) {
         return `${matchIso[1]}-${matchIso[2]}-${matchIso[3]}`;
       }
 
-      const matchBr = raw.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+      // Formato BR: 07/12/2026
+      const matchBr = s.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
       if (matchBr) {
         return `${matchBr[3]}-${matchBr[2]}-${matchBr[1]}`;
       }
 
-      // Formato GViz: Date(2026,11,7) onde o mês é base 0 (0=Janeiro ... 11=Dezembro)
-      const matchGviz = raw.match(/Date\(\s*(\d{4})\s*,\s*(\d{1,2})\s*,\s*(\d{1,2})/i);
-      if (matchGviz) {
-        const ano = matchGviz[1];
-        const mes = String(Number(matchGviz[2]) + 1).padStart(2, '0');
-        const dia = String(Number(matchGviz[3])).padStart(2, '0');
-        return `${ano}-${mes}-${dia}`;
-      }
-
-      return raw;
+      return s;
     }
 
     /**
-     * Converte valores de Horário vindos do Google Sheets / GViz (ex.: "Date(1899,11,30,9,0,0)",
-     * "09:00:00", "9:00" ou "09:00") para o padrão "HH:MM".
+     * Converte qualquer formato de horário (ex: "09:00", "09:00:00",
+     * ou Google Sheets "Date(1899,11,30,9,0,0)") para "HH:MM"
      */
-    function normalizarHorarioPlanilha(valorBruto, valorFormatado = '') {
-      const fmt = String(valorFormatado || '').trim();
-      const matchFmtHora = fmt.match(/^(\d{1,2}):(\d{2})/);
-      if (matchFmtHora) {
-        return `${String(Number(matchFmtHora[1])).padStart(2, '0')}:${matchFmtHora[2]}`;
-      }
+    function converterValorHorarioPlanilha(valor) {
+      const s = String(valor || '').trim();
+      if (!s) return '';
 
-      const raw = String(valorBruto || '').trim();
-      if (!raw) return '';
-
-      // Formato GViz de hora: Date(1899,11,30,9,0,0)
-      const matchGvizHora = raw.match(/Date\(\s*\d{4}\s*,\s*\d{1,2}\s*,\s*\d{1,2}\s*,\s*(\d{1,2})\s*,\s*(\d{1,2})/i);
+      // Formato Google Visualization para Hora: Date(1899,11,30,9,0,0)
+      const matchGvizHora = s.match(/^Date\(\s*\d{4}\s*,\s*\d{1,2}\s*,\s*\d{1,2}\s*,\s*(\d{1,2})\s*,\s*(\d{1,2})/i);
       if (matchGvizHora) {
-        const hh = String(Number(matchGvizHora[1])).padStart(2, '0');
-        const mm = String(Number(matchGvizHora[2])).padStart(2, '0');
+        const hh = String(matchGvizHora[1]).padStart(2, '0');
+        const mm = String(matchGvizHora[2]).padStart(2, '0');
         return `${hh}:${mm}`;
       }
 
-      const matchHora = raw.match(/(\d{1,2}):(\d{2})/);
+      // Formato HH:MM ou HH:MM:SS
+      const matchHora = s.match(/(\d{1,2}):(\d{2})/);
       if (matchHora) {
-        return `${String(Number(matchHora[1])).padStart(2, '0')}:${matchHora[2]}`;
+        return `${String(matchHora[1]).padStart(2, '0')}:${matchHora[2]}`;
       }
 
-      return raw;
+      return s;
     }
 
-    function formatarDataBr(dataIso) {
-      const iso = normalizarDataPlanilhaParaIso(dataIso);
+    function formatarDataBr(dataBruta) {
+      const iso = converterValorDataPlanilha(dataBruta);
       const p = String(iso || '').split('-');
-      if (p.length === 3) return `${p[2]}/${p[1]}/${p[0]}`;
-      return iso;
-    }
-
-    function formatarDataBrDetalhada(dataIso) {
-      const iso = normalizarDataPlanilhaParaIso(dataIso);
-      const p = String(iso || '').split('-');
-      if (p.length !== 3) return iso;
-      const dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
-      const diasSemana = [
-        'Domingo',
-        'Segunda-feira',
-        'Terça-feira',
-        'Quarta-feira',
-        'Quinta-feira',
-        'Sexta-feira',
-        'Sábado',
-      ];
-      const diaSemana = !isNaN(dt.getTime()) ? ` (${diasSemana[dt.getDay()]})` : '';
-      return `${p[2]}/${p[1]}/${p[0]}${diaSemana}`;
+      if (p.length === 3 && p[0].length === 4) {
+        return `${p[2]}/${p[1]}/${p[0]}`;
+      }
+      return iso || String(dataBruta || '');
     }
 
     /**
-     * Infere o valor exato da mão de obra a partir do catálogo oficial
-     * caso a coluna de valor da planilha esteja vazia ou deslocada.
+     * Formata a data com o dia da semana por extenso (ex: "07/12/2026 (Segunda-feira)")
      */
-    function inferirValorServicoDoCatalogo(descricaoServico) {
-      const descNorm = normalizarTexto(descricaoServico);
-      if (!descNorm) return '';
-
-      const matchQtd = descNorm.match(/quantidade:\s*(\d+)/) || descNorm.match(/\((\d+)\s*(unidade|metro|ponto)/);
-      const qtd = matchQtd ? Math.max(1, Number(matchQtd[1])) : 1;
-
-      for (const srv of state.servicos || []) {
-        const tituloNorm = normalizarTexto(srv.titulo);
-        if (tituloNorm && descNorm.includes(tituloNorm)) {
-          for (const op of srv.etapa1 || []) {
-            const opNorm = normalizarTexto(op.label);
-            if (opNorm && descNorm.includes(opNorm)) {
-              if (op.orcamento) {
-                return 'Sob Orçamento (Taxa de visita técnica: R$ 100,00)';
-              }
-              return formatarMoeda((Number(op.valor) || 0) * qtd);
-            }
-          }
-        }
+    function formatarDataBrDetalhada(dataBruta) {
+      const iso = converterValorDataPlanilha(dataBruta);
+      const p = String(iso || '').split('-');
+      if (p.length === 3 && p[0].length === 4) {
+        const ano = parseInt(p[0], 10);
+        const mes = parseInt(p[1], 10);
+        const dia = parseInt(p[2], 10);
+        const dt = new Date(ano, mes - 1, dia);
+        const diaSemana = !isNaN(dt.getTime()) ? DIAS_SEMANA_POR_EXTENSO[dt.getDay()] : '';
+        return diaSemana ? `${p[2]}/${p[1]}/${p[0]} (${diaSemana})` : `${p[2]}/${p[1]}/${p[0]}`;
       }
-      return '';
+      return formatarDataBr(dataBruta);
     }
 
     /**
-     * Normaliza e corrige qualquer registro de agendamento (vindo da Planilha Google,
-     * do Apps Script ou do cache local), garantindo que Data, Horário, Status,
-     * Serviço, Endereço e Valor fiquem nos campos exatos e sem abreviações.
+     * Normaliza qualquer registro de agendamento (vindo do Apps Script, da Planilha Google
+     * ou do armazenamento local), garantindo que protocolo, data, horário, serviço,
+     * endereço, valor e status estejam sempre nos campos corretos e legíveis.
      */
-    function normalizarRegistroAgendamento(ag) {
-      const item = Object.assign({}, ag || {});
-      let protocolo = String(item.protocolo || '').trim();
-      let servicos = String(item.servicos || '').trim();
-      let data = String(item.data || '').trim();
-      let horario = String(item.horario || '').trim();
-      let endereco = String(item.endereco || '').trim();
-      let valorTotal = String(item.valorTotal || '').trim();
-      let status = String(item.status || 'Agendado').trim();
+    function normalizarRegistroAgendamento(agBruto) {
+      const ag = { ...(agBruto || {}) };
 
-      const ehHoraRaw = (v) =>
-        /^Date\(\s*\d{4}\s*,\s*\d{1,2}\s*,\s*\d{1,2}\s*,\s*\d{1,2}/i.test(v) ||
-        /^\d{1,2}:\d{2}(:\d{2})?$/.test(v);
-      const ehDataRaw = (v) =>
-        /^Date\(\s*\d{4}\s*,\s*\d{1,2}\s*,\s*\d{1,2}\s*\)$/i.test(v) ||
-        /^\d{2}\/\d{2}\/\d{4}$/.test(v) ||
-        /^\d{4}-\d{2}-\d{2}/.test(v);
-      const ehStatusRaw = (v) =>
-        /^(agendado|reagendado|concluido|cancelado|pendente|em andamento)/i.test(normalizarTexto(v));
-      const ehValorRaw = (v) =>
-        /^R\$\s*\d/i.test(v) ||
-        /sob\s+or[çc]amento/i.test(v) ||
-        /conforme\s+tabela/i.test(v);
+      const protocolo = String(ag.protocolo || '').trim();
+      let dataIso = converterValorDataPlanilha(ag.data);
+      let horarioFmt = converterValorHorarioPlanilha(ag.horario);
+      let servicosFmt = String(ag.servicos || '').trim();
+      let valorFmt = String(ag.valorTotal || '').trim();
+      let statusFmt = String(ag.status || 'Agendado').trim();
+      const enderecoFmt = normalizarEnderecoTextoCompleto(ag.endereco || '');
 
-      // Detecta e corrige deslocamento de colunas caso algum registro legado venha trocado
-      if (ehDataRaw(servicos)) {
-        const possData = servicos;
-        const possHora = ehHoraRaw(data) ? data : horario;
-        const possStatus = ehStatusRaw(horario) ? horario : status;
-        const possServicos = !ehValorRaw(valorTotal) && valorTotal.length > 3 ? valorTotal : '';
+      // Corrige caso algum campo tenha vindo deslocado entre data, horário, serviço e valor
+      const candidatos = [ag.servicos, ag.data, ag.horario, ag.valorTotal, ag.status]
+        .map(v => String(v || '').trim())
+        .filter(Boolean);
 
-        data = possData;
-        horario = possHora;
-        status = possStatus;
-        servicos = possServicos || 'Serviço Técnico Especializado';
-        valorTotal = inferirValorServicoDoCatalogo(servicos) || 'Conforme tabela de mão de obra';
-      } else {
-        if (ehHoraRaw(data) && ehStatusRaw(horario)) {
-          status = horario;
-          horario = data;
+      candidatos.forEach(val => {
+        // Se for Date(1899,...) ou HH:MM, é horário
+        if (/^Date\(\s*1899\b/i.test(val) || /^\d{1,2}:\d{2}(:\d{2})?$/.test(val)) {
+          horarioFmt = converterValorHorarioPlanilha(val);
+          return;
         }
-        if (valorTotal && !ehValorRaw(valorTotal) && valorTotal.length > 5 && (!servicos || ehDataRaw(servicos))) {
-          servicos = valorTotal;
-          valorTotal = inferirValorServicoDoCatalogo(servicos) || 'Conforme tabela de mão de obra';
+        // Se for Date(202x,...) ou YYYY-MM-DD ou DD/MM/YYYY, é data
+        if (/^Date\(\s*20\d{2}\b/i.test(val) || /^20\d{2}-\d{2}-\d{2}/.test(val) || /^\d{2}\/\d{2}\/20\d{2}/.test(val)) {
+          dataIso = converterValorDataPlanilha(val);
+          return;
         }
+        // Se for status conhecido
+        const vNorm = normalizarTexto(val);
+        if (['agendado', 'reagendado', 'concluido', 'cancelado', 'cancelado pelo cliente', 'pendente'].includes(vNorm)) {
+          statusFmt = val;
+          return;
+        }
+        // Se for valor monetário
+        if (/^R\$\s*[\d.,]+/i.test(val) || /^sob\s+or[çc]amento/i.test(val)) {
+          valorFmt = val;
+          return;
+        }
+      });
+
+      // Se servicosFmt ficou com uma data ou vazio, procura o texto descritivo real do serviço
+      if (!servicosFmt || /^Date\(/i.test(servicosFmt) || /^20\d{2}-\d{2}-\d{2}/.test(servicosFmt)) {
+        const descReal = candidatos.find(val =>
+          !/^Date\(/i.test(val) &&
+          !/^20\d{2}-\d{2}-\d{2}/.test(val) &&
+          !/^\d{2}\/\d{2}\/20\d{2}/.test(val) &&
+          !/^\d{1,2}:\d{2}/.test(val) &&
+          !/^R\$\s*[\d.,]+/i.test(val) &&
+          !['agendado', 'reagendado', 'concluido', 'cancelado', 'cancelado pelo cliente', 'pendente'].includes(normalizarTexto(val))
+        );
+        if (descReal) servicosFmt = descReal;
       }
 
-      const servicoExpandido = expandirDescricaoServicoDetalhada(servicos || 'Serviço Técnico Especializado');
-      if (!valorTotal || !ehValorRaw(valorTotal)) {
-        valorTotal = inferirValorServicoDoCatalogo(servicoExpandido) || 'Conforme tabela de mão de obra';
+      // Se valorFmt ficou com o nome do serviço (sem R$), ajusta para valor claro
+      if (valorFmt && !/^R\$/i.test(valorFmt) && !/or[çc]amento/i.test(valorFmt)) {
+        if (!servicosFmt || servicosFmt === valorFmt) {
+          servicosFmt = valorFmt;
+        }
+        valorFmt = 'Conforme tabela de mão de obra';
       }
 
-      const dataIso = normalizarDataPlanilhaParaIso(data);
-      const horarioFmt = normalizarHorarioPlanilha(horario);
-      const stNorm = normalizarTexto(status);
+      const stNorm = normalizarTexto(statusFmt);
+      const ativo = typeof ag.ativo === 'boolean'
+        ? ag.ativo
+        : (!stNorm.includes('cancelad') && stNorm !== 'concluido');
 
       return {
-        ...item,
+        ...ag,
         protocolo,
-        servicos: servicoExpandido,
-        data: dataIso,
-        horario: horarioFmt,
-        endereco: endereco ? normalizarEnderecoTextoCompleto(endereco) : '',
-        valorTotal: valorTotal,
-        status: status || 'Agendado',
-        ativo: !stNorm.includes('cancelad') && stNorm !== 'concluido',
+        servicos: expandirDescricaoServicoDetalhada(servicosFmt || 'Serviço agendado'),
+        data: dataIso || String(ag.data || '').trim(),
+        horario: horarioFmt || '08:00',
+        endereco: enderecoFmt,
+        valorTotal: expandirTextoSemAbreviacoes(valorFmt || 'A confirmar'),
+        status: statusFmt || 'Agendado',
+        ativo,
+        avaliado: String(ag.avaliado || 'NÃO').trim(),
+        notaAvaliacao: String(ag.notaAvaliacao || '').trim(),
       };
     }
 
@@ -2971,19 +2970,15 @@
             reject(new Error('Aba inacessível: ' + nomeAba));
             return;
           }
-          const rows = (resp.table.rows || []).map(r => {
-            const arr = (r.c || []).map(cell => {
-              if (!cell || cell.v === null || cell.v === undefined) return '';
-              const rawStr = String(cell.v);
-              if (/^Date\(/i.test(rawStr) && cell.f) {
+          const rows = (resp.table.rows || []).map(r =>
+            (r.c || []).map(cell => {
+              if (!cell) return '';
+              if (cell.f !== null && cell.f !== undefined && String(cell.f).trim() !== '') {
                 return String(cell.f).trim();
               }
-              return cell.v;
-            });
-            arr._formatados = (r.c || []).map(cell => (cell && cell.f ? String(cell.f).trim() : ''));
-            return arr;
-          });
-          rows._cols = (resp.table.cols || []).map(col => String(col.label || '').trim());
+              return cell.v !== null && cell.v !== undefined ? cell.v : '';
+            })
+          );
           resolve(rows);
         };
 
@@ -3145,127 +3140,31 @@
               telefone: aplicarMascaraTelefone(rTel || telDig),
               email: emailNorm,
               genero: rGen,
-              enderecoSalvo: rEnd ? normalizarEnderecoTextoCompleto(rEnd) : '',
+              enderecoSalvo: rEnd,
             };
 
             let agendamentos = [];
             try {
               const linhasAg = await lerAbaGoogleSheetsJsonp(CONFIG_PLANILHA.abaAgendamentos);
-              const cabecalhos = (linhasAg._cols || []).map(c => normalizarTexto(c));
-
               agendamentos = linhasAg
                 .filter(a => {
-                  const protCheck = normalizarTexto(a[0]);
-                  if (!protCheck || protCheck === 'protocolo') return false;
+                  const aProt = String(a[0] || '').trim();
+                  if (!aProt || normalizarTexto(aProt) === 'protocolo') return false;
                   const aTel = String(a[3] || '').replace(/\D/g, '');
                   const aEmail = String(a[4] || '').trim().toLowerCase();
                   return (telDig && aTel.endsWith(telDig.slice(-8))) || (emailNorm && aEmail.includes(emailNorm));
                 })
-                .map(a => {
-                  const fmts = a._formatados || [];
-
-                  let colData = '';
-                  let colHora = '';
-                  let colStatus = '';
-                  let colServicos = '';
-                  let colValor = '';
-                  let colAvaliado = '';
-                  let colNota = '';
-
-                  for (let i = 5; i < a.length; i++) {
-                    const cab = cabecalhos[i] || '';
-                    const rawVal = String(a[i] || '').trim();
-                    const fmtVal = String(fmts[i] || '').trim();
-                    const textoRef = fmtVal || rawVal;
-                    const normRef = normalizarTexto(textoRef);
-
-                    if (!textoRef) continue;
-
-                    if (
-                      cab === 'data' ||
-                      cab.includes('data da visita') ||
-                      /^Date\(\d{4},\d{1,2},\d{1,2}\)$/i.test(rawVal) ||
-                      /^\d{2}\/\d{2}\/\d{4}$/.test(textoRef) ||
-                      /^\d{4}-\d{2}-\d{2}/.test(textoRef)
-                    ) {
-                      if (!colData) {
-                        colData = normalizarDataPlanilhaParaIso(rawVal, fmtVal);
-                        continue;
-                      }
-                    }
-
-                    if (
-                      cab.includes('horario') ||
-                      cab.includes('hora') ||
-                      /^Date\(\d{4},\d{1,2},\d{1,2},\d{1,2}/i.test(rawVal) ||
-                      /^\d{1,2}:\d{2}(:\d{2})?$/.test(textoRef)
-                    ) {
-                      if (!colHora) {
-                        colHora = normalizarHorarioPlanilha(rawVal, fmtVal);
-                        continue;
-                      }
-                    }
-
-                    if (
-                      cab.includes('status') ||
-                      cab.includes('situacao') ||
-                      /^(agendado|reagendado|concluido|cancelado|pendente|em andamento)/.test(normRef)
-                    ) {
-                      if (!colStatus) {
-                        colStatus = textoRef;
-                        continue;
-                      }
-                    }
-
-                    if (
-                      cab.includes('valor') ||
-                      cab.includes('total') ||
-                      /^R\$\s*\d/i.test(textoRef) ||
-                      normRef.includes('sob orcamento') ||
-                      normRef.includes('taxa de visita')
-                    ) {
-                      if (!colValor) {
-                        colValor = textoRef;
-                        continue;
-                      }
-                    }
-
-                    if (
-                      cab.includes('avaliado') ||
-                      textoRef.toUpperCase() === 'SIM' ||
-                      textoRef.toUpperCase() === 'NÃO' ||
-                      textoRef.toUpperCase() === 'NAO'
-                    ) {
-                      if (!colAvaliado) {
-                        colAvaliado = textoRef;
-                        continue;
-                      }
-                    }
-
-                    if (cab.includes('nota') || (/^[1-5]$/.test(textoRef) && colAvaliado)) {
-                      if (!colNota) {
-                        colNota = textoRef;
-                        continue;
-                      }
-                    }
-
-                    if (i >= 6 && !colServicos && textoRef.length > 3) {
-                      colServicos = textoRef;
-                    }
-                  }
-
-                  return normalizarRegistroAgendamento({
-                    protocolo: String(a[0] || '').trim(),
-                    servicos: colServicos,
-                    data: colData,
-                    horario: colHora,
-                    endereco: String(a[5] || '').trim(),
-                    valorTotal: colValor,
-                    status: colStatus || 'Agendado',
-                    avaliado: colAvaliado,
-                    notaAvaliacao: colNota,
-                  });
-                });
+                .map(a => normalizarRegistroAgendamento({
+                  protocolo: String(a[0] || '').trim(),
+                  endereco: String(a[5] || '').trim(),
+                  data: String(a[6] || '').trim(),
+                  horario: String(a[7] || '').trim(),
+                  status: String(a[8] || 'Agendado').trim(),
+                  servicos: String(a[9] || '').trim(),
+                  valorTotal: String(a[10] || '').trim(),
+                  avaliado: String(a[12] || a[11] || '').trim(),
+                  notaAvaliacao: String(a[13] || a[12] || '').trim(),
+                }));
             } catch (eAg) {}
 
             return { encontrado: true, cliente, agendamentos };
@@ -3310,10 +3209,12 @@
 
         if (achado) {
           const todosAg = JSON.parse(localStorage.getItem(CHAVE_BANCO_AGENDAMENTOS_LOCAL) || '[]');
-          const ags = todosAg.filter(a =>
-            String(a.telefone || '').replace(/\D/g, '') === telDig ||
-            String(a.email || '').trim().toLowerCase() === emailNorm
-          );
+          const ags = todosAg
+            .filter(a =>
+              String(a.telefone || '').replace(/\D/g, '') === telDig ||
+              String(a.email || '').trim().toLowerCase() === emailNorm
+            )
+            .map(ag => normalizarRegistroAgendamento(ag));
           return { encontrado: true, cliente: achado, agendamentos: ags };
         }
       } catch (e) {}
@@ -3457,14 +3358,14 @@
     }
 
     /**
-     * Aplica a Foto de Perfil oficial no cabeçalho E nos cartões da tela inicial
+     * Aplica a Foto de Perfil oficial no cabeçalho congelado E nos cartões da tela inicial
      */
     function aplicarFotoPerfilTopo(url) {
       if (!url) return;
       const urlNormalizada = normalizarUrlImagemDrive(url);
 
       const paresAvatar = [
-        ['img-foto-perfil', 'svg-logo-padrao'],
+        ['img-foto-cabecalho', 'svg-foto-cabecalho'],
         ['img-foto-entrada-1', 'svg-foto-entrada-1'],
         ['img-foto-entrada-2', 'svg-foto-entrada-2'],
       ];
@@ -3479,6 +3380,7 @@
           img.classList.remove('hidden');
           svg.classList.add('hidden');
           ajustarEspacoTopoCartoesFixos();
+          ajustarEspacoTopoCatalogo();
         };
         img.onerror = () => {
           if (!lidarErroImagemDrive(img, url)) {
@@ -3586,9 +3488,11 @@
         document.body.classList.add('bg-pageBg');
         document.getElementById('tela-entrada-cliente').classList.add('hidden');
         document.getElementById('topo-fixo-principal').classList.remove('hidden');
-        document.getElementById('barra-acoes-topo').classList.remove('hidden');
         document.getElementById('area-principal-catalogo').classList.remove('hidden');
         document.getElementById('footer-principal').classList.remove('hidden');
+
+        ajustarEspacoTopoCatalogo();
+        requestAnimationFrame(ajustarEspacoTopoCatalogo);
 
         const textoCli = document.getElementById('texto-cliente-conectado');
         if (textoCli && state.clienteConectado && state.clienteConectado.nome) {
@@ -3624,7 +3528,6 @@
       document.getElementById('campo-busca').value = '';
       document.getElementById('btn-limpar-busca').classList.add('hidden');
       document.getElementById('topo-fixo-principal').classList.add('hidden');
-      document.getElementById('barra-acoes-topo').classList.add('hidden');
       document.getElementById('area-principal-catalogo').classList.add('hidden');
       document.getElementById('footer-principal').classList.add('hidden');
       document.getElementById('tela-entrada-cliente').classList.remove('hidden');
@@ -4716,7 +4619,7 @@
       const hojeIso = obterDataHojeIso();
       const agora = new Date();
 
-      statusEl.innerHTML = `<span class="text-brandGreen font-bold">✓ Data útil válida (${formatarDataBr(dataIso)}). Escolha um horário livre:</span>`;
+      statusEl.innerHTML = `<span class="text-brandGreen font-bold">✓ Data útil válida (${formatarDataBrDetalhada(dataIso)}). Escolha um horário livre:</span>`;
 
       gradeEl.innerHTML = HORARIOS_PERMITIDOS_AGENDA.map(hora => {
         const ocupado = ocupadosNaData.includes(hora);
@@ -4820,9 +4723,18 @@
           ${renderizarHtmlEnderecoDetalhado(endInfo, obs)}
         </div>
 
-        <div class="bg-white rounded-xl p-3 border border-slate-200 space-y-1">
+        <div class="bg-white rounded-xl p-3 border border-slate-200 space-y-2">
           <span class="text-[10.5px] font-bold uppercase text-slate-400 block">Data e Horário Escolhidos</span>
-          <p class="text-sm font-extrabold text-brandGreen whitespace-nowrap">${formatarDataBrDetalhada(dataIso)} às ${escaparHtml(state.horarioSelecionado)}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-lg px-2.5 py-2 inline-flex items-center gap-1.5 flex-nowrap whitespace-nowrap overflow-x-auto">
+              <span class="text-xs font-bold text-slate-600 whitespace-nowrap shrink-0">📅 Data:</span>
+              <span class="text-xs font-extrabold text-brandGreen whitespace-nowrap shrink-0">${escaparHtml(formatarDataBrDetalhada(dataIso))}</span>
+            </div>
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-lg px-2.5 py-2 inline-flex items-center gap-1.5 flex-nowrap whitespace-nowrap">
+              <span class="text-xs font-bold text-slate-600 whitespace-nowrap shrink-0">⏰ Horário:</span>
+              <span class="text-xs font-extrabold text-brandGreen whitespace-nowrap shrink-0">${escaparHtml(state.horarioSelecionado)}</span>
+            </div>
+          </div>
         </div>
 
         <div class="bg-white rounded-xl p-3 border border-slate-200 space-y-2">
@@ -5227,11 +5139,11 @@
 
             <!-- Data e Horário: cada um no seu espaço, sem quebra de linha entre o rótulo e o valor -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <div class="bg-blue-50/70 border border-blue-100 rounded-xl px-2.5 py-2.5 flex items-center gap-1.5 flex-nowrap whitespace-nowrap overflow-x-auto">
+              <div class="bg-blue-50/70 border border-blue-100 rounded-xl px-2.5 py-2.5 inline-flex items-center gap-1.5 flex-nowrap whitespace-nowrap overflow-x-auto">
                 <span class="text-[11.5px] font-bold text-slate-600 whitespace-nowrap shrink-0">📅 Data:</span>
                 <span class="font-extrabold text-navy text-[11.5px] whitespace-nowrap shrink-0">${escaparHtml(dataDetalhada)}</span>
               </div>
-              <div class="bg-blue-50/70 border border-blue-100 rounded-xl px-2.5 py-2.5 flex items-center gap-1.5 flex-nowrap whitespace-nowrap">
+              <div class="bg-blue-50/70 border border-blue-100 rounded-xl px-2.5 py-2.5 inline-flex items-center gap-1.5 flex-nowrap whitespace-nowrap">
                 <span class="text-[11.5px] font-bold text-slate-600 whitespace-nowrap shrink-0">⏰ Horário:</span>
                 <span class="font-extrabold text-navy text-[11.5px] whitespace-nowrap shrink-0">${escaparHtml(horarioDetalhado)}</span>
               </div>
@@ -5543,7 +5455,7 @@
 
     /**
      * =========================================================================
-     * MODAL 5: DIAGNÓSTICO DE CONEXÃO (USO INTERNO VIA 5 CLIQUES NO AVATAR)
+     * MODAL 5: DIAGNÓSTICO DE CONEXÃO (USO INTERNO VIA 5 CLIQUES NO TÍTULO)
      * =========================================================================
      */
     function abrirModalDiagnosticoConexao() {
@@ -5565,8 +5477,8 @@
      * DELEGAÇÃO CENTRAL DE EVENTOS POR ATRIBUTO FIXO (data-acao) E INICIALIZAÇÃO
      * =========================================================================
      */
-    let contadorCliquesAvatar = 0;
-    let timerCliquesAvatar = null;
+    let contadorCliquesTitulo = 0;
+    let timerCliquesTitulo = null;
 
     document.addEventListener('click', async (evento) => {
       const elAcao = evento.target.closest('[data-acao]');
@@ -5574,12 +5486,12 @@
 
       const acao = elAcao.getAttribute('data-acao');
 
-      if (acao === 'clique-avatar-diagnostico') {
-        contadorCliquesAvatar++;
-        clearTimeout(timerCliquesAvatar);
-        timerCliquesAvatar = setTimeout(() => { contadorCliquesAvatar = 0; }, 1500);
-        if (contadorCliquesAvatar >= 5) {
-          contadorCliquesAvatar = 0;
+      if (acao === 'clique-titulo-diagnostico' || acao === 'clique-avatar-diagnostico') {
+        contadorCliquesTitulo++;
+        clearTimeout(timerCliquesTitulo);
+        timerCliquesTitulo = setTimeout(() => { contadorCliquesTitulo = 0; }, 1500);
+        if (contadorCliquesTitulo >= 5) {
+          contadorCliquesTitulo = 0;
           abrirModalDiagnosticoConexao();
         }
         return;
@@ -6015,12 +5927,22 @@
     document.addEventListener('DOMContentLoaded', () => {
       iniciarRelogioCabecalho();
       ajustarEspacoTopoCartoesFixos();
-      window.addEventListener('resize', ajustarEspacoTopoCartoesFixos);
+      ajustarEspacoTopoCatalogo();
+      window.addEventListener('resize', () => {
+        ajustarEspacoTopoCartoesFixos();
+        ajustarEspacoTopoCatalogo();
+      });
 
       const boxFixo = document.getElementById('container-botoes-cliente-fixos');
       if (boxFixo && 'ResizeObserver' in window) {
         const obsResize = new ResizeObserver(() => ajustarEspacoTopoCartoesFixos());
         obsResize.observe(boxFixo);
+      }
+
+      const topoFixo = document.getElementById('topo-fixo-principal');
+      if (topoFixo && 'ResizeObserver' in window) {
+        const obsResizeTopo = new ResizeObserver(() => ajustarEspacoTopoCatalogo());
+        obsResizeTopo.observe(topoFixo);
       }
 
       try {
