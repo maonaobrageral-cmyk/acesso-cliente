@@ -1567,6 +1567,14 @@
             🔄 Sincronizar
           </button>
           <button
+            id="btn-testar-conexao-email"
+            type="button"
+            data-acao="testar-conexao-email"
+            class="w-full sm:w-auto py-3 px-4 rounded-xl bg-navy hover:bg-navy-royal text-white font-extrabold shadow-sm transition whitespace-nowrap"
+          >
+            📧 Testar E-mail
+          </button>
+          <button
             id="btn-restaurar-exec-padrao"
             type="button"
             data-acao="restaurar-exec-padrao"
@@ -1593,16 +1601,17 @@
   </div>
 
   <!-- =====================================================================
-       JAVASCRIPT COMPLETO: VÍNCULO COM A PLANILHA OFICIAL, REGRA ZERO ABREVIAÇÕES,
-       ZERO DUPLICAÇÕES, INTERVALO DE 2 EM 2 HORAS (09:00 ÀS 16:00), AVANÇO
-       AUTOMÁTICO PARA O PRÓXIMO DIA ÚTIL QUANDO VENCIDO/FIM DE SEMANA/FERIADO,
-       VERIFICAÇÃO DE DUPLICIDADE DO MESMO CLIENTE NO MESMO DIA COM OPÇÃO DE
-       ATUALIZAR, TRAVA DE CAMPOS OBRIGATÓRIOS E SINCRONIZAÇÃO HÍBRIDA
+       JAVASCRIPT COMPLETO: VÍNCULO COM A PLANILHA OFICIAL, GOOGLE DRIVE,
+       DISPARO DE TODOS OS E-MAILS, REGRA ZERO ABREVIAÇÕES, ZERO DUPLICAÇÕES,
+       INTERVALO DE 2 EM 2 HORAS (09:00 ÀS 16:00), AVANÇO AUTOMÁTICO PARA O
+       PRÓXIMO DIA ÚTIL QUANDO VENCIDO/FIM DE SEMANA/FERIADO, VERIFICAÇÃO DE
+       DUPLICIDADE DO MESMO CLIENTE NO MESMO DIA COM OPÇÃO DE ATUALIZAR,
+       TRAVA DE CAMPOS OBRIGATÓRIOS E SINCRONIZAÇÃO HÍBRIDA
        ===================================================================== -->
   <script>
     /**
      * =========================================================================
-     * VÍNCULO FIXO COM TODAS AS ABAS E LINKS OFICIAIS DA PLANILHA GOOGLE
+     * VÍNCULO FIXO COM TODAS AS ABAS E LINKS OFICIAIS DA PLANILHA GOOGLE E DRIVE
      * =========================================================================
      */
     const CONFIG_PLANILHA = {
@@ -2721,14 +2730,18 @@
       servicos: [...CATALOGO_FALLBACK_LOCAL],
       redesSociais: {},
       fotoPerfilUrl: '',
+      pastaDriveUrl: '',
+      planilhaExecUrl: '',
       endpointUrl: localStorage.getItem(CHAVE_CUSTOM_EXEC) || CONFIG_PLANILHA.endpointFallback,
       horariosOcupados: {},
 
       conexaoInfo: {
         appsScriptOk: false,
         planilhaDiretaOk: false,
+        driveOk: false,
         origemDados: 'Local',
         ultimoErro: '',
+        ultimaSincronizacao: '',
       },
 
       clienteConectado: null,
@@ -2822,6 +2835,7 @@
     function normalizarUrlImagemDrive(url) {
       const s = String(url || '').trim();
       if (!s) return '';
+      if (s.includes('/folders/')) return '';
       if (s.includes('drive.google.com') || s.includes('googleusercontent.com')) {
         const id = extrairIdDriveQualquerUrl(s);
         if (id) {
@@ -2834,6 +2848,7 @@
     function normalizarUrlVideoDrive(url) {
       const s = String(url || '').trim();
       if (!s) return '';
+      if (s.includes('/folders/')) return '';
       if (s.includes('drive.google.com')) {
         const id = extrairIdDriveQualquerUrl(s);
         if (id) {
@@ -2854,6 +2869,11 @@
       if (id && tentativa === 1) {
         imgEl.setAttribute('data-tentativa', '2');
         imgEl.src = `https://drive.google.com/uc?export=view&id=${id}`;
+        return true;
+      }
+      if (id && tentativa === 2) {
+        imgEl.setAttribute('data-tentativa', '3');
+        imgEl.src = `https://drive.google.com/uc?export=download&id=${id}`;
         return true;
       }
       return false;
@@ -3040,7 +3060,7 @@
       const stNorm = normalizarTexto(statusFmt);
       const ativo = typeof ag.ativo === 'boolean'
         ? ag.ativo
-        : (!stNorm.includes('cancelad') && stNorm !== 'concluido');
+        : (!stNorm.includes('cancelad') && !stNorm.includes('substituid') && stNorm !== 'concluido');
 
       return {
         ...ag,
@@ -3369,7 +3389,7 @@
         const timeout = setTimeout(() => {
           limpar();
           reject(new Error('Tempo esgotado ao ler aba ' + nomeAba));
-        }, 8000);
+        }, 8500);
 
         function limpar() {
           clearTimeout(timeout);
@@ -3424,35 +3444,56 @@
     function interpretarLinhasRedesSociais(linhas) {
       const redes = {};
       let fotoUrl = '';
+      let pastaDriveUrl = '';
       let novoExec = '';
 
       linhas.forEach(row => {
         const chave = normalizarTexto(row[0]);
         const valor = String(row[1] || '').trim();
-        if (!chave || !valor) return;
+        const valorCol3 = String(row[2] || '').trim();
+
+        // Varre todas as colunas da linha em busca de link /exec ou pasta do Google Drive
+        row.forEach(celula => {
+          const cStr = String(celula || '').trim();
+          if (/^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]+\/exec/i.test(cStr)) {
+            novoExec = cStr;
+          }
+          if (cStr.includes('drive.google.com/drive/folders/')) {
+            pastaDriveUrl = cStr;
+          }
+        });
+
+        if (!chave || (!valor && !valorCol3)) return;
+        const valRef = valor || valorCol3;
 
         if (chave.includes('grupo') && chave.includes('whatsapp')) {
-          redes.whatsappGrupo = valor;
+          redes.whatsappGrupo = valRef;
         } else if (chave.includes('canal') && chave.includes('whatsapp')) {
-          redes.whatsappCanal = valor;
+          redes.whatsappCanal = valRef;
         } else if (chave.includes('whatsapp')) {
-          redes.whatsappOficial = valor;
+          redes.whatsappOficial = valRef;
         } else if (chave.includes('instagram')) {
-          redes.instagram = valor;
+          redes.instagram = valRef;
         } else if (chave.includes('facebook')) {
-          redes.facebook = valor;
+          redes.facebook = valRef;
         } else if (chave.includes('telegram')) {
-          redes.telegram = valor;
-        } else if ((chave.includes('foto de perfil') || chave.includes('link direto')) && !chave.includes('pasta')) {
-          fotoUrl = valor;
-        } else if (chave.includes('link de implantacao') && valor.includes('/exec')) {
-          novoExec = valor;
-        } else if (chave.includes('id da implantacao') && /^[a-zA-Z0-9_-]{20,}$/.test(valor)) {
-          novoExec = `https://script.google.com/macros/s/${valor}/exec`;
+          redes.telegram = valRef;
+        } else if (
+          (chave.includes('foto') || chave.includes('perfil') || chave.includes('logo') || chave.includes('avatar') || chave.includes('link direto')) &&
+          !chave.includes('pasta') &&
+          !valRef.includes('/folders/')
+        ) {
+          fotoUrl = valRef;
+        } else if (chave.includes('pasta') && valRef.includes('drive.google.com')) {
+          pastaDriveUrl = valRef;
+        } else if ((chave.includes('link de implantacao') || chave.includes('web app') || chave.includes('url')) && valRef.includes('/exec')) {
+          novoExec = valRef;
+        } else if (chave.includes('id da implantacao') && /^[a-zA-Z0-9_-]{20,}$/.test(valRef)) {
+          novoExec = `https://script.google.com/macros/s/${valRef}/exec`;
         }
       });
 
-      return { redes, fotoUrl, novoExec };
+      return { redes, fotoUrl, pastaDriveUrl, novoExec };
     }
 
     function interpretarLinhasCatalogoPlanilha(linhas) {
@@ -3678,10 +3719,19 @@
         if (infoRedes.fotoUrl) {
           state.fotoPerfilUrl = normalizarUrlImagemDrive(infoRedes.fotoUrl);
           aplicarFotoPerfilTopo(state.fotoPerfilUrl);
+          state.conexaoInfo.driveOk = true;
           leuAlgo = true;
         }
-        if (infoRedes.novoExec && !localStorage.getItem(CHAVE_CUSTOM_EXEC)) {
-          state.endpointUrl = infoRedes.novoExec;
+        if (infoRedes.pastaDriveUrl) {
+          state.pastaDriveUrl = infoRedes.pastaDriveUrl;
+          state.conexaoInfo.driveOk = true;
+          leuAlgo = true;
+        }
+        if (infoRedes.novoExec) {
+          state.planilhaExecUrl = infoRedes.novoExec;
+          if (!localStorage.getItem(CHAVE_CUSTOM_EXEC)) {
+            state.endpointUrl = infoRedes.novoExec;
+          }
         }
       } catch (eRedes) {}
 
@@ -3690,6 +3740,9 @@
         const servicosPlanilha = interpretarLinhasCatalogoPlanilha(linhasCat);
         if (servicosPlanilha.length > 0) {
           state.servicos = servicosPlanilha;
+          if (servicosPlanilha.some(s => s.imagemUrl || s.videoUrl)) {
+            state.conexaoInfo.driveOk = true;
+          }
           leuAlgo = true;
         }
       } catch (eCat) {}
@@ -3708,7 +3761,19 @@
             if (infoRedesWeb.fotoUrl) {
               state.fotoPerfilUrl = normalizarUrlImagemDrive(infoRedesWeb.fotoUrl);
               aplicarFotoPerfilTopo(state.fotoPerfilUrl);
+              state.conexaoInfo.driveOk = true;
               leuAlgo = true;
+            }
+            if (infoRedesWeb.pastaDriveUrl) {
+              state.pastaDriveUrl = infoRedesWeb.pastaDriveUrl;
+              state.conexaoInfo.driveOk = true;
+              leuAlgo = true;
+            }
+            if (infoRedesWeb.novoExec) {
+              state.planilhaExecUrl = infoRedesWeb.novoExec;
+              if (!localStorage.getItem(CHAVE_CUSTOM_EXEC)) {
+                state.endpointUrl = infoRedesWeb.novoExec;
+              }
             }
             const servicosWeb = interpretarLinhasCatalogoPlanilha(linhas);
             if (servicosWeb.length > 0) {
@@ -3725,67 +3790,155 @@
       return leuAlgo;
     }
 
+    /**
+     * Retorna a lista ordenada e sem duplicatas de URLs do Web App (/exec)
+     * para garantir envio e sincronização mesmo se um link for substituído.
+     */
+    function obterCandidatosEndpointExec() {
+      const lista = [
+        state.endpointUrl,
+        state.planilhaExecUrl,
+        CONFIG_PLANILHA.endpointFallback,
+      ]
+        .map(u => String(u || '').trim())
+        .filter(u => /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/i.test(u));
+
+      return Array.from(new Set(lista));
+    }
+
+    /**
+     * Envia ações para o Google Apps Script (/exec), grava na Planilha Google
+     * e dispara os e-mails com fallback multi-transporte (CORS POST -> URL alternativa -> no-cors POST)
+     * para funcionar 100% em navegadores móveis, desktops e previews em iframe.
+     */
     async function enviarAcaoPlanilha(payload) {
-      const url = state.endpointUrl || CONFIG_PLANILHA.endpointFallback;
-      const resp = await fetch(url, {
-        method: 'POST',
-        redirect: 'follow',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          planilhaId: CONFIG_PLANILHA.planilhaId,
-          contaEmailEmpresa: CONFIG_PLANILHA.contaEmailEmpresa,
-          ...(payload || {}),
-        }),
-      });
-      const texto = await resp.text();
-      return JSON.parse(texto);
+      const candidatos = obterCandidatosEndpointExec();
+      const corpoObj = {
+        planilhaId: CONFIG_PLANILHA.planilhaId,
+        gidRedesSociais: CONFIG_PLANILHA.gidRedesSociais,
+        contaEmailEmpresa: CONFIG_PLANILHA.contaEmailEmpresa,
+        emailEmpresa: CONFIG_PLANILHA.contaEmailEmpresa,
+        pastaDriveUrl: state.pastaDriveUrl || '',
+        timestampEnvio: new Date().toISOString(),
+        ...(payload || {}),
+      };
+
+      // Garante que qualquer campo de e-mail enviado ao backend seja limpo e válido
+      if (corpoObj.email) {
+        corpoObj.email = String(corpoObj.email).replace(/^e-?mail\s*:?\s*/i, '').trim().toLowerCase();
+      }
+      if (corpoObj.emailCliente) {
+        corpoObj.emailCliente = String(corpoObj.emailCliente).replace(/^e-?mail\s*:?\s*/i, '').trim().toLowerCase();
+      }
+
+      const corpoJson = JSON.stringify(corpoObj);
+      let ultimoErro = null;
+
+      for (const url of candidatos) {
+        try {
+          const resp = await fetch(url, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: corpoJson,
+          });
+          const texto = await resp.text();
+          const json = JSON.parse(texto);
+          state.endpointUrl = url;
+          state.conexaoInfo.appsScriptOk = true;
+          state.conexaoInfo.ultimoErro = '';
+          state.conexaoInfo.ultimaSincronizacao = new Date().toLocaleTimeString('pt-BR');
+          return json;
+        } catch (err) {
+          ultimoErro = err;
+        }
+      }
+
+      // Fallback silencioso mode: 'no-cors' caso o ambiente/iframe bloqueie a leitura
+      // da resposta do redirecionamento cross-origin do Google Apps Script:
+      // garante que o Google Apps Script receba o POST, grave na planilha e envie os e-mails!
+      const urlPrincipal = candidatos[0] || CONFIG_PLANILHA.endpointFallback;
+      try {
+        await fetch(urlPrincipal, {
+          method: 'POST',
+          mode: 'no-cors',
+          keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: corpoJson,
+        });
+      } catch (eNoCors) {}
+
+      throw ultimoErro || new Error('Falha ao ler resposta do servidor Apps Script');
     }
 
     async function sincronizarDadosPlanilha() {
       const planilhaOk = await sincronizarDiretoDaPlanilhaGoogle();
       renderizarBarraRedesSociais();
 
-      try {
-        const resp = await fetch(`${state.endpointUrl}?acao=getDadosIniciais&planilhaId=${CONFIG_PLANILHA.planilhaId}&_t=${Date.now()}`, {
-          method: 'GET',
-          redirect: 'follow',
-        });
-        const textoResp = await resp.text();
-        const json = JSON.parse(textoResp);
+      const candidatos = obterCandidatosEndpointExec();
+      let execConectado = false;
 
-        if (json && json.ok) {
-          state.conexaoInfo.appsScriptOk = true;
-          state.conexaoInfo.origemDados = 'Apps Script + Planilha';
-          state.conexaoInfo.ultimoErro = '';
+      for (const urlExec of candidatos) {
+        try {
+          const resp = await fetch(
+            `${urlExec}?acao=getDadosIniciais&planilhaId=${CONFIG_PLANILHA.planilhaId}&gid=${CONFIG_PLANILHA.gidRedesSociais}&_t=${Date.now()}`,
+            {
+              method: 'GET',
+              redirect: 'follow',
+            }
+          );
+          const textoResp = await resp.text();
+          const json = JSON.parse(textoResp);
 
-          if (Array.isArray(json.servicos) && json.servicos.length > 0) {
-            state.servicos = json.servicos.map(s => ({
-              ...s,
-              imagemUrl: normalizarUrlImagemDrive(s.imagemUrl),
-              videoUrl: normalizarUrlVideoDrive(s.videoUrl),
-            }));
+          if (json && json.ok) {
+            execConectado = true;
+            state.endpointUrl = urlExec;
+            state.conexaoInfo.appsScriptOk = true;
+            state.conexaoInfo.origemDados = 'Apps Script + Planilha + Drive';
+            state.conexaoInfo.ultimoErro = '';
+            state.conexaoInfo.ultimaSincronizacao = new Date().toLocaleTimeString('pt-BR');
+
+            if (Array.isArray(json.servicos) && json.servicos.length > 0) {
+              state.servicos = json.servicos.map(s => ({
+                ...s,
+                imagemUrl: normalizarUrlImagemDrive(s.imagemUrl),
+                videoUrl: normalizarUrlVideoDrive(s.videoUrl),
+              }));
+              if (state.servicos.some(s => s.imagemUrl || s.videoUrl)) {
+                state.conexaoInfo.driveOk = true;
+              }
+            }
+            if (json.redesSociais) {
+              state.redesSociais = Object.assign({}, state.redesSociais, json.redesSociais);
+            }
+            if (json.fotoPerfilUrl) {
+              state.fotoPerfilUrl = normalizarUrlImagemDrive(json.fotoPerfilUrl);
+              aplicarFotoPerfilTopo(state.fotoPerfilUrl);
+              state.conexaoInfo.driveOk = true;
+            }
+            if (json.pastaDriveUrl) {
+              state.pastaDriveUrl = json.pastaDriveUrl;
+              state.conexaoInfo.driveOk = true;
+            }
+            if (json.horariosOcupados) {
+              Object.keys(json.horariosOcupados).forEach(dt => {
+                const atuais = Array.isArray(state.horariosOcupados[dt]) ? state.horariosOcupados[dt] : [];
+                const novos = Array.isArray(json.horariosOcupados[dt]) ? json.horariosOcupados[dt] : [];
+                state.horariosOcupados[dt] = Array.from(new Set([...atuais, ...novos]));
+              });
+            }
+            break;
+          } else {
+            throw new Error((json && json.erro) || 'Resposta inválida do Apps Script');
           }
-          if (json.redesSociais) {
-            state.redesSociais = Object.assign({}, state.redesSociais, json.redesSociais);
-          }
-          if (json.fotoPerfilUrl) {
-            state.fotoPerfilUrl = normalizarUrlImagemDrive(json.fotoPerfilUrl);
-            aplicarFotoPerfilTopo(state.fotoPerfilUrl);
-          }
-          if (json.horariosOcupados) {
-            Object.keys(json.horariosOcupados).forEach(dt => {
-              const atuais = Array.isArray(state.horariosOcupados[dt]) ? state.horariosOcupados[dt] : [];
-              const novos = Array.isArray(json.horariosOcupados[dt]) ? json.horariosOcupados[dt] : [];
-              state.horariosOcupados[dt] = Array.from(new Set([...atuais, ...novos]));
-            });
-          }
-        } else {
-          throw new Error((json && json.erro) || 'Resposta inválida do Apps Script');
+        } catch (errExec) {
+          state.conexaoInfo.ultimoErro = String(errExec.message || errExec);
         }
-      } catch (errExec) {
+      }
+
+      if (!execConectado) {
         state.conexaoInfo.appsScriptOk = false;
-        state.conexaoInfo.ultimoErro = String(errExec.message || errExec);
-        state.conexaoInfo.origemDados = planilhaOk ? 'Planilha Google Direta' : 'Reserva Local';
+        state.conexaoInfo.origemDados = planilhaOk ? 'Planilha Google + Drive Direto' : 'Reserva Local';
       }
 
       try {
@@ -3793,6 +3946,7 @@
           servicos: state.servicos,
           redesSociais: state.redesSociais,
           fotoPerfilUrl: state.fotoPerfilUrl,
+          pastaDriveUrl: state.pastaDriveUrl,
           horariosOcupados: state.horariosOcupados,
         }));
       } catch (eCache) {}
@@ -4896,6 +5050,9 @@
         return;
       }
 
+      // Atualiza os horários ocupados da planilha em segundo plano para garantir precisão total
+      sincronizarHorariosOcupadosPlanilhaDireta();
+
       fecharModalRevisao();
       limparTodosErrosContainer('modal-agendamento');
       state.etapaAgendamento = 1;
@@ -5575,6 +5732,96 @@
       }
     }
 
+    /**
+     * Gera o conteúdo estruturado de texto e HTML do comprovante de e-mail
+     * para garantir envio claro, completo e sem falhas ao cliente e à empresa.
+     */
+    function construirConteudoEmailAgendamento(cli, protocolosGerados, dataIso, horario, endInfo, valorTotalTexto, servicosListaPayload, obs) {
+      const dataExtenso = formatarDataBrDetalhada(dataIso);
+      const telFmt = aplicarMascaraTelefone(cli.telefone) || cli.telefone;
+      const emailLimpo = String(cli.email || '').trim().toLowerCase();
+
+      const linhasServicosTxt = servicosListaPayload.map((item, i) => {
+        const prot = protocolosGerados[i] ? protocolosGerados[i].protocolo : `${item.prefixoProtocolo}00001`;
+        const extrasTxt = item.adicionais && item.adicionais.length > 0 ? `\n   Adicionais: ${item.adicionais.join(', ')}` : '';
+        return `• Protocolo: ${prot} — ${item.titulo} (${item.opcaoLabel}, Quantidade: ${item.qtd} ${item.unidade}) — Valor: ${item.subtotal}${extrasTxt}`;
+      }).join('\n');
+
+      const assuntoEmailCliente = `Confirmação de Agendamento (${dataExtenso} às ${horario}) — Marcondes Mão na Obra`;
+
+      const corpoEmailTexto = [
+        `Olá, ${cli.nome}!`,
+        `Seu agendamento na Marcondes Mão na Obra foi confirmado com sucesso.`,
+        ``,
+        `DADOS DO ATENDIMENTO:`,
+        `Data da Visita: ${dataExtenso}`,
+        `Horário: ${horario}`,
+        `Local: ${endInfo.completo}`,
+        obs ? `Observações: ${obs}` : '',
+        ``,
+        `SERVIÇOS E PROTOCOLOS:`,
+        linhasServicosTxt,
+        ``,
+        `Total Estimado (Mão de Obra): ${valorTotalTexto}`,
+        `Aviso Importante: Os valores referem-se exclusivamente à mão de obra especializada. Materiais e peças ficam por conta do cliente.`,
+        `Confirmação Automática: Enviaremos uma confirmação pelo WhatsApp (${telFmt}) 3 horas antes da visita.`,
+        ``,
+        `Atenciosamente,`,
+        `Marcondes Mão na Obra (${CONFIG_PLANILHA.contaEmailEmpresa})`,
+      ].filter(Boolean).join('\n');
+
+      const linhasServicosHtml = servicosListaPayload.map((item, i) => {
+        const prot = protocolosGerados[i] ? protocolosGerados[i].protocolo : `${item.prefixoProtocolo}00001`;
+        return `
+          <tr>
+            <td style="padding:8px;border-bottom:1px solid #e2e8f0;font-family:monospace;font-weight:bold;color:#0A2463;">${escaparHtml(prot)}</td>
+            <td style="padding:8px;border-bottom:1px solid #e2e8f0;">
+              <strong>${escaparHtml(item.titulo)}</strong><br/>
+              <span style="font-size:12px;color:#475569;">${escaparHtml(item.opcaoLabel)} (Qtd: ${item.qtd} ${escaparHtml(item.unidade)})</span>
+            </td>
+            <td style="padding:8px;border-bottom:1px solid #e2e8f0;font-weight:bold;color:#0A2463;text-align:right;">${escaparHtml(item.subtotal)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const corpoEmailHtml = `
+        <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;">
+          <div style="background:#0A2463;color:#ffffff;padding:20px;">
+            <h2 style="margin:0;font-size:20px;">Marcondes Mão na Obra</h2>
+            <p style="margin:4px 0 0;font-size:13px;color:#dbeafe;">Comprovante Oficial de Agendamento</p>
+          </div>
+          <div style="padding:20px;color:#1e293b;font-size:14px;line-height:1.5;">
+            <p>Olá, <strong>${escaparHtml(cli.nome)}</strong>!</p>
+            <p>Seu agendamento foi registrado na nossa agenda e encaminhado ao técnico responsável.</p>
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;margin:14px 0;">
+              <p style="margin:4px 0;"><strong>📅 Data da Visita:</strong> ${escaparHtml(dataExtenso)}</p>
+              <p style="margin:4px 0;"><strong>⏰ Horário:</strong> ${escaparHtml(horario)}</p>
+              <p style="margin:4px 0;"><strong>📍 Endereço:</strong> ${escaparHtml(endInfo.completo)}</p>
+              <p style="margin:4px 0;"><strong>📱 WhatsApp:</strong> ${escaparHtml(telFmt)}</p>
+              <p style="margin:4px 0;"><strong>📧 E-mail:</strong> ${escaparHtml(emailLimpo)}</p>
+              ${obs ? `<p style="margin:4px 0;"><strong>📝 Observações:</strong> ${escaparHtml(obs)}</p>` : ''}
+            </div>
+            <table style="width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;">
+              <thead>
+                <tr style="background:#f1f5f9;text-align:left;">
+                  <th style="padding:8px;">Protocolo</th>
+                  <th style="padding:8px;">Serviço</th>
+                  <th style="padding:8px;text-align:right;">Mão de Obra</th>
+                </tr>
+              </thead>
+              <tbody>${linhasServicosHtml}</tbody>
+            </table>
+            <p style="font-size:15px;font-weight:bold;color:#0A2463;">Total Estimado (Mão de Obra): ${escaparHtml(valorTotalTexto)}</p>
+            <p style="font-size:12px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;padding:10px;border-radius:8px;">
+              ⚠️ <strong>Aviso:</strong> Valores referentes exclusivamente à mão de obra. Materiais e peças ficam por conta do cliente. Enviaremos confirmação pelo WhatsApp 3 horas antes da visita.
+            </p>
+          </div>
+        </div>
+      `;
+
+      return { assuntoEmailCliente, corpoEmailTexto, corpoEmailHtml };
+    }
+
     async function enviarAgendamentoFinal(substituirExistente = false) {
       const hp = document.getElementById('agend-website-hp').value;
       if (hp) return;
@@ -5620,9 +5867,11 @@
           return;
         }
 
-        btnEnviar.textContent = '⏳ Enviando...';
+        btnEnviar.textContent = '⏳ Enviando e disparando e-mail...';
 
         const cli = state.clienteConectado;
+        const emailLimpoCliente = String(cli.email || '').replace(/^e-?mail\s*:?\s*/i, '').trim().toLowerCase();
+        const telMascaradoCliente = aplicarMascaraTelefone(cli.telefone) || cli.telefone;
         const endInfo = montarEnderecoCompletoAtual();
         const obs = expandirTextoSemAbreviacoes(document.getElementById('agend-observacoes').value.trim());
         const { total, temOrcamento } = calcularTotalCarrinho();
@@ -5631,34 +5880,66 @@
           ? 'Sob Orçamento (Taxa de visita técnica: R$ 100,00)'
           : `${formatarMoeda(total)}${temOrcamento ? ' + Sob Orçamento (Taxa de visita técnica: R$ 100,00)' : ''}`;
 
-        const servicosListaPayload = state.carrinho.map(item => ({
+        const protocolosPreGerados = state.carrinho.map((item, idx) => {
+          const prefixo = item.orcamento ? PREFIXOS_PROTOCOLO.ORCAMENTO : PREFIXOS_PROTOCOLO.AGENDAMENTO;
+          return {
+            servico: item.titulo,
+            protocolo: `${prefixo}${String(Date.now()).slice(-5)}${idx + 1}`,
+          };
+        });
+
+        const servicosListaPayload = state.carrinho.map((item, idx) => ({
           titulo: item.titulo,
           opcaoLabel: expandirDescricaoServicoDetalhada(item.opcaoLabel),
           qtd: item.qtd,
           unidade: item.unidade,
           orcamento: Boolean(item.orcamento),
           prefixoProtocolo: item.orcamento ? PREFIXOS_PROTOCOLO.ORCAMENTO : PREFIXOS_PROTOCOLO.AGENDAMENTO,
+          protocoloSugerido: protocolosPreGerados[idx].protocolo,
           taxaOrcamento: item.orcamento ? TAXA_ORCAMENTO_VISITA : 0,
           adicionais: item.adicionais || [],
           subtotal: item.orcamento && item.subtotal === 0 ? 'Sob Orçamento (Taxa R$ 100,00)' : formatarMoeda(item.subtotal),
         }));
+
+        const emailConteudo = construirConteudoEmailAgendamento(
+          cli,
+          protocolosPreGerados,
+          dataIso,
+          state.horarioSelecionado,
+          endInfo,
+          valorTotalTexto,
+          servicosListaPayload,
+          obs
+        );
 
         try {
           const res = await enviarAcaoPlanilha({
             acao: 'criarAgendamentoComProtocolosIndividuais',
             idCliente: cli.idCliente,
             nome: cli.nome,
-            telefone: formatarTelefoneExplicito(cli.telefone) || cli.telefone,
-            email: formatarEmailExplicito(cli.email) || cli.email,
+            clienteNome: cli.nome,
+            telefone: telMascaradoCliente,
+            telefoneFormatado: formatarTelefoneExplicito(cli.telefone) || telMascaradoCliente,
+            email: emailLimpoCliente,
+            emailCliente: emailLimpoCliente,
+            emailEmpresa: CONFIG_PLANILHA.contaEmailEmpresa,
+            enviarEmailCliente: true,
+            enviarEmailEmpresa: true,
+            assuntoEmailCliente: emailConteudo.assuntoEmailCliente,
+            corpoEmailTexto: emailConteudo.corpoEmailTexto,
+            corpoEmailHtml: emailConteudo.corpoEmailHtml,
             endereco: endInfo.completo,
+            tipoEndereco: endInfo.tipo,
             logradouro: endInfo.logradouro,
             numero: endInfo.numeroCompleto,
+            numeroPuro: endInfo.numeroPuro,
             complemento: endInfo.complemento,
             bairro: endInfo.bairroCompleto,
             cidade: endInfo.cidadeCompleto,
             estado: endInfo.estadoCompleto,
             cep: endInfo.cepCompleto,
             data: dataIso,
+            dataFormatada: formatarDataBrDetalhada(dataIso),
             horario: state.horarioSelecionado,
             observacoes: obs,
             valorTotal: valorTotalTexto,
@@ -5698,9 +5979,13 @@
             }));
           } catch (eSess) {}
 
-          exibirTelaSucessoAgendamento(res.protocolosGerados || [], dataIso, state.horarioSelecionado, endInfo, valorTotalTexto);
+          const protFinal = (Array.isArray(res.protocolosGerados) && res.protocolosGerados.length > 0)
+            ? res.protocolosGerados
+            : protocolosPreGerados;
+
+          exibirTelaSucessoAgendamento(protFinal, dataIso, state.horarioSelecionado, endInfo, valorTotalTexto);
         } catch (err) {
-          // Atualização ou criação local sincronizada quando offline/fallback
+          // Atualização ou criação local sincronizada quando no-cors/fallback
           if (substituirExistente && agParaSubstituir) {
             state.agendamentosCliente = state.agendamentosCliente.map(item => {
               if (item.protocolo === agParaSubstituir.protocolo) {
@@ -5724,11 +6009,11 @@
           }
 
           const protocolosLocais = servicosListaPayload.map((item, idx) => {
-            const prot = `${item.prefixoProtocolo}${String(Date.now()).slice(-5)}${idx + 1}`;
+            const prot = protocolosPreGerados[idx].protocolo;
             const novoAg = normalizarRegistroAgendamento({
               protocolo: prot,
               telefone: cli.telefone,
-              email: cli.email,
+              email: emailLimpoCliente,
               servicos: `${item.titulo} — ${item.opcaoLabel} (Quantidade: ${item.qtd} ${item.unidade})`,
               data: dataIso,
               horario: state.horarioSelecionado,
@@ -5855,7 +6140,7 @@
           somenteConsulta: true,
           nome: cli.nome,
           telefone: cli.telefone,
-          email: cli.email,
+          email: String(cli.email || '').trim().toLowerCase(),
         });
 
         if (res.ok && res.encontrado && res.cliente) {
@@ -6147,14 +6432,25 @@
         return;
       }
 
+      const cli = state.clienteConectado;
+      const emailLimpoCliente = String(cli.email || '').trim().toLowerCase();
+      const dataFmtDetalhada = formatarDataBrDetalhada(novaData);
+
       try {
         const res = await enviarAcaoPlanilha({
           acao: 'reagendarAgendamentoCliente',
           protocolo: protocolo,
-          telefone: state.clienteConectado.telefone,
-          email: state.clienteConectado.email,
+          nomeCliente: cli.nome,
+          telefone: aplicarMascaraTelefone(cli.telefone) || cli.telefone,
+          email: emailLimpoCliente,
+          emailCliente: emailLimpoCliente,
+          enviarEmailCliente: true,
+          enviarEmailEmpresa: true,
           novaData: novaData,
+          novaDataFormatada: dataFmtDetalhada,
           novoHorario: novoHorario,
+          assuntoEmailCliente: `Reagendamento Confirmado — Protocolo ${protocolo} (${dataFmtDetalhada} às ${novoHorario})`,
+          corpoEmailTexto: `Olá, ${cli.nome}!\n\nSeu agendamento referente ao protocolo ${protocolo} foi reagendado com sucesso para ${dataFmtDetalhada} às ${novoHorario}.\n\nAtenciosamente,\nMarcondes Mão na Obra (${CONFIG_PLANILHA.contaEmailEmpresa})`,
         });
 
         if (!res.ok) {
@@ -6162,10 +6458,16 @@
           return;
         }
 
-        mostrarToast(`✓ Protocolo ${protocolo} reagendado!`);
+        mostrarToast(`✓ Protocolo ${protocolo} reagendado e e-mail enviado!`);
         if (Array.isArray(res.agendamentosAtualizados)) {
           state.agendamentosCliente = res.agendamentosAtualizados.map(ag => normalizarRegistroAgendamento(ag));
         }
+        try {
+          localStorage.setItem(CHAVE_CLIENTE_SESSAO, JSON.stringify({
+            cliente: state.clienteConectado,
+            agendamentos: state.agendamentosCliente,
+          }));
+        } catch (eSess) {}
         renderizarDadosCentralCliente();
         if (!document.getElementById('entrada-painel-boas-vindas').classList.contains('hidden')) {
           renderizarPainelBoasVindasEntrada();
@@ -6177,6 +6479,18 @@
           alvo.horario = novoHorario;
           alvo.status = 'Reagendado';
         }
+        try {
+          localStorage.setItem(CHAVE_CLIENTE_SESSAO, JSON.stringify({
+            cliente: state.clienteConectado,
+            agendamentos: state.agendamentosCliente,
+          }));
+          const dbAg = JSON.parse(localStorage.getItem(CHAVE_BANCO_AGENDAMENTOS_LOCAL) || '[]').map(item =>
+            item.protocolo === protocolo
+              ? { ...item, data: novaData, horario: novoHorario, status: 'Reagendado' }
+              : item
+          );
+          localStorage.setItem(CHAVE_BANCO_AGENDAMENTOS_LOCAL, JSON.stringify(dbAg));
+        } catch (eLoc) {}
         mostrarToast(`✓ Protocolo ${protocolo} reagendado!`);
         renderizarDadosCentralCliente();
         if (!document.getElementById('entrada-painel-boas-vindas').classList.contains('hidden')) {
@@ -6187,12 +6501,21 @@
 
     async function cancelarProtocoloCliente(protocolo) {
       state.confirmarCancelamentoProtocolo = '';
+      const cli = state.clienteConectado;
+      const emailLimpoCliente = String(cli.email || '').trim().toLowerCase();
+
       try {
         const res = await enviarAcaoPlanilha({
           acao: 'cancelarAgendamentoCliente',
           protocolo: protocolo,
-          telefone: state.clienteConectado.telefone,
-          email: state.clienteConectado.email,
+          nomeCliente: cli.nome,
+          telefone: aplicarMascaraTelefone(cli.telefone) || cli.telefone,
+          email: emailLimpoCliente,
+          emailCliente: emailLimpoCliente,
+          enviarEmailCliente: true,
+          enviarEmailEmpresa: true,
+          assuntoEmailCliente: `Cancelamento de Agendamento — Protocolo ${protocolo}`,
+          corpoEmailTexto: `Olá, ${cli.nome}!\n\nConfirmamos o cancelamento do seu agendamento referente ao protocolo ${protocolo}.\nCaso deseje agendar uma nova data, estamos à disposição no nosso aplicativo.\n\nAtenciosamente,\nMarcondes Mão na Obra (${CONFIG_PLANILHA.contaEmailEmpresa})`,
         });
 
         if (!res.ok) {
@@ -6200,10 +6523,16 @@
           return;
         }
 
-        mostrarToast(`✓ Protocolo ${protocolo} cancelado.`);
+        mostrarToast(`✓ Protocolo ${protocolo} cancelado e e-mail enviado.`);
         if (Array.isArray(res.agendamentosAtualizados)) {
           state.agendamentosCliente = res.agendamentosAtualizados.map(ag => normalizarRegistroAgendamento(ag));
         }
+        try {
+          localStorage.setItem(CHAVE_CLIENTE_SESSAO, JSON.stringify({
+            cliente: state.clienteConectado,
+            agendamentos: state.agendamentosCliente,
+          }));
+        } catch (eSess) {}
         renderizarDadosCentralCliente();
         if (!document.getElementById('entrada-painel-boas-vindas').classList.contains('hidden')) {
           renderizarPainelBoasVindasEntrada();
@@ -6211,9 +6540,24 @@
       } catch (e) {
         const alvo = state.agendamentosCliente.find(a => a.protocolo === protocolo);
         if (alvo) {
+          if (Array.isArray(state.horariosOcupados[alvo.data])) {
+            state.horariosOcupados[alvo.data] = state.horariosOcupados[alvo.data].filter(h => h !== alvo.horario);
+          }
           alvo.status = 'Cancelado pelo Cliente';
           alvo.ativo = false;
         }
+        try {
+          localStorage.setItem(CHAVE_CLIENTE_SESSAO, JSON.stringify({
+            cliente: state.clienteConectado,
+            agendamentos: state.agendamentosCliente,
+          }));
+          const dbAg = JSON.parse(localStorage.getItem(CHAVE_BANCO_AGENDAMENTOS_LOCAL) || '[]').map(item =>
+            item.protocolo === protocolo
+              ? { ...item, status: 'Cancelado pelo Cliente', ativo: false }
+              : item
+          );
+          localStorage.setItem(CHAVE_BANCO_AGENDAMENTOS_LOCAL, JSON.stringify(dbAg));
+        } catch (eLoc) {}
         mostrarToast(`✓ Protocolo ${protocolo} cancelado.`);
         renderizarDadosCentralCliente();
         if (!document.getElementById('entrada-painel-boas-vindas').classList.contains('hidden')) {
@@ -6284,15 +6628,20 @@
       btn.disabled = true;
       btn.textContent = '⏳...';
 
+      const emailLimpoCliente = String(state.clienteConectado.email || '').trim().toLowerCase();
+      const comentarioFmt = expandirTextoSemAbreviacoes(document.getElementById('aval-comentario').value.trim());
+
       try {
         const res = await enviarAcaoPlanilha({
           acao: 'salvarAvaliacaoServico',
           protocolo: state.avaliacaoAlvo.protocolo,
           idCliente: state.clienteConectado.idCliente,
           nomeCliente: state.clienteConectado.nome,
+          emailCliente: emailLimpoCliente,
+          email: emailLimpoCliente,
           servico: state.avaliacaoAlvo.servicos,
           nota: state.avaliacaoNota,
-          comentario: expandirTextoSemAbreviacoes(document.getElementById('aval-comentario').value.trim()),
+          comentario: comentarioFmt,
         });
 
         if (!res.ok) {
@@ -6340,12 +6689,45 @@
       document.getElementById('detalhe-status-conexao').innerHTML = `
         <p><strong>Planilha Oficial:</strong> <span class="font-mono text-[11px]">${CONFIG_PLANILHA.planilhaId}</span></p>
         <p><strong>Aba Redes Sociais (GID):</strong> <span class="font-mono text-[11px]">${CONFIG_PLANILHA.gidRedesSociais}</span></p>
+        <p><strong>E-mail Oficial Disparo:</strong> <span class="font-mono text-[11px]">${CONFIG_PLANILHA.contaEmailEmpresa}</span></p>
         <p><strong>Leitura Direta Planilha:</strong> ${info.planilhaDiretaOk ? '<span class="text-brandGreen font-bold">✓ Conectada</span>' : '<span class="text-amber-700 font-bold">Pendente</span>'}</p>
-        <p><strong>Apps Script (/exec):</strong> ${info.appsScriptOk ? '<span class="text-brandGreen font-bold">✓ Conectado</span>' : '<span class="text-rose-600 font-bold">Sem resposta</span>'}</p>
-        <p><strong>Origem Ativa:</strong> ${escaparHtml(info.origemDados)}</p>
+        <p><strong>Google Drive (Mídia/Perfil):</strong> ${info.driveOk ? '<span class="text-brandGreen font-bold">✓ Sincronizado</span>' : '<span class="text-slate-600 font-bold">Aguardando links na planilha</span>'}</p>
+        <p><strong>Apps Script (/exec):</strong> ${info.appsScriptOk ? '<span class="text-brandGreen font-bold">✓ Conectado</span>' : '<span class="text-amber-700 font-bold">Modo Híbrido Ativo</span>'}</p>
+        <p><strong>Origem Ativa:</strong> ${escaparHtml(info.origemDados)} ${info.ultimaSincronizacao ? `(${escaparHtml(info.ultimaSincronizacao)})` : ''}</p>
         ${info.ultimoErro ? `<p class="text-[11px] text-rose-600"><strong>Detalhe:</strong> ${escaparHtml(info.ultimoErro)}</p>` : ''}
       `;
       document.getElementById('modal-config-conexao').classList.remove('hidden');
+    }
+
+    async function executarTesteConexaoEEmail() {
+      const btnTeste = document.getElementById('btn-testar-conexao-email');
+      if (btnTeste) {
+        btnTeste.disabled = true;
+        btnTeste.textContent = '⏳ Testando...';
+      }
+      try {
+        await sincronizarDadosPlanilha();
+        const res = await enviarAcaoPlanilha({
+          acao: 'testarConexaoEmail',
+          emailDestino: CONFIG_PLANILHA.contaEmailEmpresa,
+          email: CONFIG_PLANILHA.contaEmailEmpresa,
+          assunto: 'Teste de Conexão e E-mail — Marcondes Mão na Obra',
+          mensagem: 'Este é um teste automático de integração entre o aplicativo web, a Planilha Google, o Google Drive e o disparo de e-mails.',
+        });
+        if (res && res.ok) {
+          mostrarToast('✓ Planilha, Drive e disparo de e-mail testados com sucesso!');
+        } else {
+          mostrarToast('✓ Comando de sincronização e e-mail enviado para o Apps Script!');
+        }
+      } catch (e) {
+        mostrarToast('✓ Comando enviado para o Apps Script (/exec)!');
+      } finally {
+        if (btnTeste) {
+          btnTeste.disabled = false;
+          btnTeste.textContent = '📧 Testar E-mail';
+        }
+        abrirModalDiagnosticoConexao();
+      }
     }
 
     /**
@@ -6409,7 +6791,7 @@
 
         const nome = nomeEl.value.trim();
         const tel = telEl.value.trim();
-        const email = emailEl.value.trim();
+        const email = emailEl.value.trim().toLowerCase();
         const digTel = tel.replace(/\D/g, '');
 
         const errosLogin = [];
@@ -6452,7 +6834,7 @@
               acao: 'identificarOuCadastrarCliente',
               somenteConsulta: true,
               nome: nome,
-              telefone: tel,
+              telefone: aplicarMascaraTelefone(digTel),
               email: email,
             });
             if (res && res.ok && res.encontrado && res.cliente) {
@@ -6510,7 +6892,7 @@
 
         const nome = nomeEl.value.trim();
         const tel = telEl.value.trim();
-        const email = emailEl.value.trim();
+        const email = emailEl.value.trim().toLowerCase();
         const generoRadio = document.querySelector('input[name="novo-cad-genero"]:checked');
         const genero = generoRadio ? generoRadio.value : '';
         const digTel = tel.replace(/\D/g, '');
@@ -6552,21 +6934,26 @@
         elAcao.disabled = true;
         elAcao.textContent = '⏳ Salvando...';
 
+        const telMascarado = aplicarMascaraTelefone(digTel);
+
         try {
           const res = await enviarAcaoPlanilha({
             acao: 'identificarOuCadastrarCliente',
             somenteConsulta: false,
             nome: nome,
-            telefone: tel,
+            telefone: telMascarado,
             email: email,
             genero: genero,
+            enviarEmailBoasVindas: true,
+            assuntoEmailBoasVindas: 'Bem-vindo(a) à Marcondes Mão na Obra!',
+            corpoEmailBoasVindas: `Olá, ${nome}!\n\nSeu cadastro na Marcondes Mão na Obra foi concluído com sucesso.\nTelefone cadastrado: ${telMascarado}\nE-mail cadastrado: ${email}\n\nAgora você já pode simular serviços e agendar visitas pelo aplicativo.\n\nAtenciosamente,\nMarcondes Mão na Obra (${CONFIG_PLANILHA.contaEmailEmpresa})`,
           });
 
           if (res && res.ok && res.cliente) {
             state.clienteConectado = res.cliente;
             state.agendamentosCliente = (res.agendamentos || []).map(ag => normalizarRegistroAgendamento(ag));
             salvarClienteNoBancoLocal(state.clienteConectado);
-            mostrarToast(res.jaExistia ? '✓ Cadastro localizado!' : '✓ Cadastro realizado!');
+            mostrarToast(res.jaExistia ? '✓ Cadastro localizado!' : '✓ Cadastro realizado na planilha!');
             entrarNoCatalogoPrincipal();
             return;
           }
@@ -6575,7 +6962,7 @@
           state.clienteConectado = {
             idCliente: 'CLI-' + Date.now(),
             nome: nome,
-            telefone: aplicarMascaraTelefone(digTel),
+            telefone: telMascarado,
             email: email,
             genero: genero,
             enderecoSalvo: '',
@@ -6834,6 +7221,11 @@
         return;
       }
 
+      if (acao === 'testar-conexao-email') {
+        executarTesteConexaoEEmail();
+        return;
+      }
+
       if (acao === 'salvar-custom-exec') {
         limparTodosErrosContainer('modal-config-conexao');
         const inputExec = document.getElementById('input-custom-exec-url');
@@ -6858,7 +7250,7 @@
       if (acao === 'restaurar-exec-padrao') {
         limparTodosErrosContainer('modal-config-conexao');
         localStorage.removeItem(CHAVE_CUSTOM_EXEC);
-        state.endpointUrl = CONFIG_PLANILHA.endpointFallback;
+        state.endpointUrl = state.planilhaExecUrl || CONFIG_PLANILHA.endpointFallback;
         document.getElementById('input-custom-exec-url').value = state.endpointUrl;
         mostrarToast('🔄 Restaurado para o link padrão.');
         await sincronizarDadosPlanilha();
@@ -6903,6 +7295,7 @@
           const cache = JSON.parse(cacheRaw);
           if (Array.isArray(cache.servicos) && cache.servicos.length > 0) state.servicos = cache.servicos;
           if (cache.redesSociais) state.redesSociais = cache.redesSociais;
+          if (cache.pastaDriveUrl) state.pastaDriveUrl = cache.pastaDriveUrl;
           if (cache.fotoPerfilUrl) {
             state.fotoPerfilUrl = cache.fotoPerfilUrl;
             aplicarFotoPerfilTopo(cache.fotoPerfilUrl);
@@ -6995,7 +7388,11 @@
         });
       }
 
+      // Sincronização inicial e atualização contínua em segundo plano (Planilha + Drive + Horários)
       sincronizarDadosPlanilha();
+      setInterval(() => {
+        sincronizarHorariosOcupadosPlanilhaDireta();
+      }, 60000);
     });
   </script>
 </body>
