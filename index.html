@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- ⛔ ESSAS 3 LINHAS ABAIXO PROÍBEM O NAVEGADOR DE GUARDAR O SITE ANTIGO ⛔ -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <!-- ⛔ FIM DO BLOQUEIO DE CACHE ⛔ -->
+
   <title>Manutenção - Marcondes Mão na Obra</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
@@ -44,19 +51,16 @@
   </div>
 
   <script>
-    // BUSCA O LINK DENTRO DO ARQUIVO QUE VOCÊ JÁ CRIOU: WhatsApp_index.html
+    // O "?v=Data" força o navegador a baixar a versão mais nova do seu arquivo de WhatsApp
     fetch('WhatsApp_index.html?v=' + new Date().getTime())
       .then(response => response.text())
       .then(link => {
-        // Limpa o texto para pegar só o link e joga no botão
         document.getElementById('linkWhatsApp').href = link.trim();
       })
       .catch(erro => {
-        // Se der erro, usa o link de segurança
         document.getElementById('linkWhatsApp').href = "https://wa.me/5512982159309";
       });
 
-    // CONTADOR DE 6 HORAS
     const TEMPO_ESTIMADO_HORAS = 6;
     const fim = Date.now() + (TEMPO_ESTIMADO_HORAS * 60 * 60 * 1000);
     function atualizarTimer() {
