@@ -4,11 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   
-  <!-- ⛔ ESSAS 3 LINHAS ABAIXO PROÍBEM O NAVEGADOR DE GUARDAR O SITE ANTIGO ⛔ -->
+  <!-- PROÍBE O NAVEGADOR DE GUARDAR O SITE NO CACHE -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <!-- ⛔ FIM DO BLOQUEIO DE CACHE ⛔ -->
 
   <title>Manutenção - Marcondes Mão na Obra</title>
   <style>
@@ -51,16 +50,47 @@
   </div>
 
   <script>
-    // O "?v=Data" força o navegador a baixar a versão mais nova do seu arquivo de WhatsApp
-    fetch('WhatsApp_index.html?v=' + new Date().getTime())
-      .then(response => response.text())
-      .then(link => {
-        document.getElementById('linkWhatsApp').href = link.trim();
-      })
-      .catch(erro => {
-        document.getElementById('linkWhatsApp').href = "https://wa.me/5512982159309";
-      });
+    // =======================================================
+    // 1. ATUALIZAÇÃO DO LINK DO WHATSAPP (A CADA 5 SEGUNDOS)
+    // =======================================================
+    function buscarNumeroAtualizado() {
+      fetch('WhatsApp_index.html?v=' + Date.now(), { cache: 'no-store' })
+        .then(response => response.text())
+        .then(link => {
+          document.getElementById('linkWhatsApp').href = link.trim();
+        })
+        .catch(erro => {
+          document.getElementById('linkWhatsApp').href = "https://wa.me/5512982159309";
+        });
+    }
+    buscarNumeroAtualizado(); // Busca assim que abre
+    setInterval(buscarNumeroAtualizado, 5000); // Verifica a cada 5 segundos
 
+    // =======================================================
+    // 2. O "VIGIA" ANTI-CACHE (PARA ATUALIZAR A PÁGINA INTEIRA)
+    // =======================================================
+    // Se você trocar essa página de manutenção pelo aplicativo no GitHub,
+    // o cliente que estiver com a tela aberta vai receber a atualização sozinho.
+    
+    // Opção A: Recarrega a página a cada 2 minutos (120.000 milissegundos)
+    setTimeout(function() {
+        window.location.reload(true); // O "true" força buscar do servidor ignorando o cache
+    }, 120000);
+
+    // Opção B: Se o cliente sair do navegador (ir pro WhatsApp, por exemplo) 
+    // e voltar, ele atualiza na hora.
+    document.addEventListener("visibilitychange", function() {
+        if (document.visibilityState === "visible") {
+            // Se a aba voltou a ficar visível, verifica se o link do whats atualizou
+            buscarNumeroAtualizado(); 
+            // O trecho abaixo (opcional) recarrega a página toda se você quiser:
+            // window.location.reload(true); 
+        }
+    });
+
+    // =======================================================
+    // 3. CONTADOR DE 6 HORAS
+    // =======================================================
     const TEMPO_ESTIMADO_HORAS = 6;
     const fim = Date.now() + (TEMPO_ESTIMADO_HORAS * 60 * 60 * 1000);
     function atualizarTimer() {
