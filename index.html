@@ -1,28 +1,42 @@
 <script>
-    // --- CONFIGURAÇÕES ---
-    const urlDoJson = 'fotos_de_WhatsApp.json'; // Nome do seu arquivo de dados
-    const tempoDeVerificacao = 5000; // Verifica a cada 5 segundos (5000 ms)
-
-    // Função que busca os dados e atualiza a tela
+    // FUNÇÃO QUE PUXA OS DADOS
     async function carregarInformacoes() {
         try {
-            // O "?v=" + Date.now() é o "Cache Busting": ele engana o navegador, 
-            // fazendo ele achar que é um arquivo novo toda vez.
-            const resposta = await fetch(`${urlDoJson}?v=${Date.now()}`, { cache: 'no-store' });
+            // Tenta buscar o JSON adicionando um número aleatório para burlar o cache
+            const resposta = await fetch('fotos_de_WhatsApp.json?nocache=' + new Date().getTime(), { cache: 'no-store' });
+            
+            if (!resposta.ok) {
+                throw new Error("Arquivo JSON não encontrado! Verifique o nome.");
+            }
+            
             const data = await resposta.json();
+            console.log("Dados recebidos do JSON:", data); // Mostra no console o que ele leu
 
-            // Atualiza a imagem e o link na tela
-            document.getElementById('fotoPerfil').src = `${data.foto}?v=${Date.now()}`;
-            document.getElementById('linkWhatsApp').href = data.whatsapp;
+            // 1. Atualiza a Imagem
+            const imgElement = document.getElementById('fotoPerfil');
+            if (data.foto) {
+                // Tenta carregar a imagem com quebra de cache
+                imgElement.src = data.foto + "?nocache=" + new Date().getTime();
+                
+                // Se a imagem não existir ou o nome estiver errado, avisa no console
+                imgElement.onerror = () => {
+                    console.error("ERRO: A imagem " + data.foto + " não foi encontrada na pasta. Verifique se o nome e a extensão (.png, .jpg) estão corretos.");
+                };
+            }
 
-            // Lógica do timer (mantida do seu código original)
+            // 2. Atualiza o Link do WhatsApp
+            if (data.whatsapp) {
+                document.getElementById('linkWhatsApp').href = data.whatsapp;
+            }
+
+            // 3. Lógica do Timer (Mantida)
             let fim = localStorage.getItem('fimManutencao') || (Date.now() + (6 * 60 * 60 * 1000));
             localStorage.setItem('fimManutencao', fim);
             fim = parseInt(fim);
-
+            
             const restante = fim - Date.now();
-            if (restante <= 0) {
-                document.getElementById('timer').innerText = '⏳ Finalizando...';
+            if (restante <= 0) { 
+                document.getElementById('timer').innerText = '⏳ Finalizando...'; 
             } else {
                 const h = Math.floor(restante / (1000 * 60 * 60)).toString().padStart(2, '0');
                 const m = Math.floor((restante % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
@@ -30,19 +44,19 @@
                 document.getElementById('timer').innerText = `⏱️ Tempo restante: ${h}h ${m}m ${s}s`;
             }
 
-            // Se a manutenção foi desligada no JSON, manda o cliente para o app
+            // 4. Se a manutenção acabou, manda pro app
             if (data.manutencao === false) {
                 window.location.replace('Aplicativo.html');
             }
 
         } catch (erro) {
-            console.error("Ainda não foi possível carregar os dados. Tentando novamente...", erro);
+            console.error("Falha ao carregar as configurações:", erro);
         }
     }
 
-    // Executa a verificação assim que a página abre...
+    // Roda a função a cada 3 segundos (bem mais rápido)
+    setInterval(carregarInformacoes, 3000);
+    
+    // Roda assim que a página abre
     carregarInformacoes();
-
-    // ...e depois continua verificando de tempos em tempos
-    setInterval(carregarInformacoes, tempoDeVerificacao);
 </script>
