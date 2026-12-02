@@ -1,4 +1,5 @@
-// De:
-fetch('config.json?v=' + Date.now(), { cache: 'no-store' })
-// Mude para:
-fetch('fotos_de_WhatsApp.json?v=' + Date.now(), { cache: 'no-store' })
+{
+  "manutencao": true,
+  "whatsapp": "https://wa.me/5512982159309",
+  "foto": "file_00000000e7b4820eae64ccd78f20da50.png"
+}
