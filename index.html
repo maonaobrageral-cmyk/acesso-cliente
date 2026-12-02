@@ -43,7 +43,8 @@
   </div>
   <script>
     function carregarInformacoes() {
-      fetch('config.json?v=' + Date.now(), { cache: 'no-store' })
+      // AQUI FOI ALTERADO PARA O NOME DO SEU NOVO ARQUIVO
+      fetch('fotos_de_WhatsApp.json?v=' + Date.now(), { cache: 'no-store' })
         .then(res => res.json())
         .then(data => {
           document.getElementById('fotoPerfil').src = data.foto + "?v=" + Date.now();
