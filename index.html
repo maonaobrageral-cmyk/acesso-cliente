@@ -12,39 +12,40 @@
       font-family: 'Segoe UI', Tahoma, sans-serif;
     }
 
-    /* PÁGINA INTEIRA */
-    body {
-      min-height: 100vh;
+    /* CONGELA A TELA E IMPEDE DE ROLAR */
+    html, body {
+      height: 100vh;
       width: 100vw;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      overflow: hidden; /* Bloqueia a rolagem */
       background: linear-gradient(135deg, #e6f0fa 0%, #d1e3f8 100%);
       color: #333;
-      padding: 20px;
     }
 
-    /* CAIXA PRINCIPAL - AGORA EM COLUNA (FOTO EM CIMA) */
+    /* CENTRALIZA TUDO NO MEIO DA TELA */
     .container {
+      height: 100%;
       width: 100%;
-      max-width: 600px; /* Largura ideal para o texto não ficar espalhado */
       display: flex;
-      flex-direction: column; /* Coloca um embaixo do outro */
-      align-items: center;    /* Centraliza tudo */
-      text-align: center;     /* Centraliza o texto */
-      gap: 25px;              /* Espaço entre a foto e o texto */
+      flex-direction: column;
+      align-items: center;
+      justify-content: center; /* Centraliza verticalmente */
+      text-align: center;
+      padding: 20px;
+      /* Puxa um pouquinho para cima para compensar a barra do navegador */
+      transform: translateY(-2vh); 
     }
 
     /* FOTO DE PERFIL */
     .profile-pic {
-      width: 200px;
-      height: 200px;
+      width: 160px;
+      height: 160px;
       border-radius: 50%;
       object-fit: cover;
       border: 5px solid #ffcc00;
       box-shadow: 0 10px 25px rgba(0, 86, 179, 0.2);
       animation: pulse 3s infinite;
       background-color: #fff;
+      margin-bottom: 20px;
     }
 
     @keyframes pulse {
@@ -54,21 +55,21 @@
 
     /* ÁREA DO TEXTO */
     .content {
-      width: 100%;
+      max-width: 500px; /* Mantém o texto agrupado */
     }
 
     h1 {
-      font-size: 32px;
+      font-size: 26px;
       color: #0056b3;
       margin-bottom: 15px;
       line-height: 1.2;
     }
 
     p {
-      font-size: 17px;
-      line-height: 1.6;
+      font-size: 16px;
+      line-height: 1.5;
       color: #444;
-      margin-bottom: 15px;
+      margin-bottom: 12px;
     }
 
     .highlight {
@@ -79,20 +80,20 @@
     .alert-text {
       color: #d9534f;
       font-weight: 700;
-      margin-top: 20px;
-      margin-bottom: 20px;
-      font-size: 18px;
+      margin-top: 15px;
+      margin-bottom: 15px;
+      font-size: 17px;
     }
 
     /* BARRA DE PROGRESSO */
     .progress-bar {
       width: 100%;
-      max-width: 400px;
-      height: 10px;
+      max-width: 300px;
+      height: 8px;
       background: #cbd6e2;
       border-radius: 10px;
       overflow: hidden;
-      margin: 15px auto; /* Centraliza a barra */
+      margin: 10px auto;
     }
 
     .progress {
@@ -100,7 +101,7 @@
       width: 0%;
       background: linear-gradient(90deg, #ffcc00, #f0b400);
       border-radius: 10px;
-      animation: loading 5s infinite; /* Animação mais rápida */
+      animation: loading 5s infinite;
     }
 
     @keyframes loading {
@@ -111,33 +112,35 @@
 
     /* CONTADOR */
     .timer {
-      font-size: 16px;
+      font-size: 15px;
       color: #0056b3;
       font-weight: 700;
       background: #ffffff;
-      padding: 12px 20px;
+      padding: 10px 15px;
       border-radius: 8px;
       display: inline-block;
       box-shadow: 0 4px 10px rgba(0,0,0,0.05);
     }
 
-    /* RESPONSIVIDADE: TELA DE CELULAR */
+    /* AJUSTE PARA TELAS PEQUENAS (Não deixa o texto vazar) */
     @media (max-width: 600px) {
       .profile-pic {
-        width: 140px;
-        height: 140px;
+        width: 130px;
+        height: 130px;
+        margin-bottom: 15px;
       }
-
       h1 {
-        font-size: 24px;
+        font-size: 22px;
       }
-
       p {
-        font-size: 15px;
+        font-size: 14px;
+        line-height: 1.4;
+        margin-bottom: 10px;
       }
-      
       .alert-text {
-        font-size: 16px;
+        font-size: 15px;
+        margin-top: 10px;
+        margin-bottom: 10px;
       }
     }
   </style>
@@ -145,8 +148,8 @@
 <body>
 
   <div class="container">
-    <!-- FOTO EM CIMA (Nome do arquivo deve ser logo.png no GitHub) -->
-    <img src="logo.png" alt="Logo Marcondes Mão na Obra" class="profile-pic">
+    <!-- AQUI ESTÁ O NOME GIGANTE DA SUA FOTO ORIGINAL -->
+    <img src="file_00000000e7b4820eae64ccdf78f20da50.png" alt="Logo Marcondes Mão na Obra" class="profile-pic">
 
     <div class="content">
       <h1>Estamos em Manutenção</h1>
@@ -159,7 +162,7 @@
         Estamos organizando nossa plataforma para os serviços de <strong>Construção, Reforma, Manutenção e Serviços Gerais</strong>.
       </p>
 
-      <p class="alert-text">🚧 O acesso será liberado em breve! 🚧</p>
+      <p class="alert-text">🚧 O acesso será liberado em até 6 horas! 🚧</p>
 
       <div class="progress-bar">
         <div class="progress"></div>
@@ -170,11 +173,9 @@
   </div>
 
   <script>
-    // ⏱️ AQUI VOCÊ DEFINE O TEMPO (Agora está em minutos para ser mais rápido)
-    // 60 = 1 hora | 30 = 30 minutos | 15 = 15 minutos
-    const TEMPO_ESTIMADO_MINUTOS = 60; 
-    
-    const fim = Date.now() + (TEMPO_ESTIMADO_MINUTOS * 60 * 1000);
+    // ⏱️ VOLTANDO PARA 6 HORAS CONFORME PEDIDO
+    const TEMPO_ESTIMADO_HORAS = 6;
+    const fim = Date.now() + (TEMPO_ESTIMADO_HORAS * 60 * 60 * 1000);
 
     function atualizarTimer() {
       const restante = fim - Date.now();
@@ -193,17 +194,10 @@
       const mFormat = minutos.toString().padStart(2, '0');
       const sFormat = segundos.toString().padStart(2, '0');
 
-      // Se a hora for 0, mostra só os minutos (ex: 45m 20s) para ficar mais limpo
-      if (horas === 0) {
-          document.getElementById('timer').innerText =
-            `⏱️ Tempo restante: ${mFormat}m ${sFormat}s`;
-      } else {
-          document.getElementById('timer').innerText =
-            `⏱️ Tempo restante: ${hFormat}h ${mFormat}m ${sFormat}s`;
-      }
+      document.getElementById('timer').innerText =
+        `⏱️ Tempo restante: ${hFormat}h ${mFormat}m ${sFormat}s`;
     }
 
-    // Atualiza a cada 1 segundo
     setInterval(atualizarTimer, 1000);
     atualizarTimer();
   </script>
