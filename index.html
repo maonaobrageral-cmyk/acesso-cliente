@@ -12,25 +12,22 @@
       font-family: 'Segoe UI', Tahoma, sans-serif;
     }
 
-    /* A PÁGINA INTEIRA AGORA */
+    /* PÁGINA INTEIRA COM FUNDO AZUL SUAVE */
     body {
       min-height: 100vh;
       width: 100vw;
       display: flex;
       align-items: center;
       justify-content: center;
-      /* Fundo azul claro combinando com a marca */
       background: linear-gradient(135deg, #e6f0fa 0%, #d1e3f8 100%);
       color: #333;
       padding: 20px;
     }
 
-    /* CAIXA PRINCIPAL (Sem bordas e sem sombra, integrada ao fundo) */
+    /* CAIXA PRINCIPAL - LADO A LADO */
     .container {
       width: 100%;
       max-width: 900px;
-      
-      /* Flexbox para a foto e o texto ficarem lado a lado */
       display: flex;
       flex-direction: row;
       align-items: center;
@@ -38,15 +35,15 @@
       gap: 40px;
     }
 
-    /* ESTILO DA FOTO DE PERFIL */
+    /* FOTO DE PERFIL */
     .profile-pic {
       width: 220px;
       height: 220px;
       border-radius: 50%;
       object-fit: cover;
-      border: 5px solid #ffcc00; /* Borda amarela */
-      box-shadow: 0 10px 25px rgba(0, 86, 179, 0.2); /* Sombra azul suave */
-      flex-shrink: 0; /* Impede a foto de ser esmagada */
+      border: 5px solid #ffcc00;
+      box-shadow: 0 10px 25px rgba(0, 86, 179, 0.2);
+      flex-shrink: 0;
       animation: pulse 3s infinite;
       background-color: #fff;
     }
@@ -128,7 +125,6 @@
     /* RESPONSIVIDADE: TELA DE CELULAR */
     @media (max-width: 768px) {
       .container {
-        /* Mantém lado a lado no celular, mas com menos espaço */
         flex-direction: row; 
         gap: 15px;
         padding: 0 10px;
@@ -162,7 +158,6 @@
       }
     }
     
-    /* Telas muito pequenas (ajuste fino) */
     @media (max-width: 400px) {
       .profile-pic {
         width: 90px;
@@ -176,10 +171,9 @@
 <body>
 
   <div class="container">
-    <!-- FOTO DE PERFIL (Certifique-se que o nome está correto) -->
-    <img src="logo.png" alt="Logo Marcondes Mão na Obra" class="profile-pic">
+    <!-- AQUI ESTÁ O NOME DA IMAGEM QUE VOCÊ SUBIU -->
+    <img src="file_00000000e7b4820eae64ccdf78f20da50.png" alt="Logo Marcondes Mão na Obra" class="profile-pic">
 
-    <!-- TEXTO -->
     <div class="content">
       <h1>Estamos em Manutenção</h1>
       
@@ -202,10 +196,8 @@
   </div>
 
   <script>
-    // ⏱️ Contador regressivo definido para 6 HORAS
+    // ⏱️ Contador regressivo para 6 HORAS
     const TEMPO_ESTIMADO_HORAS = 6;
-    
-    // Cálculo: Horas * Minutos * Segundos * Milissegundos
     const fim = Date.now() + (TEMPO_ESTIMADO_HORAS * 60 * 60 * 1000);
 
     function atualizarTimer() {
