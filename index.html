@@ -7,23 +7,15 @@
 </head>
 <body style="background:#e6f0fa;">
   <script>
-    // =========================================================
-    // 👇 O CONTROLE REMOTO ESTÁ AQUI 👇
-    // Deixe "true" para MANUTENÇÃO.
-    // Mude para "false" para LIBERAR O APLICATIVO.
-    // =========================================================
-    const ATIVAR_MANUTENCAO = false; 
-
-    // =========================================================
-    // 👇 ELE VAI PUXAR ESSES ARQUIVOS AQUI 👇
-    // =========================================================
-    if (ATIVAR_MANUTENCAO === true) {
-      // Puxa a tela azul
-      window.location.replace('manutencao.html?v=' + Date.now());
-    } else {
-      // Puxa o seu aplicativo (Atenção ao 'A' maiúsculo)
-      window.location.replace('Aplicativo.html?v=' + Date.now());
-    }
+    fetch('config.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(res => res.json())
+      .then(data => {
+        if (data.manutencao === true) {
+          window.location.replace('manutencao.html?v=' + Date.now());
+        } else {
+          window.location.replace('Aplicativo.html?v=' + Date.now());
+        }
+      }).catch(() => window.location.replace('Aplicativo.html'));
   </script>
 </body>
 </html>
