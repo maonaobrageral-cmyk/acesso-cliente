@@ -1,0 +1,4 @@
+// De:
+fetch('config.json?v=' + Date.now(), { cache: 'no-store' })
+// Mude para:
+fetch('fotos_de_WhatsApp.json?v=' + Date.now(), { cache: 'no-store' })
