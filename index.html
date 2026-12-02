@@ -24,90 +24,64 @@
   <iframe id="telaSistema" title="Marcondes Mão na Obra" allow="geolocation; camera; microphone; clipboard-write; autoplay"></iframe>
 
   <script>
-    // ===============================================================
-    // CONTROLE DO SISTEMA: DEIXE "ativado" NA TELA QUE DEVE ABRIR
-    // ===============================================================
-    const TELAS = {
-      "manutencao.html": "ativado",
-      "Aplicativo.html": "desativado"
-    };
+    const ARQUIVO_APP = "Aplicativo.html";
+    const ARQUIVO_MANUT = "manutencao.html";
+    const ARQUIVO_CONTROLE = "fotos_de_WhatsApp";
 
     const iframe = document.getElementById('telaSistema');
+    let arquivoAtual = "";
+    let conteudoAtual = "";
 
     function semCache(arquivo) {
       const sep = arquivo.includes('?') ? '&' : '?';
       return arquivo + sep + 'v=' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
     }
 
-    function pegarTelaLocal() {
-      for (const nome in TELAS) {
-        if (String(TELAS[nome]).toLowerCase().trim() === 'ativado') {
-          return nome.trim();
-        }
-      }
-      return 'Aplicativo.html';
-    }
+    async function verificarPainel() {
+      let destino = ARQUIVO_APP;
 
-    // Lê direto do texto do index.html no servidor qual arquivo está "ativado"
-    function lerTelaAtivadaDoServidor(htmlTexto) {
-      const bloco = htmlTexto.match(/const\s+TELAS\s*=\s*\{([\s\S]*?)\}/);
-      if (!bloco) return null;
-      const linhas = bloco[1].split('\n');
-      for (const linha of linhas) {
-        const par = linha.match(/["']([^"']+)["']\s*:\s*["']([^"']+)["']/);
-        if (par && par[2].toLowerCase().trim() === 'ativado') {
-          return par[1].trim();
-        }
-      }
-      return null;
-    }
-
-    let arquivoAtual = pegarTelaLocal();
-    let conteudoAtual = '';
-
-    // Abre imediatamente a tela ativada sem cache
-    iframe.src = semCache(arquivoAtual);
-
-    // Vigia por de trás a cada 3 segundos e atualiza a tela sozinho
-    async function vigiarSistema() {
+      // 1. Lê a decisão salva pelo seu Painel de Controle
       try {
-        // 1. Checa se você trocou "ativado" / "desativado" no index.html
-        const resIndex = await fetch(semCache('index.html'), {
+        const res = await fetch(semCache(ARQUIVO_CONTROLE), {
           cache: 'no-store',
           headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate', 'Pragma': 'no-cache' }
         });
-        if (resIndex.ok) {
-          const textoIndex = await resIndex.text();
-          const novaTelaAtiva = lerTelaAtivadaDoServidor(textoIndex);
-          if (novaTelaAtiva && novaTelaAtiva !== arquivoAtual) {
-            arquivoAtual = novaTelaAtiva;
-            conteudoAtual = '';
-            iframe.src = semCache(arquivoAtual);
-            return;
+        if (res.ok) {
+          const dados = await res.json();
+          const item = Array.isArray(dados) ? dados[0] : dados;
+          if (item && item.tela && String(item.tela).toLowerCase().includes('manut')) {
+            destino = ARQUIVO_MANUT;
           }
         }
+      } catch (e) {}
 
-        // 2. Checa se você atualizou o código dentro de Aplicativo.html ou manutencao.html
-        const resArquivo = await fetch(semCache(arquivoAtual), {
-          cache: 'no-store',
-          headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate', 'Pragma': 'no-cache' }
-        });
-        if (resArquivo.ok) {
-          const textoArquivo = await resArquivo.text();
-          if (textoArquivo && textoArquivo.trim().length > 50) {
-            if (conteudoAtual !== '' && textoArquivo !== conteudoAtual) {
-              conteudoAtual = textoArquivo;
+      // 2. Se mudou entre Manutenção e Aplicativo, troca na hora
+      if (destino !== arquivoAtual) {
+        arquivoAtual = destino;
+        conteudoAtual = "";
+        iframe.src = semCache(arquivoAtual);
+        return;
+      }
+
+      // 3. Se você editou algo dentro do arquivo aberto, atualiza também
+      try {
+        const resArq = await fetch(semCache(arquivoAtual), { cache: 'no-store' });
+        if (resArq.ok) {
+          const texto = await resArq.text();
+          if (texto && texto.trim().length > 50) {
+            if (conteudoAtual !== "" && texto !== conteudoAtual) {
+              conteudoAtual = texto;
               iframe.src = semCache(arquivoAtual);
-            } else if (conteudoAtual === '') {
-              conteudoAtual = textoArquivo;
+            } else if (conteudoAtual === "") {
+              conteudoAtual = texto;
             }
           }
         }
       } catch (e) {}
     }
 
-    vigiarSistema();
-    setInterval(vigiarSistema, 3000);
+    verificarPainel();
+    setInterval(verificarPainel, 3000);
   </script>
 </body>
 </html>
