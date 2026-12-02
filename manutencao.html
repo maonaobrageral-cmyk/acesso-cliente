@@ -2,100 +2,172 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
 
   <title>Manutenção - Marcondes Mão na Obra</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-    html, body { 
-      height: 100vh; 
-      height: 100dvh; 
-      width: 100vw; 
-      overflow: hidden; 
-      background: linear-gradient(135deg, #e6f0fa 0%, #d1e3f8 100%); 
-      color: #333; 
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    html, body {
+      height: 100vh;
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      background: linear-gradient(160deg, #0f172a 0%, #004494 55%, #0056b3 100%);
+      color: #ffffff;
     }
-    .container { 
-      height: 100%; 
-      width: 100%; 
-      display: flex; 
-      flex-direction: column; 
-      align-items: center; 
-      justify-content: center; 
-      text-align: center; 
-      padding: 16px 20px; 
+    .tela-cheia {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 32px 22px 28px;
     }
-    .profile-pic { 
-      width: 130px; 
-      height: 130px; 
-      border-radius: 50%; 
-      object-fit: cover; 
-      border: 4px solid #ffcc00; 
-      box-shadow: 0 10px 25px rgba(0, 86, 179, 0.22); 
-      animation: pulse 3s infinite ease-in-out; 
-      background-color: #fff; 
-      margin-bottom: 16px; 
-      flex-shrink: 0;
+    .topo-marca {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .profile-pic {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #facc15;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      animation: pulse 3s infinite ease-in-out;
+      background-color: #ffffff;
+      margin-bottom: 14px;
     }
     @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
-    .content { max-width: 500px; width: 100%; }
-    h1 { font-size: 24px; color: #0056b3; margin-bottom: 10px; line-height: 1.2; font-weight: 700; }
-    p { font-size: 15px; line-height: 1.5; color: #444; margin-bottom: 10px; }
-    .highlight { color: #0056b3; font-weight: 700; }
-    .alert-text { color: #d9534f; font-weight: 700; margin-top: 10px; margin-bottom: 10px; font-size: 16px; }
-    .progress-bar { width: 100%; max-width: 300px; height: 8px; background: #cbd6e2; border-radius: 10px; overflow: hidden; margin: 10px auto; }
-    .progress { height: 100%; width: 0%; background: linear-gradient(90deg, #ffcc00, #f0b400); border-radius: 10px; animation: loading 5s infinite ease-in-out; }
-    @keyframes loading { 0% { width: 5%; } 50% { width: 85%; } 100% { width: 5%; } }
-    .timer { font-size: 14px; color: #0056b3; font-weight: 700; background: #ffffff; padding: 8px 16px; border-radius: 8px; display: inline-block; box-shadow: 0 4px 12px rgba(0, 86, 179, 0.08); margin-bottom: 18px; }
-    .btn-whatsapp { 
-      display: inline-flex; 
-      align-items: center; 
-      justify-content: center; 
-      background-color: #25d366; 
-      color: #ffffff; 
-      text-decoration: none; 
-      padding: 12px 26px; 
-      border-radius: 50px; 
-      font-size: 16px; 
-      font-weight: 700; 
-      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); 
-      transition: all 0.25s ease; 
+
+    .badge-aviso {
+      background: rgba(250, 204, 21, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde047;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .centro-info {
+      max-width: 480px;
+      width: 100%;
+    }
+    h1 {
+      font-size: 27px;
+      color: #ffffff;
+      margin-bottom: 12px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+    p {
+      font-size: 15px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+    }
+    .highlight { color: #fde047; font-weight: 700; }
+
+    .progress-bar {
+      width: 100%;
+      max-width: 280px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 16px auto 12px;
+    }
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #facc15, #f59e0b);
+      border-radius: 10px;
+      animation: loading 4s infinite ease-in-out;
+    }
+    @keyframes loading { 0% { width: 8%; } 50% { width: 88%; } 100% { width: 8%; } }
+
+    .timer {
+      font-size: 14px;
+      color: #f8fafc;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 9px 18px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+
+    .rodape-acao {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-whatsapp {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #25d366;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 15px 24px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+      transition: all 0.2s ease;
       user-select: none;
     }
-    .btn-whatsapp:hover { transform: scale(1.04); box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5); }
-    .btn-whatsapp svg { width: 20px; height: 20px; margin-right: 8px; fill: currentColor; flex-shrink: 0; }
+    .btn-whatsapp:active { transform: scale(0.98); }
+    .btn-whatsapp svg { width: 20px; height: 20px; margin-right: 10px; fill: currentColor; flex-shrink: 0; }
+
     .btn-whatsapp.bloqueado {
-      background-color: #94a3b8;
-      color: #f8fafc;
+      background-color: rgba(148, 163, 184, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #cbd5e1;
       box-shadow: none;
       cursor: not-allowed;
       pointer-events: none;
-      opacity: 0.92;
     }
-    .btn-whatsapp.bloqueado:hover { transform: none; box-shadow: none; }
+    .sub-rodape {
+      font-size: 12px;
+      color: #94a3b8;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <img id="fotoPerfil" alt="Logo Marcondes Mão na Obra" class="profile-pic">
-    
-    <div class="content">
+  <div class="tela-cheia">
+    <div class="topo-marca">
+      <img id="fotoPerfil" alt="Logo Marcondes Mão na Obra" class="profile-pic">
+      <span class="badge-aviso">🚧 Sistema em Atualização</span>
+    </div>
+
+    <div class="centro-info">
       <h1>Estamos em Manutenção</h1>
-      <p>A empresa <span class="highlight">Marcondes Mão na Obra</span> está realizando uma atualização no sistema para continuar oferecendo a você um atendimento de excelência.</p>
-      <p>Estamos organizando nossa plataforma para os serviços de <strong>Construção, Reforma, Manutenção e Serviços Gerais</strong>.</p>
-      <p class="alert-text">🚧 O acesso será liberado em até 6 horas! 🚧</p>
+      <p>A <span class="highlight">Marcondes Mão na Obra</span> está atualizando a plataforma para garantir um atendimento mais rápido e completo em <strong>Construção, Reforma e Serviços Gerais</strong>.</p>
       <div class="progress-bar"><div class="progress"></div></div>
-      <div>
-        <div class="timer" id="timer">Calculando tempo restante...</div>
-      </div>
-      
+      <div class="timer" id="timer">Calculando tempo restante...</div>
+    </div>
+
+    <div class="rodape-acao">
       <a id="linkWhatsApp" class="btn-whatsapp bloqueado" aria-disabled="true">
         <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
-        Bloqueado
+        Atendimento Bloqueado
       </a>
+      <span class="sub-rodape" id="legendaZap">O acesso será liberado automaticamente assim que concluirmos.</span>
     </div>
   </div>
 
@@ -109,60 +181,31 @@
       return caminho + sep + 'v=' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
     }
 
-    function lerCampo(objeto, nomesPossiveis) {
-      if (!objeto || typeof objeto !== 'object') return null;
-      const chaves = Object.keys(objeto);
-      for (const nome of nomesPossiveis) {
-        const chaveEncontrada = chaves.find(k => k.toLowerCase().trim() === nome.toLowerCase());
-        if (chaveEncontrada && objeto[chaveEncontrada] !== undefined && objeto[chaveEncontrada] !== null) {
-          return objeto[chaveEncontrada];
-        }
-      }
-      return null;
-    }
-
-    // 1. Foto sem piscar
     const foto = document.getElementById('fotoPerfil');
     let arquivoFotoAtual = FOTO_PADRAO;
-    let assinaturaFotoAtual = null;
 
     foto.onerror = function() {
       this.onerror = null;
-      this.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='130' height='130'><rect width='100%' height='100%' fill='%230056b3'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='%23ffcc00' font-family='Segoe UI, sans-serif' font-size='44' font-weight='bold'>MM</text></svg>";
+      this.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='124' height='124'><rect width='100%' height='100%' fill='%230056b3'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='%23facc15' font-family='Segoe UI, sans-serif' font-size='42' font-weight='bold'>MM</text></svg>";
     };
 
-    function trocarFotoSuave(caminho) {
+    function carregarFoto(caminho) {
       if (!caminho) return;
-      const urlFinal = caminho.startsWith('data:image') ? caminho : linkSemCache(caminho);
-      const buffer = new Image();
-      buffer.onload = function() { foto.src = urlFinal; };
-      buffer.src = urlFinal;
+      const urlFinal = linkSemCache(caminho);
+      const img = new Image();
+      img.onload = function() { foto.src = urlFinal; };
+      img.src = urlFinal;
     }
-    trocarFotoSuave(arquivoFotoAtual);
+    carregarFoto(arquivoFotoAtual);
 
-    async function verificarMudancaNaFoto(novoCaminho) {
-      const alvo = novoCaminho || arquivoFotoAtual;
-      if (!alvo || alvo.startsWith('data:image')) return;
-      try {
-        const res = await fetch(linkSemCache(alvo), { method: 'HEAD', cache: 'no-store' });
-        if (!res.ok) return;
-        const assinatura = res.headers.get('etag') || res.headers.get('last-modified') || res.headers.get('content-length');
-        const mudouCaminho = alvo !== arquivoFotoAtual;
-        const mudouArquivo = assinaturaFotoAtual && assinatura && assinatura !== assinaturaFotoAtual;
-        arquivoFotoAtual = alvo;
-        if (assinatura) assinaturaFotoAtual = assinatura;
-        if (mudouCaminho || mudouArquivo) trocarFotoSuave(arquivoFotoAtual);
-      } catch (e) {}
-    }
-
-    // 2. Botão WhatsApp (Bloqueado se sem número)
     let estadoBotaoAtual = 'bloqueado';
 
-    function atualizarBotaoWhatsApp(valorBruto) {
+    function atualizarBotaoWhatsApp(valorBruto, forcarBloqueio) {
       const btn = document.getElementById('linkWhatsApp');
+      const legenda = document.getElementById('legendaZap');
       let linkValido = null;
 
-      if (valorBruto && typeof valorBruto === 'string') {
+      if (!forcarBloqueio && valorBruto && typeof valorBruto === 'string') {
         const limpo = valorBruto.trim();
         const apenasNumeros = limpo.replace(/\D/g, '');
         if (limpo.startsWith('http://') || limpo.startsWith('https://')) {
@@ -180,6 +223,7 @@
           btn.classList.remove('bloqueado');
           btn.removeAttribute('aria-disabled');
           btn.innerHTML = ICONE_WHATSAPP + 'Falar no WhatsApp';
+          legenda.textContent = 'Precisa de atendimento urgente? Fale direto com nossa equipe.';
           estadoBotaoAtual = linkValido;
         }
       } else if (estadoBotaoAtual !== 'bloqueado') {
@@ -188,52 +232,32 @@
         btn.removeAttribute('rel');
         btn.classList.add('bloqueado');
         btn.setAttribute('aria-disabled', 'true');
-        btn.innerHTML = ICONE_CADEADO + 'Bloqueado';
+        btn.innerHTML = ICONE_CADEADO + 'Atendimento Bloqueado';
+        legenda.textContent = 'O acesso será liberado automaticamente assim que concluirmos.';
         estadoBotaoAtual = 'bloqueado';
       }
     }
 
-    // 3. Lê o arquivo fotos_de_WhatsApp (com ou sem .json)
-    async function lerArquivoWhatsAppEFoto() {
-      const nomesArquivo = ['fotos_de_WhatsApp', 'fotos_de_WhatsApp.json'];
-      for (const nome of nomesArquivo) {
-        try {
-          const res = await fetch(linkSemCache(nome), { cache: 'no-store' });
-          if (!res.ok) continue;
-          const texto = await res.text();
-          if (!texto || !texto.trim()) continue;
+    async function sincronizarPainel() {
+      try {
+        const res = await fetch(linkSemCache('fotos_de_WhatsApp.json'), { cache: 'no-store' });
+        if (!res.ok) return;
+        const dados = await res.json();
+        const item = Array.isArray(dados) ? dados[0] : dados;
+        if (!item || typeof item !== 'object') return;
 
-          try {
-            const dados = JSON.parse(texto);
-            const item = Array.isArray(dados) ? dados[0] : dados;
-            if (item && typeof item === 'object') {
-              let linkZap = lerCampo(item, ['whatsapp', 'linkwhatsapp', 'link_whatsapp', 'link', 'url', 'numero', 'telefone', 'zap']);
-              if (!linkZap) {
-                linkZap = Object.values(item).find(v => typeof v === 'string' && (v.includes('wa.me') || v.includes('whatsapp.com')));
-              }
-              atualizarBotaoWhatsApp(linkZap);
+        atualizarBotaoWhatsApp(item.whatsapp || '', item.whatsappBloqueado === true);
 
-              let fotoJson = lerCampo(item, ['fotoperfil', 'foto_perfil', 'foto', 'logo', 'perfil', 'avatar', 'imagem', 'imagem_perfil']);
-              if (Array.isArray(fotoJson)) fotoJson = fotoJson[0];
-              await verificarMudancaNaFoto((fotoJson && typeof fotoJson === 'string' && fotoJson.trim()) ? fotoJson.trim() : FOTO_PADRAO);
-              return;
-            }
-          } catch (erroJson) {
-            const matchLink = texto.match(/https?:\/\/[^\s"'<>]+/);
-            atualizarBotaoWhatsApp(matchLink ? matchLink[0] : texto);
-            await verificarMudancaNaFoto(FOTO_PADRAO);
-            return;
-          }
-        } catch (e) {}
-      }
-      atualizarBotaoWhatsApp(null);
-      await verificarMudancaNaFoto(FOTO_PADRAO);
+        if (item.foto && item.foto !== arquivoFotoAtual) {
+          arquivoFotoAtual = item.foto;
+          carregarFoto(arquivoFotoAtual);
+        }
+      } catch (e) {}
     }
 
-    lerArquivoWhatsAppEFoto();
-    setInterval(lerArquivoWhatsAppEFoto, 4000);
+    sincronizarPainel();
+    setInterval(sincronizarPainel, 3000);
 
-    // 4. Contador de 6 horas
     let fim = localStorage.getItem('fimManutencao');
     if (!fim) {
       fim = Date.now() + (6 * 60 * 60 * 1000);
@@ -245,11 +269,11 @@
     function atualizarTimer() {
       const restante = fim - Date.now();
       const elTimer = document.getElementById('timer');
-      if (restante <= 0) { elTimer.innerText = '⏳ Finalizando...'; return; }
+      if (restante <= 0) { elTimer.innerText = '⏳ Finalizando ajustes...'; return; }
       const h = Math.floor(restante / (1000 * 60 * 60)).toString().padStart(2, '0');
       const m = Math.floor((restante % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
       const s = Math.floor((restante % (1000 * 60)) / 1000).toString().padStart(2, '0');
-      elTimer.innerText = `⏱️ Tempo restante: ${h}h ${m}m ${s}s`;
+      elTimer.innerText = `⏱️ Previsão de retorno: ${h}h ${m}m ${s}s`;
     }
     setInterval(atualizarTimer, 1000);
     atualizarTimer();
