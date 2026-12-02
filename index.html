@@ -1,21 +1,286 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Carregando...</title>
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+
+  <title>Manutenção - Marcondes Mão na Obra</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+    html, body {
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: linear-gradient(135deg, #e6f0fa 0%, #d1e3f8 100%);
+      color: #333;
+    }
+
+    .container {
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 20px;
+    }
+
+    /* FOTO DE PERFIL E FALLBACK */
+    .profile-wrapper {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 4px solid #ffcc00;
+      box-shadow: 0 10px 25px rgba(0, 86, 179, 0.2);
+      animation: pulse 3s infinite;
+      background-color: #0056b3;
+      margin-bottom: 18px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-pic {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background-color: #fff;
+      display: block;
+    }
+
+    .profile-fallback {
+      color: #ffcc00;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* TEXTOS */
+    .content {
+      max-width: 500px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 { font-size: 24px; color: #0056b3; margin-bottom: 10px; line-height: 1.2; }
+    p { font-size: 15px; line-height: 1.5; color: #444; margin-bottom: 10px; }
+    .highlight { color: #0056b3; font-weight: 700; }
+    .alert-text { color: #d9534f; font-weight: 700; margin-top: 8px; margin-bottom: 10px; font-size: 16px; }
+
+    /* BARRA E CONTADOR */
+    .progress-bar {
+      width: 100%;
+      max-width: 300px;
+      height: 8px;
+      background: #cbd6e2;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 8px auto 12px;
+    }
+
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ffcc00, #f0b400);
+      border-radius: 10px;
+      animation: loading 5s infinite;
+    }
+
+    @keyframes loading {
+      0% { width: 5%; }
+      50% { width: 85%; }
+      100% { width: 5%; }
+    }
+
+    .timer {
+      font-size: 14px;
+      color: #0056b3;
+      font-weight: 700;
+      background: #ffffff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      display: inline-block;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      margin-bottom: 22px;
+    }
+
+    /* BOTÃO WHATSAPP */
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #25d366;
+      color: white;
+      text-decoration: none;
+      padding: 13px 26px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+      transition: transform 0.2s;
+    }
+
+    .btn-whatsapp:hover { transform: scale(1.05); }
+    .btn-whatsapp svg { width: 22px; height: 22px; margin-right: 8px; fill: currentColor; }
+  </style>
 </head>
-<body style="background:#e6f0fa;">
+<body id="pagina-manutencao">
+  <div class="container">
+    <div class="profile-wrapper" id="profileWrapper">
+      <img
+        id="fotoPerfil"
+        src="file_00000000e7b4820eae64ccd78f20da50.png"
+        alt="Logo Marcondes Mão na Obra"
+        class="profile-pic"
+      />
+    </div>
+
+    <div class="content">
+      <h1>Estamos em Manutenção</h1>
+      <p>A empresa <span class="highlight">Marcondes Mão na Obra</span> está realizando uma atualização no sistema para continuar oferecendo a você um atendimento de excelência.</p>
+      <p>Estamos organizando nossa plataforma para os serviços de <strong>Construção, Reforma, Manutenção e Serviços Gerais</strong>.</p>
+      <p class="alert-text">🚧 O acesso será liberado em até 6 horas! 🚧</p>
+
+      <div class="progress-bar"><div class="progress"></div></div>
+      <div class="timer" id="timer">Calculando tempo restante...</div>
+
+      <!-- JÁ COMEÇA COM O LINK PADRÃO VÁLIDO (NUNCA ABRE #) -->
+      <a
+        href="https://wa.me/5512982159309"
+        id="linkWhatsApp"
+        class="btn-whatsapp"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.127.554 4.195 1.606 6.026L.056 24l6.092-1.598c1.76.96 3.762 1.469 5.883 1.469 6.646 0 12.031-5.385 12.031-12.031S18.677 0 12.031 0zm0 22.013c-1.829 0-3.611-.492-5.166-1.423l-.37-.22-3.833 1.006 1.023-3.736-.242-.385a9.957 9.957 0 0 1-1.53-5.224c0-5.523 4.493-10.016 10.017-10.016 5.524 0 10.017 4.493 10.017 10.016 0 5.524-4.493 10.017-10.017 10.017zm5.502-7.502c-.301-.15-1.781-.879-2.056-.979-.276-.1-.476-.15-.677.15-.2.301-.777.979-.952 1.179-.175.2-.351.226-.652.075-.301-.15-1.272-.469-2.422-1.494-.896-.799-1.5-1.786-1.675-2.087-.175-.301-.019-.464.132-.613.136-.134.301-.351.451-.526.15-.175.2-.301.301-.501.1-.2.05-.376-.025-.526-.075-.15-.677-1.63-.927-2.231-.244-.586-.492-.507-.677-.516l-.577-.01c-.2 0-.526.075-.802.376-.276.301-1.053 1.029-1.053 2.509 0 1.48 1.078 2.91 1.228 3.11.15.2 2.121 3.239 5.137 4.542.718.31 1.278.495 1.715.634.721.229 1.378.197 1.897.12.578-.087 1.781-.728 2.032-1.431.251-.702.251-1.305.175-1.431-.075-.126-.276-.201-.577-.351z"/></svg>
+        Falar no WhatsApp
+      </a>
+    </div>
+  </div>
+
   <script>
-    fetch('config.json?v=' + Date.now(), { cache: 'no-store' })
-      .then(res => res.json())
-      .then(data => {
-        if (data.manutencao === true) {
-          window.location.replace('manutencao.html?v=' + Date.now());
-        } else {
-          window.location.replace('Aplicativo.html?v=' + Date.now());
+    // =======================================================
+    // CONFIGURAÇÕES RÁPIDAS (EDITE AQUI QUANDO PRECISAR)
+    // =======================================================
+    const CONFIG = {
+      whatsappPadrao: 'https://wa.me/5512982159309',
+      arquivoWhatsapp: 'WhatsApp_index.html',
+      arquivoFoto: 'file_00000000e7b4820eae64ccd78f20da50.png',
+      // Mude este ID (ex: 'manutencao_v2') sempre que abrir uma nova manutenção
+      idManutencao: 'manutencao_v1',
+      // Opcional: coloque uma data/hora fixa (ex: '2026-12-02T18:00:00-03:00')
+      // para todos os clientes verem o mesmo horário. Deixe '' para contar 6h individuais.
+      horarioFixoRetorno: '',
+      duracaoHoras: 6
+    };
+
+    // =======================================================
+    // 1. FOTO SEM CACHE E COM FALLBACK SE FALHAR
+    // =======================================================
+    const foto = document.getElementById('fotoPerfil');
+    const wrapper = document.getElementById('profileWrapper');
+
+    foto.onerror = function () {
+      wrapper.innerHTML = '<span class="profile-fallback">MM</span>';
+    };
+    foto.src = CONFIG.arquivoFoto + '?v=' + Date.now();
+
+    // =======================================================
+    // 2. ATUALIZAÇÃO SEGURA DO LINK DO WHATSAPP
+    // =======================================================
+    async function atualizarWhatsApp() {
+      try {
+        const resposta = await fetch(CONFIG.arquivoWhatsapp + '?v=' + Date.now(), { cache: 'no-store' });
+        if (!resposta.ok) return;
+
+        const texto = (await resposta.text()).trim();
+        // Só aplica se for realmente um link válido do WhatsApp
+        if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(texto)) {
+          document.getElementById('linkWhatsApp').href = texto;
         }
-      }).catch(() => window.location.replace('Aplicativo.html'));
+      } catch (e) {
+        document.getElementById('linkWhatsApp').href = CONFIG.whatsappPadrao;
+      }
+    }
+
+    // =======================================================
+    // 3. VIGIA SILENCIOSO (NÃO PISCA A TELA DO CLIENTE)
+    // =======================================================
+    async function verificarLiberacaoDoApp() {
+      try {
+        const resposta = await fetch(window.location.pathname + '?v=' + Date.now(), { cache: 'no-store' });
+        if (!resposta.ok) return;
+
+        const htmlAtual = await resposta.text();
+        // Só recarrega a página quando a marca da tela de manutenção sumir do index.html
+        if (!htmlAtual.includes('id="pagina-manutencao"')) {
+          window.location.reload();
+        }
+      } catch (e) {
+        // Sem internet momentânea: não faz nada e tenta no próximo ciclo
+      }
+    }
+
+    atualizarWhatsApp();
+    setInterval(() => {
+      verificarLiberacaoDoApp();
+      atualizarWhatsApp();
+    }, 10000); // Verifica a cada 10s sem piscar a tela
+
+    // =======================================================
+    // 4. CONTADOR VERSIONADO (NÃO TRAVA MANUTENÇÕES FUTURAS)
+    // =======================================================
+    function obterTimestampFinal() {
+      if (CONFIG.horarioFixoRetorno) {
+        const dataFixa = new Date(CONFIG.horarioFixoRetorno).getTime();
+        if (!isNaN(dataFixa)) return dataFixa;
+      }
+
+      const chaveStorage = 'fim_' + CONFIG.idManutencao;
+      let fimSalvo = Number(localStorage.getItem(chaveStorage));
+
+      if (!fimSalvo || isNaN(fimSalvo)) {
+        fimSalvo = Date.now() + CONFIG.duracaoHoras * 60 * 60 * 1000;
+        localStorage.setItem(chaveStorage, String(fimSalvo));
+      }
+      return fimSalvo;
+    }
+
+    const fimManutencao = obterTimestampFinal();
+
+    function atualizarTimer() {
+      const restante = fimManutencao - Date.now();
+      const elTimer = document.getElementById('timer');
+
+      if (restante <= 0) {
+        elTimer.innerText = '⏳ Finalizando liberação...';
+        return;
+      }
+
+      const h = Math.floor(restante / (1000 * 60 * 60)).toString().padStart(2, '0');
+      const m = Math.floor((restante % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+      const s = Math.floor((restante % (1000 * 60)) / 1000).toString().padStart(2, '0');
+
+      elTimer.innerText = `⏱️ Tempo restante: ${h}h ${m}m ${s}s`;
+    }
+
+    setInterval(atualizarTimer, 1000);
+    atualizarTimer();
   </script>
 </body>
 </html>
