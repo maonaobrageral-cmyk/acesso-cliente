@@ -382,11 +382,16 @@
           <option value="6" selected>6 horas</option>
           <option value="12">12 horas</option>
           <option value="24">24 horas (1 dia)</option>
+          <option value="48">48 horas (2 dias)</option>
+          <option value="72">72 horas (3 dias)</option>
+          <option value="168">1 semana (7 dias / 168h)</option>
+          <option value="336">2 semanas (14 dias / 336h)</option>
+          <option value="720">1 mês (30 dias / 720h)</option>
           <option value="custom">Outro tempo em horas...</option>
         </select>
 
         <div id="boxTempoCustom" class="oculto" style="margin-top: 10px;">
-          <input type="number" id="inputHorasCustom" min="1" max="168" placeholder="Digite a quantidade de horas (ex: 8)" />
+          <input type="number" id="inputHorasCustom" min="1" max="8760" placeholder="Digite a quantidade de horas (ex: 8, 48, 168, 720)" />
         </div>
         <p class="nota">Ao publicar em manutenção, o cronômetro inicia automaticamente com esse tempo na tela do cliente.</p>
       </section>
@@ -549,7 +554,7 @@
     function preencherSeletorTempo(horas) {
       const h = parseInt(horas, 10) || 6;
       const sel = document.getElementById('selectTempo');
-      const opcoesFixas = ['1', '2', '3', '4', '6', '12', '24'];
+      const opcoesFixas = ['1', '2', '3', '4', '6', '12', '24', '48', '72', '168', '336', '720'];
       if (opcoesFixas.includes(String(h))) {
         sel.value = String(h);
         document.getElementById('boxTempoCustom').classList.add('oculto');
