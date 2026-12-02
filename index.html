@@ -12,6 +12,7 @@
       font-family: 'Segoe UI', Tahoma, sans-serif;
     }
 
+    /* Fundo da página limpo e claro */
     body {
       min-height: 100vh;
       display: flex;
@@ -22,6 +23,7 @@
       padding: 20px;
     }
 
+    /* Cartão principal */
     .container {
       max-width: 850px;
       width: 100%;
@@ -29,22 +31,24 @@
       border-radius: 20px;
       padding: 40px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-      border-top: 8px solid #0056b3;
+      border-top: 8px solid #0056b3; /* Azul da sua logo */
       
+      /* Flexbox para colocar a imagem ao lado do texto sem quebrar linha */
       display: flex;
       flex-direction: row;
       align-items: center;
       gap: 40px;
     }
 
+    /* Estilo da Foto de Perfil (Logo) */
     .profile-pic {
       width: 200px;
       height: 200px;
       border-radius: 50%;
       object-fit: cover;
-      border: 4px solid #ffcc00;
+      border: 4px solid #ffcc00; /* Amarelo da sua logo */
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-      flex-shrink: 0;
+      flex-shrink: 0; /* Impede que a imagem diminua e quebre a linha */
       animation: pulse 3s infinite;
     }
 
@@ -53,6 +57,7 @@
       50%      { transform: scale(1.03); }
     }
 
+    /* Conteúdo de texto */
     .content {
       flex: 1;
     }
@@ -84,6 +89,7 @@
       font-size: 17px;
     }
 
+    /* Barra de progresso */
     .progress-bar {
       width: 100%;
       height: 8px;
@@ -98,8 +104,7 @@
       width: 0%;
       background: linear-gradient(90deg, #ffcc00, #f0b400);
       border-radius: 10px;
-      /* Animação um pouco mais lenta para dar ideia de tempo longo */
-      animation: loading 10s infinite; 
+      animation: loading 3s infinite;
     }
 
     @keyframes loading {
@@ -109,18 +114,15 @@
     }
 
     .timer {
-      font-size: 16px;
-      color: #0056b3;
-      font-weight: 700;
-      background: #e6f0fa;
-      padding: 10px;
-      border-radius: 8px;
-      display: inline-block;
+      font-size: 14px;
+      color: #777;
+      font-weight: 600;
     }
 
+    /* Responsividade para celulares: mantém lado a lado mas diminui o tamanho */
     @media (max-width: 650px) {
       .container {
-        flex-direction: row;
+        flex-direction: row; /* Mantém a foto ao lado do texto */
         padding: 25px 20px;
         gap: 15px;
       }
@@ -143,11 +145,6 @@
       .alert-text {
         font-size: 14px;
       }
-
-      .timer {
-        font-size: 13px;
-        padding: 8px;
-      }
     }
   </style>
 </head>
@@ -169,54 +166,37 @@
         Estamos organizando nossa plataforma para os serviços de <strong>Construção, Reforma, Manutenção e Serviços Gerais</strong>.
       </p>
 
-      <!-- Mensagem avisando do limite de 6 horas -->
-      <p class="alert-text">🚧 O acesso será liberado em até 6 horas! 🚧</p>
+      <p class="alert-text">🚧 O acesso será liberado em breve! 🚧</p>
 
       <div class="progress-bar">
         <div class="progress"></div>
       </div>
 
-      <!-- Contador atualizado -->
-      <div class="timer" id="timer">Calculando tempo restante...</div>
+      <div class="timer" id="timer">Aguarde alguns instantes...</div>
     </div>
   </div>
 
   <script>
-    // ⏱️ Contador regressivo definido para 6 HORAS
-    const TEMPO_ESTIMADO_HORAS = 6;
-    
-    // Cálculo: Horas * Minutos * Segundos * Milissegundos
-    const fim = Date.now() + (TEMPO_ESTIMADO_HORAS * 60 * 60 * 1000);
+    // ⏱️ Contador regressivo (ex.: 15 minutos)
+    const TEMPO_ESTIMADO_MINUTOS = 15;
+    const fim = Date.now() + TEMPO_ESTIMADO_MINUTOS * 60 * 1000;
 
     function atualizarTimer() {
       const restante = fim - Date.now();
 
-      // Se o tempo acabar
       if (restante <= 0) {
         document.getElementById('timer').innerText =
           '⏳ Finalizando os últimos detalhes... Tente novamente em instantes!';
         return;
       }
 
-      // Cálculo de Horas, Minutos e Segundos
-      const horas = Math.floor(restante / (1000 * 60 * 60));
-      const minutos = Math.floor((restante % (1000 * 60 * 60)) / (1000 * 60));
-      const segundos = Math.floor((restante % (1000 * 60)) / 1000);
-
-      // Formatação para adicionar o zero à esquerda (ex: 09h 05m 03s)
-      const hFormat = horas.toString().padStart(2, '0');
-      const mFormat = minutos.toString().padStart(2, '0');
-      const sFormat = segundos.toString().padStart(2, '0');
-
-      // Atualiza o texto na tela
+      const min = Math.floor(restante / 60000);
+      const seg = Math.floor((restante % 60000) / 1000);
       document.getElementById('timer').innerText =
-        `⏱️ Tempo restante: ${hFormat}h ${mFormat}m ${sFormat}s`;
+        `⏱️ Tempo estimado: ${min}m ${seg.toString().padStart(2, '0')}s`;
     }
 
-    // Atualiza o contador a cada 1 segundo
     setInterval(atualizarTimer, 1000);
-    
-    // Executa uma vez imediatamente para não ficar "Calculando..."
     atualizarTimer();
   </script>
 
