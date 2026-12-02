@@ -230,15 +230,14 @@
 
   <script>
     // =========================================================
-    // DEFINA AQUI A SENHA PARA ABRIR O SEU PAINEL
+    // SENHA PARA ABRIR O PAINEL E ARQUIVO JSON DE CONTROLE
     // =========================================================
     const SENHA_PAINEL = "2026";
-    const ARQUIVO_DADOS = "fotos_de_WhatsApp";
+    const ARQUIVO_DADOS = "fotos_de_WhatsApp.json";
 
     let telaSelecionada = "aplicativo";
     let shaArquivoAtual = null;
 
-    // Detecta automaticamente seu usuário e repositório do GitHub
     function detectarRepositorioPadrao() {
       const host = window.location.hostname;
       const partesCaminho = window.location.pathname.split('/').filter(Boolean);
@@ -246,13 +245,12 @@
         const usuario = host.split('.')[0];
         const repo = (partesCaminho.length > 0 && !partesCaminho[0].includes('.'))
           ? partesCaminho[0]
-          : host;
+          : "acesso-cliente";
         return usuario + '/' + repo;
       }
-      return "maonaobrageneral-cmyk/maonaobrageneral-cmyk.github.io";
+      return "maonaobrageneral-cmyk/acesso-cliente";
     }
 
-    // Controle de Login
     function entrarNoPainel() {
       const digitada = document.getElementById('campoSenha').value.trim();
       const aviso = document.getElementById('avisoLogin');
@@ -322,7 +320,7 @@
       el.className = "aviso " + tipo;
     }
 
-    // Lê os dados atuais direto do GitHub
+    // Lê os dados atuais direto de fotos_de_WhatsApp.json no GitHub
     async function carregarDadosAtuais() {
       const repo = localStorage.getItem('gh_repo') || detectarRepositorioPadrao();
       const token = localStorage.getItem('gh_token') || "";
@@ -349,12 +347,13 @@
 
         const conteudoDecodificado = decodeURIComponent(escape(atob(info.content.replace(/\n/g, ''))));
         const dados = JSON.parse(conteudoDecodificado);
+        const item = Array.isArray(dados) ? dados[0] : dados;
 
-        const modoAtual = (dados.tela || "aplicativo").toLowerCase();
+        const modoAtual = (item.tela || (item.manutencao ? "manutencao" : "aplicativo")).toLowerCase();
         selecionarTela(modoAtual.includes('manut') ? 'manutencao' : 'aplicativo');
 
-        document.getElementById('inputWhatsapp').value = dados.whatsapp || "";
-        if (dados.foto) document.getElementById('inputFoto').value = dados.foto;
+        document.getElementById('inputWhatsapp').value = item.whatsapp || "";
+        if (item.foto) document.getElementById('inputFoto').value = item.foto;
 
         if (modoAtual.includes('manut')) {
           badge.textContent = "🚧 No ar agora: MANUTENÇÃO";
@@ -369,7 +368,7 @@
       }
     }
 
-    // Grava as alterações no GitHub com um clique
+    // Grava as alterações em fotos_de_WhatsApp.json com um clique
     async function salvarNoGitHub() {
       const token = document.getElementById('inputToken').value.trim();
       const repo = document.getElementById('inputRepo').value.trim();
@@ -400,7 +399,6 @@
       const base64Json = btoa(unescape(encodeURIComponent(textoJson)));
 
       try {
-        // Busca o SHA mais recente antes de gravar para evitar conflito
         const checkRes = await fetch(`https://api.github.com/repos/${repo}/contents/${ARQUIVO_DADOS}?t=${Date.now()}`, {
           headers: { 'Authorization': 'token ' + token }
         });
