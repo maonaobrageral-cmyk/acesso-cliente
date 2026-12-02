@@ -1,62 +1,110 @@
-<script>
-    // FUNÇÃO QUE PUXA OS DADOS
-    async function carregarInformacoes() {
-        try {
-            // Tenta buscar o JSON adicionando um número aleatório para burlar o cache
-            const resposta = await fetch('fotos_de_WhatsApp.json?nocache=' + new Date().getTime(), { cache: 'no-store' });
-            
-            if (!resposta.ok) {
-                throw new Error("Arquivo JSON não encontrado! Verifique o nome.");
-            }
-            
-            const data = await resposta.json();
-            console.log("Dados recebidos do JSON:", data); // Mostra no console o que ele leu
+ 
 
-            // 1. Atualiza a Imagem
-            const imgElement = document.getElementById('fotoPerfil');
-            if (data.foto) {
-                // Tenta carregar a imagem com quebra de cache
-                imgElement.src = data.foto + "?nocache=" + new Date().getTime();
-                
-                // Se a imagem não existir ou o nome estiver errado, avisa no console
-                imgElement.onerror = () => {
-                    console.error("ERRO: A imagem " + data.foto + " não foi encontrada na pasta. Verifique se o nome e a extensão (.png, .jpg) estão corretos.");
-                };
-            }
 
-            // 2. Atualiza o Link do WhatsApp
-            if (data.whatsapp) {
-                document.getElementById('linkWhatsApp').href = data.whatsapp;
-            }
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Controle - Marcondes</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #1e293b; color: white; padding: 20px; display: flex; justify-content: center; margin: 0; min-height: 100vh; align-items: center; }
+    .painel { background: #334155; padding: 30px; border-radius: 10px; width: 100%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    h1 { text-align: center; margin-bottom: 20px; color: #fbbf24; font-size: 24px; }
+    label { display: block; margin-top: 15px; font-weight: bold; font-size: 14px; color: #cbd5e1; }
+    input[type="text"], input[type="password"] { width: 100%; padding: 10px; margin-top: 5px; border-radius: 5px; border: none; font-size: 16px; box-sizing: border-box; }
+    .switch-container { display: flex; align-items: center; justify-content: space-between; background: #1e293b; padding: 15px; border-radius: 8px; margin-top: 20px; }
+    .switch { position: relative; display: inline-block; width: 60px; height: 34px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+    .slider:before { position: absolute; content: ""; height: 26px; width: 26px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+    input:checked + .slider { background-color: #10b981; }
+    input:checked + .slider:before { transform: translateX(26px); }
+    button { width: 100%; padding: 15px; margin-top: 25px; background: #fbbf24; color: #000; border: none; border-radius: 5px; font-size: 18px; font-weight: bold; cursor: pointer; }
+    button:hover { background: #f59e0b; }
+    .status { margin-top: 15px; text-align: center; font-size: 14px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="painel">
+    <h1>⚙️ Painel de Controle</h1>
+    <label>Senha de Acesso (Token do GitHub):</label>
+    <input type="password" id="token" placeholder="Cole aqui o ghp_..." />
+    <label>Link do WhatsApp:</label>
+    <input type="text" id="whatsapp" placeholder="https://wa.me/..." />
+    <label>Nome do Arquivo da Foto:</label>
+    <input type="text" id="foto" placeholder="file_000...png" />
+    <div class="switch-container">
+      <span>Modo Manutenção</span>
+      <label class="switch">
+        <input type="checkbox" id="manutencao">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <button onclick="salvarNoGitHub()">SALVAR ALTERAÇÕES</button>
+    <div class="status" id="status"></div>
+  </div>
+  <script>
+    const usuario = "maonaobragral-cmyk";
+    const repositorio = "acesso-cliente";
+    const arquivoConfig = "config.json";
 
-            // 3. Lógica do Timer (Mantida)
-            let fim = localStorage.getItem('fimManutencao') || (Date.now() + (6 * 60 * 60 * 1000));
-            localStorage.setItem('fimManutencao', fim);
-            fim = parseInt(fim);
-            
-            const restante = fim - Date.now();
-            if (restante <= 0) { 
-                document.getElementById('timer').innerText = '⏳ Finalizando...'; 
-            } else {
-                const h = Math.floor(restante / (1000 * 60 * 60)).toString().padStart(2, '0');
-                const m = Math.floor((restante % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
-                const s = Math.floor((restante % (1000 * 60)) / 1000).toString().padStart(2, '0');
-                document.getElementById('timer').innerText = `⏱️ Tempo restante: ${h}h ${m}m ${s}s`;
-            }
-
-            // 4. Se a manutenção acabou, manda pro app
-            if (data.manutencao === false) {
-                window.location.replace('Aplicativo.html');
-            }
-
-        } catch (erro) {
-            console.error("Falha ao carregar as configurações:", erro);
-        }
+    async function carregarDados() {
+      document.getElementById('token').value = localStorage.getItem('gh_token') || '';
+      try {
+        const res = await fetch(`https://raw.githubusercontent.com/${usuario}/${repositorio}/main/${arquivoConfig}?v=${Date.now()}`);
+        const data = await res.json();
+        document.getElementById('manutencao').checked = data.manutencao;
+        document.getElementById('whatsapp').value = data.whatsapp;
+        document.getElementById('foto').value = data.foto;
+      } catch (e) { console.log("Erro."); }
     }
 
-    // Roda a função a cada 3 segundos (bem mais rápido)
-    setInterval(carregarInformacoes, 3000);
-    
-    // Roda assim que a página abre
-    carregarInformacoes();
-</script>
+    async function salvarNoGitHub() {
+      const token = document.getElementById('token').value;
+      localStorage.setItem('gh_token', token);
+      if (!token) return alert("Cole a sua senha (Token) do GitHub!");
+
+      const statusDiv = document.getElementById('status');
+      statusDiv.innerText = "Salvando...";
+      statusDiv.style.color = "#fbbf24";
+
+      const novosDados = {
+        manutencao: document.getElementById('manutencao').checked,
+        whatsapp: document.getElementById('whatsapp').value,
+        foto: document.getElementById('foto').value
+      };
+
+      try {
+        const resGet = await fetch(`https://api.github.com/repos/${usuario}/${repositorio}/contents/${arquivoConfig}`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const fileData = await resGet.json();
+
+        const resPut = await fetch(`https://api.github.com/repos/${usuario}/${repositorio}/contents/${arquivoConfig}`, {
+          method: 'PUT',
+          headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: "Atualizado via Painel",
+            content: btoa(unescape(encodeURIComponent(JSON.stringify(novosDados, null, 2)))),
+            sha: fileData.sha
+          })
+        });
+
+        if (resPut.ok) {
+          statusDiv.innerText = "✅ Salvo! O site atualiza em 1 a 2 min.";
+          statusDiv.style.color = "#10b981";
+        } else {
+          statusDiv.innerText = "❌ Erro. Verifique a senha.";
+          statusDiv.style.color = "#ef4444";
+        }
+      } catch (e) {
+        statusDiv.innerText = "❌ Erro de conexão.";
+      }
+    }
+    carregarDados();
+  </script>
+</body>
+</html>
+
+
