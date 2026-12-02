@@ -2,254 +2,399 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Painel de Controle - Marcondes Mão na Obra</title>
+  <title>Painel Executivo - Marcondes Mão na Obra</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-    body {
-      min-height: 100dvh;
-      background: linear-gradient(135deg, #e6f0fa 0%, #d1e3f8 100%);
-      color: #1e293b;
-      padding: 20px 16px 40px;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
+    :root {
+      --azul-escuro: #0f172a;
+      --azul-marca: #0056b3;
+      --azul-claro: #e0f2fe;
+      --amarelo-marca: #f59e0b;
+      --verde: #16a34a;
+      --verde-bg: #dcfce7;
+      --vermelho: #dc2626;
+      --vermelho-bg: #fee2e2;
+      --cinza-fundo: #f8fafc;
+      --borda: #e2e8f0;
+      --texto: #1e293b;
+      --texto-suave: #64748b;
     }
-    .card {
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+    html, body {
       width: 100%;
-      max-width: 460px;
+      min-height: 100dvh;
+      background-color: var(--cinza-fundo);
+      color: var(--texto);
+      overflow-x: hidden;
+    }
+
+    /* TELA DE LOGIN EM TELA CHEIA */
+    .tela-login {
+      width: 100%;
+      min-height: 100dvh;
+      background: linear-gradient(160deg, #0f172a 0%, #0056b3 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px;
+      color: #ffffff;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    .login-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 18px;
+    }
+    .tela-login h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.5px; }
+    .tela-login p { font-size: 14px; color: #cbd5e1; margin-bottom: 28px; }
+    .tela-login label { display: block; font-size: 13px; font-weight: 600; color: #e2e8f0; margin-bottom: 8px; }
+    .tela-login input {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 16px;
+      outline: none;
+      margin-bottom: 16px;
+    }
+    .tela-login input::placeholder { color: #94a3b8; }
+    .tela-login input:focus { border-color: #38bdf8; background: rgba(255, 255, 255, 0.16); }
+
+    /* ESTRUTURA APP TELA CHEIA */
+    .app-shell {
+      width: 100%;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--cinza-fundo);
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #0056b3 100%);
+      color: #ffffff;
+      padding: 20px 18px 22px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.18);
+    }
+    .topbar-row {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .topbar span { font-size: 12px; color: #bae6fd; display: block; margin-top: 2px; }
+
+    .pill-status {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      letter-spacing: 0.2px;
+    }
+    .status-app { background: #22c55e; color: #052e16; }
+    .status-manut { background: #ef4444; color: #ffffff; }
+    .status-wait { background: #facc15; color: #422006; }
+
+    .main-area {
+      flex: 1;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 18px 16px 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .bloco {
       background: #ffffff;
-      border-radius: 20px;
-      padding: 24px 20px;
-      box-shadow: 0 12px 30px rgba(0, 86, 179, 0.14);
+      border-radius: 16px;
+      padding: 18px 16px;
+      border: 1px solid var(--borda);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
-    .header {
-      text-align: center;
-      margin-bottom: 22px;
-      border-bottom: 2px solid #f1f5f9;
-      padding-bottom: 16px;
-    }
-    .header h1 { font-size: 21px; color: #0056b3; margin-bottom: 4px; }
-    .header p { font-size: 13px; color: #64748b; }
-
-    .badge-status {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 50px;
+    .bloco-titulo {
       font-size: 13px;
-      font-weight: 700;
-      margin-top: 10px;
-    }
-    .status-app { background: #dcfce7; color: #166534; }
-    .status-manut { background: #fee2e2; color: #991b1b; }
-    .status-carregando { background: #fef9c3; color: #854d0e; }
-
-    .grupo { margin-bottom: 20px; }
-    .grupo label {
-      display: block;
-      font-size: 14px;
-      font-weight: 700;
-      color: #334155;
-      margin-bottom: 8px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--texto-suave);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .botoes-modo {
+    .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
-    .btn-modo {
-      padding: 14px 10px;
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
+
+    .card-opcao {
+      padding: 16px 12px;
+      border-radius: 14px;
+      border: 2px solid var(--borda);
       background: #f8fafc;
+      color: #475569;
       font-size: 14px;
       font-weight: 700;
-      color: #475569;
       cursor: pointer;
-      transition: all 0.2s;
+      text-align: center;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
     }
-    .btn-modo.ativo-app {
-      border-color: #16a34a;
-      background: #dcfce7;
-      color: #15803d;
+    .card-opcao .icone { font-size: 22px; }
+    .card-opcao.ativo-verde {
+      border-color: var(--verde);
+      background: var(--verde-bg);
+      color: #14532d;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.15);
     }
-    .btn-modo.ativo-manut {
-      border-color: #dc2626;
-      background: #fee2e2;
-      color: #b91c1c;
+    .card-opcao.ativo-vermelho {
+      border-color: var(--vermelho);
+      background: var(--vermelho-bg);
+      color: #7f1d1d;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.15);
+    }
+
+    label.campo-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--texto);
+      margin: 14px 0 6px;
     }
 
     input[type="text"], input[type="password"], input[type="tel"] {
       width: 100%;
-      padding: 12px 14px;
-      border: 2px solid #cbd5e1;
+      padding: 13px 14px;
       border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
       font-size: 15px;
+      color: var(--texto);
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, opacity 0.2s;
     }
-    input:focus { border-color: #0056b3; }
+    input:focus { border-color: var(--azul-marca); }
+    input.campo-desativado {
+      background: #f1f5f9;
+      color: #94a3b8;
+      border-color: #e2e8f0;
+    }
 
-    .linha-zap {
-      display: flex;
-      gap: 8px;
+    .nota {
+      font-size: 12px;
+      color: var(--texto-suave);
+      margin-top: 8px;
+      line-height: 1.45;
     }
-    .btn-limpar {
-      padding: 0 14px;
-      border: none;
+
+    .aviso {
+      padding: 14px;
       border-radius: 12px;
-      background: #e2e8f0;
-      color: #334155;
+      font-size: 14px;
       font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      white-space: nowrap;
+      text-align: center;
+      display: none;
     }
-    .dica { font-size: 12px; color: #64748b; margin-top: 6px; line-height: 1.4; }
+    .aviso.sucesso { display: block; background: var(--verde-bg); color: #14532d; border: 1px solid #86efac; }
+    .aviso.erro { display: block; background: var(--vermelho-bg); color: #7f1d1d; border: 1px solid #fca5a5; }
 
-    .btn-salvar {
+    /* BARRA FIXA INFERIOR PARA SALVAR */
+    .footer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--borda);
+      padding: 12px 16px;
+      z-index: 30;
+    }
+    .footer-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .btn-principal {
       width: 100%;
       padding: 15px;
       border: none;
       border-radius: 14px;
-      background: #0056b3;
+      background: linear-gradient(135deg, #0056b3 0%, #0284c7 100%);
       color: #ffffff;
       font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 86, 179, 0.28);
+      transition: transform 0.15s;
+    }
+    .btn-principal:active { transform: scale(0.98); }
+    .btn-principal:disabled { background: #94a3b8; box-shadow: none; cursor: wait; }
+
+    .btn-secundario {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 86, 179, 0.3);
-      transition: transform 0.15s, background 0.2s;
+      margin-top: 10px;
     }
-    .btn-salvar:active { transform: scale(0.98); }
-    .btn-salvar:disabled { background: #94a3b8; box-shadow: none; cursor: wait; }
 
-    .aviso {
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      text-align: center;
-      display: none;
-    }
-    .aviso.sucesso { display: block; background: #dcfce7; color: #166534; }
-    .aviso.erro { display: block; background: #fee2e2; color: #991b1b; }
-
-    .config-box {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px dashed #cbd5e1;
-    }
-    .link-config {
+    .link-toggle {
       background: none;
       border: none;
-      color: #0056b3;
+      color: var(--azul-marca);
       font-size: 13px;
-      font-weight: 600;
-      text-decoration: underline;
+      font-weight: 700;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .oculto { display: none; }
+
+    .oculto { display: none !important; }
   </style>
 </head>
 <body>
 
-  <!-- TELA 1: BLOQUEIO POR SENHA -->
-  <div class="card" id="telaLogin">
-    <div class="header">
-      <h1>🔒 Acesso Restrito</h1>
-      <p>Painel Administrativo - Marcondes Mão na Obra</p>
+  <!-- TELA 1: LOGIN -->
+  <div class="tela-login" id="telaLogin">
+    <div class="login-box">
+      <div class="login-logo">🔐</div>
+      <h1>Marcondes Mão na Obra</h1>
+      <p>Painel Executivo de Controle e Manutenção</p>
+      <label for="campoSenha">Senha de Administrador</label>
+      <input type="password" id="campoSenha" placeholder="Digite sua senha..." onkeyup="if(event.key==='Enter') entrarNoPainel()" />
+      <button class="btn-principal" onclick="entrarNoPainel()">Acessar Painel</button>
+      <div id="avisoLogin" class="aviso erro" style="margin-top: 14px;"></div>
     </div>
-    <div class="grupo">
-      <label for="campoSenha">Digite sua senha de administrador:</label>
-      <input type="password" id="campoSenha" placeholder="Senha..." />
-    </div>
-    <button class="btn-salvar" onclick="entrarNoPainel()">Entrar no Painel</button>
-    <div id="avisoLogin" class="aviso erro"></div>
   </div>
 
-  <!-- TELA 2: PAINEL DE CONTROLE -->
-  <div class="card oculto" id="telaPainel">
-    <div class="header">
-      <h1>⚙️ Controle do Sistema</h1>
-      <p>Marcondes Mão na Obra</p>
-      <div id="statusAtualBadge" class="badge-status status-carregando">Carregando status...</div>
-    </div>
-
-    <!-- ESCOLHA DA TELA -->
-    <div class="grupo">
-      <label>1. Qual tela deve aparecer para os clientes?</label>
-      <div class="botoes-modo">
-        <button type="button" id="btnApp" class="btn-modo" onclick="selecionarTela('aplicativo')">
-          ✅ Aplicativo Liberado
-        </button>
-        <button type="button" id="btnManut" class="btn-modo" onclick="selecionarTela('manutencao')">
-          🚧 Em Manutenção
-        </button>
+  <!-- TELA 2: PAINEL EM TELA CHEIA -->
+  <div class="app-shell oculto" id="telaPainel">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div>
+          <h1>Marcondes Mão na Obra</h1>
+          <span>Central de Controle em Tempo Real</span>
+        </div>
+        <div id="statusAtualBadge" class="pill-status status-wait">Conectando...</div>
       </div>
-    </div>
+    </header>
 
-    <!-- NÚMERO DO WHATSAPP -->
-    <div class="grupo">
-      <label for="inputWhatsapp">2. Número do WhatsApp (com DDD):</label>
-      <div class="linha-zap">
-        <input type="tel" id="inputWhatsapp" placeholder="Ex: 5512982159309" />
-        <button type="button" class="btn-limpar" onclick="bloquearWhatsapp()">Bloquear</button>
-      </div>
-      <p class="dica">Deixe vazio (ou toque em <strong>Bloquear</strong>) para deixar o botão bloqueado na tela de manutenção.</p>
-    </div>
+    <main class="main-area">
+      <div id="avisoPainel" class="aviso"></div>
 
-    <!-- NOME DA FOTO DE PERFIL -->
-    <div class="grupo">
-      <label for="inputFoto">3. Arquivo da Foto de Perfil:</label>
-      <input type="text" id="inputFoto" value="file_00000000e7b4820eae64ccd78f20da50.png" />
-    </div>
+      <!-- 1. MODO DO APLICATIVO -->
+      <section class="bloco">
+        <div class="bloco-titulo">
+          <span>1. Estado do Aplicativo</span>
+        </div>
+        <div class="grid-2">
+          <button type="button" id="btnApp" class="card-opcao" onclick="selecionarTela('aplicativo')">
+            <span class="icone">✅</span>
+            <span>Aplicativo Liberado</span>
+          </button>
+          <button type="button" id="btnManut" class="card-opcao" onclick="selecionarTela('manutencao')">
+            <span class="icone">🚧</span>
+            <span>Em Manutenção</span>
+          </button>
+        </div>
+      </section>
 
-    <button id="btnSalvar" class="btn-salvar" onclick="salvarNoGitHub()">💾 Salvar e Atualizar Agora</button>
-    <div id="avisoPainel" class="aviso"></div>
+      <!-- 2. CONTROLE INTELIGENTE DO WHATSAPP -->
+      <section class="bloco">
+        <div class="bloco-titulo">
+          <span>2. Botão de WhatsApp na Manutenção</span>
+        </div>
+        <div class="grid-2">
+          <button type="button" id="btnZapLiberado" class="card-opcao" onclick="definirBloqueioZap(false)">
+            <span class="icone">💬</span>
+            <span>WhatsApp Ativo</span>
+          </button>
+          <button type="button" id="btnZapBloqueado" class="card-opcao" onclick="definirBloqueioZap(true)">
+            <span class="icone">🔒</span>
+            <span>Bloquear Botão</span>
+          </button>
+        </div>
 
-    <!-- CONFIGURAÇÃO DA CHAVE DO GITHUB (FEITA SÓ UMA VEZ) -->
-    <div class="config-box">
-      <button type="button" class="link-config" onclick="alternarConfig()">🔑 Configurar chave de conexão com GitHub</button>
-      <div id="areaConfig" class="oculto" style="margin-top: 12px;">
-        <div class="grupo">
-          <label for="inputToken">Token de Acesso do GitHub:</label>
+        <label class="campo-label" for="inputWhatsapp">Número do WhatsApp (com DDI + DDD):</label>
+        <input type="tel" id="inputWhatsapp" placeholder="Ex: 5512991301885" />
+        <p class="nota" id="notaWhatsapp">Quando bloqueado, o botão exibe um cadeado e impede cliques mesmo com seu número salvo aqui.</p>
+      </section>
+
+      <!-- 3. IDENTIDADE VISUAL -->
+      <section class="bloco">
+        <div class="bloco-titulo">
+          <span>3. Logo / Foto de Perfil</span>
+        </div>
+        <input type="text" id="inputFoto" value="file_00000000e7b4820eae64ccd78f20da50.png" />
+      </section>
+
+      <!-- 4. CONEXÃO GITHUB -->
+      <section class="bloco">
+        <button type="button" class="link-toggle" onclick="alternarConfig()">
+          🔑 Configurar Token e Repositório GitHub
+        </button>
+        <div id="areaConfig" class="oculto">
+          <label class="campo-label" for="inputToken">Token de Acesso (ghp_...):</label>
           <input type="password" id="inputToken" placeholder="ghp_..." />
-          <p class="dica">Fica salvo apenas neste celular para autorizar as alterações automáticas.</p>
-        </div>
-        <div class="grupo">
-          <label for="inputRepo">Repositório (usuário/pasta):</label>
+
+          <label class="campo-label" for="inputRepo">Repositório (usuário/pasta):</label>
           <input type="text" id="inputRepo" />
+
+          <button type="button" class="btn-secundario" onclick="salvarConfigLocal()">Guardar Chave neste Aparelho</button>
         </div>
-        <button type="button" class="btn-limpar" style="padding: 10px 14px; width: 100%;" onclick="salvarConfigLocal()">Guardar Configuração no Celular</button>
+      </section>
+    </main>
+
+    <footer class="footer-bar">
+      <div class="footer-inner">
+        <button id="btnSalvar" class="btn-principal" onclick="salvarNoGitHub()">💾 Salvar e Publicar Agora</button>
       </div>
-    </div>
+    </footer>
   </div>
 
   <script>
-    // =========================================================
-    // SENHA PARA ABRIR O PAINEL E ARQUIVO JSON DE CONTROLE
-    // =========================================================
     const SENHA_PAINEL = "2026";
     const ARQUIVO_DADOS = "fotos_de_WhatsApp.json";
+    const REPO_PADRAO = "maonaobrageral-cmyk/acesso-cliente";
 
     let telaSelecionada = "aplicativo";
+    let whatsappBloqueado = false;
     let shaArquivoAtual = null;
-
-    function detectarRepositorioPadrao() {
-      const host = window.location.hostname;
-      const partesCaminho = window.location.pathname.split('/').filter(Boolean);
-      if (host.endsWith('.github.io')) {
-        const usuario = host.split('.')[0];
-        const repo = (partesCaminho.length > 0 && !partesCaminho[0].includes('.'))
-          ? partesCaminho[0]
-          : "acesso-cliente";
-        return usuario + '/' + repo;
-      }
-      return "maonaobrageneral-cmyk/acesso-cliente";
-    }
 
     function entrarNoPainel() {
       const digitada = document.getElementById('campoSenha').value.trim();
@@ -267,7 +412,7 @@
       document.getElementById('telaLogin').classList.add('oculto');
       document.getElementById('telaPainel').classList.remove('oculto');
 
-      const repoSalvo = localStorage.getItem('gh_repo') || detectarRepositorioPadrao();
+      const repoSalvo = localStorage.getItem('gh_repo') || REPO_PADRAO;
       const tokenSalvo = localStorage.getItem('gh_token') || "";
       document.getElementById('inputRepo').value = repoSalvo;
       document.getElementById('inputToken').value = tokenSalvo;
@@ -288,10 +433,10 @@
 
     function salvarConfigLocal() {
       const token = document.getElementById('inputToken').value.trim();
-      const repo = document.getElementById('inputRepo').value.trim();
+      const repo = document.getElementById('inputRepo').value.trim() || REPO_PADRAO;
       localStorage.setItem('gh_token', token);
       localStorage.setItem('gh_repo', repo);
-      mostrarAviso("Configuração salva no celular! Carregando dados...", "sucesso");
+      mostrarAviso("Chave salva neste aparelho! Carregando status...", "sucesso");
       carregarDadosAtuais();
     }
 
@@ -299,30 +444,43 @@
       telaSelecionada = modo;
       const btnApp = document.getElementById('btnApp');
       const btnManut = document.getElementById('btnManut');
-      btnApp.classList.remove('ativo-app');
-      btnManut.classList.remove('ativo-manut');
+      btnApp.classList.remove('ativo-verde');
+      btnManut.classList.remove('ativo-vermelho');
 
       if (modo === 'manutencao') {
-        btnManut.classList.add('ativo-manut');
+        btnManut.classList.add('ativo-vermelho');
       } else {
-        btnApp.classList.add('ativo-app');
+        btnApp.classList.add('ativo-verde');
       }
     }
 
-    function bloquearWhatsapp() {
-      document.getElementById('inputWhatsapp').value = "";
-      mostrarAviso("Campo limpo. Clique em 'Salvar e Atualizar Agora' para bloquear o botão.", "sucesso");
+    function definirBloqueioZap(bloquear) {
+      whatsappBloqueado = Boolean(bloquear);
+      const btnLib = document.getElementById('btnZapLiberado');
+      const btnBloq = document.getElementById('btnZapBloqueado');
+      const inputZap = document.getElementById('inputWhatsapp');
+
+      btnLib.classList.remove('ativo-verde');
+      btnBloq.classList.remove('ativo-vermelho');
+
+      if (whatsappBloqueado) {
+        btnBloq.classList.add('ativo-vermelho');
+        inputZap.classList.add('campo-desativado');
+      } else {
+        btnLib.classList.add('ativo-verde');
+        inputZap.classList.remove('campo-desativado');
+      }
     }
 
     function mostrarAviso(texto, tipo) {
       const el = document.getElementById('avisoPainel');
       el.textContent = texto;
       el.className = "aviso " + tipo;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Lê os dados atuais direto de fotos_de_WhatsApp.json no GitHub
     async function carregarDadosAtuais() {
-      const repo = localStorage.getItem('gh_repo') || detectarRepositorioPadrao();
+      const repo = localStorage.getItem('gh_repo') || REPO_PADRAO;
       const token = localStorage.getItem('gh_token') || "";
       const badge = document.getElementById('statusAtualBadge');
 
@@ -336,9 +494,10 @@
         });
 
         if (!res.ok) {
-          badge.textContent = "Aguardando primeira configuração";
-          badge.className = "badge-status status-carregando";
+          badge.textContent = "Pronto para configurar";
+          badge.className = "pill-status status-wait";
           selecionarTela('aplicativo');
+          definirBloqueioZap(false);
           return;
         }
 
@@ -353,30 +512,32 @@
         selecionarTela(modoAtual.includes('manut') ? 'manutencao' : 'aplicativo');
 
         document.getElementById('inputWhatsapp').value = item.whatsapp || "";
+        const estaBloqueado = item.whatsappBloqueado === true || !item.whatsapp;
+        definirBloqueioZap(estaBloqueado);
+
         if (item.foto) document.getElementById('inputFoto').value = item.foto;
 
         if (modoAtual.includes('manut')) {
-          badge.textContent = "🚧 No ar agora: MANUTENÇÃO";
-          badge.className = "badge-status status-manut";
+          badge.textContent = "🚧 EM MANUTENÇÃO";
+          badge.className = "pill-status status-manut";
         } else {
-          badge.textContent = "✅ No ar agora: APLICATIVO";
-          badge.className = "badge-status status-app";
+          badge.textContent = "✅ APP LIBERADO";
+          badge.className = "pill-status status-app";
         }
       } catch (e) {
-        badge.textContent = "Configure o Token abaixo para conectar";
-        badge.className = "badge-status status-carregando";
+        badge.textContent = "Configure o Token";
+        badge.className = "pill-status status-wait";
       }
     }
 
-    // Grava as alterações em fotos_de_WhatsApp.json com um clique
     async function salvarNoGitHub() {
       const token = document.getElementById('inputToken').value.trim();
-      const repo = document.getElementById('inputRepo').value.trim();
+      const repo = document.getElementById('inputRepo').value.trim() || REPO_PADRAO;
       const btn = document.getElementById('btnSalvar');
 
       if (!token) {
         document.getElementById('areaConfig').classList.remove('oculto');
-        mostrarAviso("Cole o seu Token do GitHub na configuração abaixo antes de salvar.", "erro");
+        mostrarAviso("Cole o seu Token ghp_... na configuração antes de salvar.", "erro");
         return;
       }
 
@@ -384,14 +545,16 @@
       localStorage.setItem('gh_repo', repo);
 
       btn.disabled = true;
-      btn.textContent = "Salvando no sistema...";
+      btn.textContent = "Publicando alterações...";
 
       const zapDigitado = document.getElementById('inputWhatsapp').value.trim();
       const fotoDigitada = document.getElementById('inputFoto').value.trim() || "file_00000000e7b4820eae64ccd78f20da50.png";
+      const bloqueioFinal = whatsappBloqueado || zapDigitado.length < 10;
 
       const novoObjeto = {
         tela: telaSelecionada,
         whatsapp: zapDigitado,
+        whatsappBloqueado: bloqueioFinal,
         foto: fotoDigitada
       };
 
@@ -408,7 +571,7 @@
         }
 
         const corpo = {
-          message: "Atualizacao via Painel de Controle",
+          message: "Atualizacao via Painel Executivo",
           content: base64Json
         };
         if (shaArquivoAtual) corpo.sha = shaArquivoAtual;
@@ -430,13 +593,13 @@
         const resultado = await putRes.json();
         shaArquivoAtual = resultado.content.sha;
 
-        mostrarAviso("Atualizado com sucesso! O site dos clientes já vai mudar sozinho.", "sucesso");
+        mostrarAviso("Publicado com sucesso! O sistema já está atualizado.", "sucesso");
         carregarDadosAtuais();
       } catch (erro) {
-        mostrarAviso("Erro ao salvar: " + erro.message + ". Confira o Token e o Repositório.", "erro");
+        mostrarAviso("Erro ao publicar: " + erro.message, "erro");
       } finally {
         btn.disabled = false;
-        btn.textContent = "💾 Salvar e Atualizar Agora";
+        btn.textContent = "💾 Salvar e Publicar Agora";
       }
     }
   </script>
