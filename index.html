@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estamos em Manutenção</title>
+  <title>Manutenção - Marcondes Mão na Obra</title>
   <style>
     * {
       margin: 0;
@@ -17,72 +17,89 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-      color: #fff;
+      background-color: #f4f7f6;
+      color: #333;
       padding: 20px;
-      text-align: center;
     }
 
     .container {
-      max-width: 520px;
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      max-width: 850px;
+      width: 100%;
+      background: #ffffff;
       border-radius: 20px;
-      padding: 40px 30px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-      animation: fadeIn 0.8s ease-in-out;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border-top: 8px solid #0056b3;
+      
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 40px;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .icon {
-      font-size: 70px;
-      margin-bottom: 20px;
-      animation: pulse 2s infinite;
+    .profile-pic {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #ffcc00;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+      animation: pulse 3s infinite;
     }
 
     @keyframes pulse {
       0%, 100% { transform: scale(1); }
-      50%      { transform: scale(1.1); }
+      50%      { transform: scale(1.03); }
+    }
+
+    .content {
+      flex: 1;
     }
 
     h1 {
       font-size: 26px;
+      color: #0056b3;
       margin-bottom: 15px;
+      line-height: 1.3;
     }
 
     p {
       font-size: 16px;
       line-height: 1.6;
-      color: #e0e6f0;
-      margin-bottom: 10px;
+      color: #555;
+      margin-bottom: 12px;
     }
 
     .highlight {
-      color: #ffd966;
-      font-weight: 600;
+      color: #0056b3;
+      font-weight: 700;
+    }
+
+    .alert-text {
+      color: #d9534f;
+      font-weight: 700;
+      margin-top: 15px;
+      margin-bottom: 15px;
+      font-size: 17px;
     }
 
     .progress-bar {
       width: 100%;
       height: 8px;
-      background: rgba(255, 255, 255, 0.15);
+      background: #e0e0e0;
       border-radius: 10px;
       overflow: hidden;
-      margin: 25px 0 20px;
+      margin: 20px 0 15px;
     }
 
     .progress {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #ffd966, #ffb347);
+      background: linear-gradient(90deg, #ffcc00, #f0b400);
       border-radius: 10px;
-      transition: width 0.5s ease;
-      animation: loading 3s infinite;
+      /* Animação um pouco mais lenta para dar ideia de tempo longo */
+      animation: loading 10s infinite; 
     }
 
     @keyframes loading {
@@ -92,72 +109,116 @@
     }
 
     .timer {
-      font-size: 14px;
-      color: #cfd8e3;
-      margin-top: 15px;
+      font-size: 16px;
+      color: #0056b3;
+      font-weight: 700;
+      background: #e6f0fa;
+      padding: 10px;
+      border-radius: 8px;
+      display: inline-block;
     }
 
-    .footer {
-      margin-top: 30px;
-      font-size: 12px;
-      color: #a8b3c4;
+    @media (max-width: 650px) {
+      .container {
+        flex-direction: row;
+        padding: 25px 20px;
+        gap: 15px;
+      }
+
+      .profile-pic {
+        width: 90px;
+        height: 90px;
+        border-width: 3px;
+      }
+
+      h1 {
+        font-size: 18px;
+      }
+
+      p {
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      
+      .alert-text {
+        font-size: 14px;
+      }
+
+      .timer {
+        font-size: 13px;
+        padding: 8px;
+      }
     }
   </style>
 </head>
 <body>
+
   <div class="container">
-    <div class="icon">🛠️</div>
-    <h1>Estamos em Manutenção</h1>
-    <p>Estamos realizando melhorias para oferecer uma experiência ainda melhor para você.</p>
-    <p class="highlight">O acesso será liberado em breve!</p>
+    <!-- FOTO DE PERFIL LADO A LADO -->
+    <img src="logo.png" alt="Marcondes Mão na Obra" class="profile-pic">
 
-    <div class="progress-bar">
-      <div class="progress"></div>
+    <!-- TEXTO DETALHADO -->
+    <div class="content">
+      <h1>Estamos em Manutenção</h1>
+      
+      <p>
+        A empresa <span class="highlight">Marcondes Mão na Obra</span> está realizando uma atualização no sistema para continuar oferecendo a você um atendimento de excelência.
+      </p>
+      
+      <p>
+        Estamos organizando nossa plataforma para os serviços de <strong>Construção, Reforma, Manutenção e Serviços Gerais</strong>.
+      </p>
+
+      <!-- Mensagem avisando do limite de 6 horas -->
+      <p class="alert-text">🚧 O acesso será liberado em até 6 horas! 🚧</p>
+
+      <div class="progress-bar">
+        <div class="progress"></div>
+      </div>
+
+      <!-- Contador atualizado -->
+      <div class="timer" id="timer">Calculando tempo restante...</div>
     </div>
-
-    <div class="timer" id="timer">Aguarde alguns instantes...</div>
-
-    <div class="footer">Obrigado pela compreensão 💙</div>
   </div>
 
   <script>
-    // ⏱️ Contador regressivo opcional (ex.: 15 minutos)
-    const TEMPO_ESTIMADO_MINUTOS = 15;
-    const fim = Date.now() + TEMPO_ESTIMADO_MINUTOS * 60 * 1000;
+    // ⏱️ Contador regressivo definido para 6 HORAS
+    const TEMPO_ESTIMADO_HORAS = 6;
+    
+    // Cálculo: Horas * Minutos * Segundos * Milissegundos
+    const fim = Date.now() + (TEMPO_ESTIMADO_HORAS * 60 * 60 * 1000);
 
     function atualizarTimer() {
       const restante = fim - Date.now();
 
+      // Se o tempo acabar
       if (restante <= 0) {
         document.getElementById('timer').innerText =
-          '⏳ Estamos finalizando... tente novamente em instantes!';
+          '⏳ Finalizando os últimos detalhes... Tente novamente em instantes!';
         return;
       }
 
-      const min = Math.floor(restante / 60000);
-      const seg = Math.floor((restante % 60000) / 1000);
+      // Cálculo de Horas, Minutos e Segundos
+      const horas = Math.floor(restante / (1000 * 60 * 60));
+      const minutos = Math.floor((restante % (1000 * 60 * 60)) / (1000 * 60));
+      const segundos = Math.floor((restante % (1000 * 60)) / 1000);
+
+      // Formatação para adicionar o zero à esquerda (ex: 09h 05m 03s)
+      const hFormat = horas.toString().padStart(2, '0');
+      const mFormat = minutos.toString().padStart(2, '0');
+      const sFormat = segundos.toString().padStart(2, '0');
+
+      // Atualiza o texto na tela
       document.getElementById('timer').innerText =
-        `⏱️ Tempo estimado: ${min}m ${seg.toString().padStart(2, '0')}s`;
+        `⏱️ Tempo restante: ${hFormat}h ${mFormat}m ${sFormat}s`;
     }
 
+    // Atualiza o contador a cada 1 segundo
     setInterval(atualizarTimer, 1000);
+    
+    // Executa uma vez imediatamente para não ficar "Calculando..."
     atualizarTimer();
-
-    // 🔄 Verifica a cada 30s se o app já voltou
-    async function verificarStatus() {
-      try {
-        const res = await fetch('/api/status', { cache: 'no-store' });
-        const data = await res.json();
-
-        if (data.manutencao === false) {
-          window.location.href = '/'; // Redireciona quando liberar
-        }
-      } catch (e) {
-        // Silencioso: backend ainda fora do ar
-      }
-    }
-
-    setInterval(verificarStatus, 30000);
   </script>
+
 </body>
 </html>
