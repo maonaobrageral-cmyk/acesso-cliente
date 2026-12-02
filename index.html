@@ -8,17 +8,21 @@
 <body style="background:#e6f0fa;">
   <script>
     // =========================================================
-    // 👇 O SEU CONTROLE REMOTO ESTÁ AQUI 👇
+    // 👇 O CONTROLE REMOTO ESTÁ AQUI 👇
     // Deixe "true" para MANUTENÇÃO.
     // Mude para "false" para LIBERAR O APLICATIVO.
     // =========================================================
-    const ATIVAR_MANUTENCAO = true;
+    const ATIVAR_MANUTENCAO = true; 
 
-    // Escolhe qual arquivo abrir baseado na sua escolha acima
+    // =========================================================
+    // 👇 ELE VAI PUXAR ESSES ARQUIVOS AQUI 👇
+    // =========================================================
     if (ATIVAR_MANUTENCAO === true) {
+      // Puxa a tela azul
       window.location.replace('manutencao.html?v=' + Date.now());
     } else {
-      window.location.replace('aplicativo.html?v=' + Date.now());
+      // Puxa o seu aplicativo (Atenção ao 'A' maiúsculo)
+      window.location.replace('Aplicativo.html?v=' + Date.now());
     }
   </script>
 </body>
