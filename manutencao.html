@@ -11,15 +11,17 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     html, body {
-      height: 100vh;
-      height: 100dvh;
-      width: 100vw;
-      overflow: hidden;
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
       background: linear-gradient(160deg, #0f172a 0%, #004494 55%, #0056b3 100%);
       color: #ffffff;
     }
     .tela-cheia {
-      height: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
       width: 100%;
       display: flex;
       flex-direction: column;
@@ -61,13 +63,26 @@
       border-radius: 999px;
     }
 
-    /* TEXTO CURTO E PROPORCIONAL À FOTO */
+    /* TEXTO DETALHADO E PROPORCIONAL À FOTO */
     .centro-info {
-      max-width: 420px;
+      max-width: 440px;
       width: 100%;
+      background: rgba(15, 23, 42, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 16px 16px;
+    }
+    .saudacao-cliente {
+      font-size: 14px;
+      line-height: 1.45;
+      color: #f8fafc;
+      font-weight: 600;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
     h1 {
-      font-size: 23px;
+      font-size: 22px;
       color: #ffffff;
       margin-bottom: 8px;
       line-height: 1.2;
@@ -76,11 +91,32 @@
     }
     .texto-principal {
       font-size: 14px;
-      line-height: 1.48;
+      line-height: 1.5;
       color: #e2e8f0;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .highlight { color: #fde047; font-weight: 700; }
+
+    .aviso-tranquilidade {
+      background: rgba(250, 204, 21, 0.11);
+      border: 1px solid rgba(250, 204, 21, 0.32);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: #f1f5f9;
+      margin-bottom: 12px;
+    }
+
+    .data-retorno {
+      font-size: 13.5px;
+      color: #ffffff;
+      background: rgba(0, 68, 148, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
 
     .progress-bar {
       width: 100%;
@@ -109,6 +145,7 @@
       padding: 8px 16px;
       border-radius: 10px;
       display: inline-block;
+      width: 100%;
     }
 
     /* BOTÃO WHATSAPP */
@@ -158,16 +195,30 @@
   <div class="tela-cheia">
     <div class="bloco-marca">
       <img id="fotoPerfil" alt="Logo Marcondes Mão na Obra" class="profile-pic">
-      <span class="badge-aviso">🚧 Em Manutenção</span>
+      <span class="badge-aviso">🚧 Manutenção Programada</span>
     </div>
 
     <div class="centro-info">
-      <h1>Sistema em Atualização</h1>
-      <p class="texto-principal">
-        A <span class="highlight">Marcondes Mão na Obra</span> está atualizando o app para melhorar seu atendimento em obras e reformas. Previsão de <span class="highlight" id="labelDuracao">6 horas</span>.
+      <p class="saudacao-cliente">
+        <span class="highlight" id="saudacaoTexto">Olá!</span> Olá, cliente da <span class="highlight">Marcondes Mão na Obra</span>, tudo bem com você?
       </p>
+
+      <h1>Estamos atualizando o nosso aplicativo</h1>
+
+      <p class="texto-principal">
+        Nossa equipe está realizando uma manutenção programada para trazer melhorias, mais rapidez e um atendimento ainda mais completo para você em <strong>Construção, Reforma e Serviços Gerais</strong>.
+      </p>
+
+      <div class="aviso-tranquilidade">
+        <strong>Fique tranquilo:</strong> o aplicativo <strong>não parou de funcionar</strong> e não foi desativado. Essa pausa tem duração prevista de <span class="highlight" id="labelDuracao">6 horas</span> e, logo após esse período, o aplicativo <strong>voltará a funcionar normalmente</strong> para você.
+      </div>
+
+      <div class="data-retorno">
+        📅 Volta a funcionar em: <strong class="highlight" id="dataRetorno">Calculando horário...</strong>
+      </div>
+
       <div class="progress-bar"><div class="progress"></div></div>
-      <div class="timer" id="timer">Calculando tempo restante...</div>
+      <div class="timer" id="timer">⏱️ Tempo restante para o app voltar: calculando...</div>
     </div>
 
     <div class="rodape-acao">
@@ -175,7 +226,7 @@
         <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
         Atendimento Bloqueado
       </a>
-      <span class="sub-rodape" id="legendaZap">O acesso volta automaticamente assim que concluirmos.</span>
+      <span class="sub-rodape" id="legendaZap">O acesso será liberado automaticamente no horário previsto. Agradecemos pela sua compreensão!</span>
     </div>
   </div>
 
@@ -187,6 +238,48 @@
     function linkSemCache(caminho) {
       const sep = caminho.includes('?') ? '&' : '?';
       return caminho + sep + 'v=' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    }
+
+    function atualizarSaudacao() {
+      const hora = new Date().getHours();
+      const elSaudacao = document.getElementById('saudacaoTexto');
+      if (!elSaudacao) return;
+      if (hora >= 5 && hora < 12) {
+        elSaudacao.textContent = 'Bom dia!';
+      } else if (hora >= 12 && hora < 18) {
+        elSaudacao.textContent = 'Boa tarde!';
+      } else {
+        elSaudacao.textContent = 'Boa noite!';
+      }
+    }
+    atualizarSaudacao();
+    setInterval(atualizarSaudacao, 60000);
+
+    function formatarDuracao(horas) {
+      const h = parseInt(horas, 10) || 6;
+      if (h === 1) return '1 hora';
+      if (h < 24) return `${h} horas`;
+      if (h === 24) return '24 horas (1 dia)';
+      if (h === 48) return '48 horas (2 dias)';
+      if (h === 72) return '72 horas (3 dias)';
+      if (h === 168) return '7 dias (1 semana)';
+      if (h === 336) return '14 dias (2 semanas)';
+      if (h === 720 || h === 744) return '30 dias (1 mês)';
+      if (h % 720 === 0) {
+        const meses = h / 720;
+        return meses === 1 ? '30 dias (1 mês)' : `${meses} meses (${h / 24} dias)`;
+      }
+      if (h % 168 === 0) {
+        const semanas = h / 168;
+        return `${h / 24} dias (${semanas} semanas)`;
+      }
+      if (h % 24 === 0) {
+        const dias = h / 24;
+        return `${dias} dias (${h} horas)`;
+      }
+      const dias = Math.floor(h / 24);
+      const restoHoras = h % 24;
+      return `${dias} ${dias === 1 ? 'dia' : 'dias'} e ${restoHoras}h`;
     }
 
     const foto = document.getElementById('fotoPerfil');
@@ -241,12 +334,24 @@
         btn.classList.add('bloqueado');
         btn.setAttribute('aria-disabled', 'true');
         btn.innerHTML = ICONE_CADEADO + 'Atendimento Bloqueado';
-        legenda.textContent = 'O acesso volta automaticamente assim que concluirmos.';
+        legenda.textContent = 'O acesso será liberado automaticamente no horário previsto. Agradecemos pela sua compreensão!';
         estadoBotaoAtual = 'bloqueado';
       }
     }
 
     let fimAlvo = parseInt(localStorage.getItem('fimManutencao'), 10) || (Date.now() + 6 * 60 * 60 * 1000);
+
+    function atualizarDataHoraRetorno() {
+      const elData = document.getElementById('dataRetorno');
+      if (!elData || !fimAlvo) return;
+      const data = new Date(fimAlvo);
+      const dia = String(data.getDate()).padStart(2, '0');
+      const mes = String(data.getMonth() + 1).padStart(2, '0');
+      const hora = String(data.getHours()).padStart(2, '0');
+      const minuto = String(data.getMinutes()).padStart(2, '0');
+      elData.textContent = `Dia ${dia}/${mes} às ${hora}:${minuto}`;
+    }
+    atualizarDataHoraRetorno();
 
     async function sincronizarPainel() {
       try {
@@ -264,11 +369,12 @@
         }
 
         const horas = parseInt(item.tempoHoras, 10) || 6;
-        document.getElementById('labelDuracao').textContent = horas === 1 ? '1 hora' : `${horas} horas`;
+        document.getElementById('labelDuracao').textContent = formatarDuracao(horas);
 
         if (item.fimManutencao && Number(item.fimManutencao) > 0) {
           fimAlvo = Number(item.fimManutencao);
           localStorage.setItem('fimManutencao', String(fimAlvo));
+          atualizarDataHoraRetorno();
         }
       } catch (e) {}
     }
@@ -283,10 +389,16 @@
         elTimer.innerText = '⏳ Concluindo liberação do sistema...';
         return;
       }
-      const h = Math.floor(restante / (1000 * 60 * 60)).toString().padStart(2, '0');
+      const d = Math.floor(restante / (1000 * 60 * 60 * 24));
+      const h = Math.floor((restante % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
       const m = Math.floor((restante % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
       const s = Math.floor((restante % (1000 * 60)) / 1000).toString().padStart(2, '0');
-      elTimer.innerText = `⏱️ Previsão de retorno: ${h}h ${m}m ${s}s`;
+
+      if (d > 0) {
+        elTimer.innerText = `⏱️ Tempo restante para o app voltar: ${d}d ${h}h ${m}m ${s}s`;
+      } else {
+        elTimer.innerText = `⏱️ Tempo restante para o app voltar: ${h}h ${m}m ${s}s`;
+      }
     }
     setInterval(atualizarTimer, 1000);
     atualizarTimer();
