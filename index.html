@@ -9,111 +9,66 @@
   <title>Marcondes Mão na Obra</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body {
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      overflow: hidden;
-      background-color: #e6f0fa;
-    }
-    iframe#telaPrincipal {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
+    html, body, iframe { width: 100%; height: 100%; border: none; display: block; overflow: hidden; }
   </style>
 </head>
 <body>
-  <iframe id="telaPrincipal" title="Sistema Marcondes Mão na Obra"></iframe>
+  <iframe id="tela"></iframe>
 
   <script>
-    // Nomes exatos dos seus arquivos no GitHub
-    const ARQUIVO_APLICATIVO = 'Aplicativo.html';
-    const ARQUIVO_MANUTENCAO = 'manutencao.html';
-    const ARQUIVO_CONTROLE   = 'fotos_de_WhatsApp.json';
+    // ESCOLHA QUAL ARQUIVO VAI ABRIR ("ativado" ou "desativado")
+    const ARQUIVOS = {
+      "Aplicativo.html": "desativado",
+      "manutencao.html": "ativado"
+    };
 
-    const frame = document.getElementById('telaPrincipal');
-    let arquivoAtual = null;
-    let conteudoArquivoAtual = null;
+    const tela = document.getElementById('tela');
+    let arquivoAberto = '';
+    let conteudoAnterior = '';
+    let indexAnterior = '';
 
-    function urlSemCache(arquivo) {
-      const sep = arquivo.includes('?') ? '&' : '?';
-      return arquivo + sep + 'v=' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    function semCache(nome) {
+      return nome + '?v=' + Date.now();
     }
 
-    function decidirArquivoDestino(dados) {
-      const item = Array.isArray(dados) ? dados[0] : dados;
-      if (!item || typeof item !== 'object') return ARQUIVO_APLICATIVO;
-
-      // Lê o campo "tela", "modo", "pagina" ou "manutencao" (não importa maiúscula/minúscula)
-      const chaves = Object.keys(item);
-      const chaveTela = chaves.find(k => ['tela', 'modo', 'pagina', 'status'].includes(k.toLowerCase().trim()));
-      if (chaveTela && typeof item[chaveTela] === 'string') {
-        const valor = item[chaveTela].toLowerCase().trim();
-        if (valor.includes('manutencao') || valor.includes('manutenção')) {
-          return ARQUIVO_MANUTENCAO;
-        }
-        if (valor.includes('aplicativo') || valor.includes('app')) {
-          return ARQUIVO_APLICATIVO;
+    function pegarAtivado() {
+      for (const nome in ARQUIVOS) {
+        if (ARQUIVOS[nome].toLowerCase().trim() === 'ativado') {
+          return nome;
         }
       }
-
-      const chaveManut = chaves.find(k => ['manutencao', 'manutenção'].includes(k.toLowerCase().trim()));
-      if (chaveManut !== undefined) {
-        const v = String(item[chaveManut]).toLowerCase().trim();
-        if (v === 'true' || v === 'sim' || v === '1' || v === 'ativado') {
-          return ARQUIVO_MANUTENCAO;
-        }
-      }
-
-      return ARQUIVO_APLICATIVO;
+      return 'Aplicativo.html';
     }
 
-    async function verificarEAtualizarTela() {
-      let arquivoEscolhido = ARQUIVO_APLICATIVO;
+    // 1. Abre o arquivo que está marcado como "ativado"
+    arquivoAberto = pegarAtivado();
+    tela.src = semCache(arquivoAberto);
 
-      // 1. Consulta o fotos_de_WhatsApp.json sem cache para saber qual tela puxar
+    // 2. Vigia por de trás a cada 3 segundos para atualizar sozinho
+    setInterval(async () => {
       try {
-        const resJson = await fetch(urlSemCache(ARQUIVO_CONTROLE), {
-          cache: 'no-store',
-          headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate', 'Pragma': 'no-cache' }
-        });
-        if (resJson.ok) {
-          const dados = await resJson.json();
-          arquivoEscolhido = decidirArquivoDestino(dados);
+        // Verifica se você mudou "ativado" / "desativado" no index.html
+        const resIndex = await fetch(semCache('index.html'), { cache: 'no-store' });
+        if (resIndex.ok) {
+          const txtIndex = await resIndex.text();
+          if (indexAnterior && txtIndex !== indexAnterior) {
+            window.location.replace(semCache('index.html'));
+            return;
+          }
+          indexAnterior = txtIndex;
+        }
+
+        // Verifica se você editou algo dentro do Aplicativo.html ou manutencao.html
+        const resArq = await fetch(semCache(arquivoAberto), { cache: 'no-store' });
+        if (resArq.ok) {
+          const txtArq = await resArq.text();
+          if (conteudoAnterior && txtArq !== conteudoAnterior) {
+            tela.src = semCache(arquivoAberto);
+          }
+          conteudoAnterior = txtArq;
         }
       } catch (e) {}
-
-      // 2. Verifica também se você editou o código dentro do próprio Aplicativo.html ou manutencao.html
-      try {
-        const resPagina = await fetch(urlSemCache(arquivoEscolhido), {
-          cache: 'no-store',
-          headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate', 'Pragma': 'no-cache' }
-        });
-        if (resPagina.ok) {
-          const textoNovo = await resPagina.text();
-          const mudouDeTela = arquivoEscolhido !== arquivoAtual;
-          const mudouConteudo = conteudoArquivoAtual !== null && textoNovo !== conteudoArquivoAtual;
-
-          if (mudouDeTela || mudouConteudo) {
-            arquivoAtual = arquivoEscolhido;
-            conteudoArquivoAtual = textoNovo;
-            // Carrega a versão nova imediatamente sem usar cache
-            frame.src = urlSemCache(arquivoEscolhido);
-          }
-        }
-      } catch (e) {
-        if (arquivoEscolhido !== arquivoAtual) {
-          arquivoAtual = arquivoEscolhido;
-          frame.src = urlSemCache(arquivoEscolhido);
-        }
-      }
-    }
-
-    // Executa imediatamente e continua vigiando por de trás a cada 3 segundos
-    verificarEAtualizarTela();
-    setInterval(verificarEAtualizarTela, 3000);
+    }, 3000);
   </script>
 </body>
 </html>
