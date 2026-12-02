@@ -1,17 +1,28 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Carregando...</title>
+  
+  <!-- PROIBE O NAVEGADOR DE GUARDAR ESSA PÁGINA -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
 </head>
-<body>
+<body style="background:#e6f0fa;">
   <script>
     // ----------------------------------------------------
-    // ALTERE APENAS A PALAVRA ABAIXO ENTRE AS ASPAS:
-    var pagina = manutencao.html";
+    // MUDE AQUI: Escreva manutencao.html ou Aplicativo.html
+    var pagina = "Aplicativo.html"; 
     // ----------------------------------------------------
-    
-    window.location.href = pagina;
+
+    // O "Date.now()" cria um número aleatório toda vez que o cliente entra.
+    // Isso engana o navegador, forçando ele a baixar a página mais nova do servidor.
+    var urlNova = pagina + "?v=" + Date.now();
+
+    // Redireciona na hora
+    window.location.replace(urlNova);
   </script>
 </body>
 </html>
