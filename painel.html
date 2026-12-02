@@ -9,8 +9,6 @@
     :root {
       --azul-escuro: #0f172a;
       --azul-marca: #0056b3;
-      --azul-claro: #e0f2fe;
-      --amarelo-marca: #f59e0b;
       --verde: #16a34a;
       --verde-bg: #dcfce7;
       --vermelho: #dc2626;
@@ -31,7 +29,7 @@
       overflow-x: hidden;
     }
 
-    /* TELA DE LOGIN EM TELA CHEIA */
+    /* TELA DE LOGIN COM FOTO AO LADO DO TEXTO */
     .tela-login {
       width: 100%;
       min-height: 100dvh;
@@ -47,26 +45,47 @@
       max-width: 420px;
       margin: 0 auto;
     }
-    .login-logo {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+    .login-header-lado {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      margin-bottom: 18px;
+      gap: 14px;
+      margin-bottom: 26px;
     }
-    .tela-login h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.5px; }
-    .tela-login p { font-size: 14px; color: #cbd5e1; margin-bottom: 28px; }
-    .tela-login label { display: block; font-size: 13px; font-weight: 600; color: #e2e8f0; margin-bottom: 8px; }
+    .login-foto {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #facc15;
+      background-color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      flex-shrink: 0;
+    }
+    .login-titulos h1 {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.4px;
+      margin-bottom: 4px;
+    }
+    .login-titulos p {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+
+    .tela-login label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+    }
     .tela-login input {
       width: 100%;
       padding: 15px 16px;
       border-radius: 14px;
-      border: 2px solid rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.1);
       color: #ffffff;
       font-size: 16px;
@@ -88,7 +107,7 @@
     .topbar {
       background: linear-gradient(135deg, #0f172a 0%, #0056b3 100%);
       color: #ffffff;
-      padding: 20px 18px 22px;
+      padding: 18px 16px 20px;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -100,18 +119,31 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-    .topbar h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
-    .topbar span { font-size: 12px; color: #bae6fd; display: block; margin-top: 2px; }
+    .topbar-marca {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .topbar-foto {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #facc15;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+    .topbar h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
+    .topbar span { font-size: 11px; color: #bae6fd; display: block; margin-top: 1px; }
 
     .pill-status {
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       white-space: nowrap;
-      letter-spacing: 0.2px;
     }
     .status-app { background: #22c55e; color: #052e16; }
     .status-manut { background: #ef4444; color: #ffffff; }
@@ -122,29 +154,26 @@
       width: 100%;
       max-width: 600px;
       margin: 0 auto;
-      padding: 18px 16px 110px;
+      padding: 16px 16px 110px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .bloco {
       background: #ffffff;
       border-radius: 16px;
-      padding: 18px 16px;
+      padding: 16px;
       border: 1px solid var(--borda);
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
     .bloco-titulo {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.6px;
       color: var(--texto-suave);
       margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
     }
 
     .grid-2 {
@@ -154,7 +183,7 @@
     }
 
     .card-opcao {
-      padding: 16px 12px;
+      padding: 14px 10px;
       border-radius: 14px;
       border: 2px solid var(--borda);
       background: #f8fafc;
@@ -167,20 +196,18 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
-    .card-opcao .icone { font-size: 22px; }
+    .card-opcao .icone { font-size: 20px; }
     .card-opcao.ativo-verde {
       border-color: var(--verde);
       background: var(--verde-bg);
       color: #14532d;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.15);
     }
     .card-opcao.ativo-vermelho {
       border-color: var(--vermelho);
       background: var(--vermelho-bg);
       color: #7f1d1d;
-      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.15);
     }
 
     label.campo-label {
@@ -191,7 +218,7 @@
       margin: 14px 0 6px;
     }
 
-    input[type="text"], input[type="password"], input[type="tel"] {
+    input[type="text"], input[type="password"], input[type="tel"], input[type="number"], select {
       width: 100%;
       padding: 13px 14px;
       border-radius: 12px;
@@ -200,9 +227,8 @@
       font-size: 15px;
       color: var(--texto);
       outline: none;
-      transition: border-color 0.2s, opacity 0.2s;
     }
-    input:focus { border-color: var(--azul-marca); }
+    input:focus, select:focus { border-color: var(--azul-marca); }
     input.campo-desativado {
       background: #f1f5f9;
       color: #94a3b8;
@@ -217,7 +243,7 @@
     }
 
     .aviso {
-      padding: 14px;
+      padding: 13px 14px;
       border-radius: 12px;
       font-size: 14px;
       font-weight: 700;
@@ -227,7 +253,6 @@
     .aviso.sucesso { display: block; background: var(--verde-bg); color: #14532d; border: 1px solid #86efac; }
     .aviso.erro { display: block; background: var(--vermelho-bg); color: #7f1d1d; border: 1px solid #fca5a5; }
 
-    /* BARRA FIXA INFERIOR PARA SALVAR */
     .footer-bar {
       position: fixed;
       bottom: 0;
@@ -254,7 +279,6 @@
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(0, 86, 179, 0.28);
-      transition: transform 0.15s;
     }
     .btn-principal:active { transform: scale(0.98); }
     .btn-principal:disabled { background: #94a3b8; box-shadow: none; cursor: wait; }
@@ -279,9 +303,6 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .oculto { display: none !important; }
@@ -289,26 +310,34 @@
 </head>
 <body>
 
-  <!-- TELA 1: LOGIN -->
+  <!-- TELA 1: LOGIN COM FOTO AO LADO DO TEXTO -->
   <div class="tela-login" id="telaLogin">
     <div class="login-box">
-      <div class="login-logo">🔐</div>
-      <h1>Marcondes Mão na Obra</h1>
-      <p>Painel Executivo de Controle e Manutenção</p>
+      <div class="login-header-lado">
+        <img id="fotoLogin" class="login-foto" alt="Logo Marcondes Mão na Obra" />
+        <div class="login-titulos">
+          <h1>Marcondes Mão na Obra</h1>
+          <p>Painel Executivo de Controle e Manutenção</p>
+        </div>
+      </div>
+
       <label for="campoSenha">Senha de Administrador</label>
       <input type="password" id="campoSenha" placeholder="Digite sua senha..." onkeyup="if(event.key==='Enter') entrarNoPainel()" />
       <button class="btn-principal" onclick="entrarNoPainel()">Acessar Painel</button>
-      <div id="avisoLogin" class="aviso erro" style="margin-top: 14px;"></div>
+      <div id="avisoLogin" class="aviso" style="margin-top: 14px;"></div>
     </div>
   </div>
 
-  <!-- TELA 2: PAINEL EM TELA CHEIA -->
+  <!-- TELA 2: PAINEL DE CONTROLE -->
   <div class="app-shell oculto" id="telaPainel">
     <header class="topbar">
       <div class="topbar-row">
-        <div>
-          <h1>Marcondes Mão na Obra</h1>
-          <span>Central de Controle em Tempo Real</span>
+        <div class="topbar-marca">
+          <img id="fotoTopbar" class="topbar-foto" alt="Logo" />
+          <div>
+            <h1>Marcondes Mão na Obra</h1>
+            <span>Central de Controle em Tempo Real</span>
+          </div>
         </div>
         <div id="statusAtualBadge" class="pill-status status-wait">Conectando...</div>
       </div>
@@ -317,11 +346,9 @@
     <main class="main-area">
       <div id="avisoPainel" class="aviso"></div>
 
-      <!-- 1. MODO DO APLICATIVO -->
+      <!-- 1. ESTADO DO APLICATIVO -->
       <section class="bloco">
-        <div class="bloco-titulo">
-          <span>1. Estado do Aplicativo</span>
-        </div>
+        <div class="bloco-titulo">1. Estado do Aplicativo</div>
         <div class="grid-2">
           <button type="button" id="btnApp" class="card-opcao" onclick="selecionarTela('aplicativo')">
             <span class="icone">✅</span>
@@ -332,13 +359,28 @@
             <span>Em Manutenção</span>
           </button>
         </div>
+
+        <label class="campo-label" for="selectTempo">Duração prevista da manutenção:</label>
+        <select id="selectTempo" onchange="verificarTempoCustom()">
+          <option value="1">1 hora</option>
+          <option value="2">2 horas</option>
+          <option value="3">3 horas</option>
+          <option value="4">4 horas</option>
+          <option value="6" selected>6 horas</option>
+          <option value="12">12 horas</option>
+          <option value="24">24 horas (1 dia)</option>
+          <option value="custom">Outro tempo em horas...</option>
+        </select>
+
+        <div id="boxTempoCustom" class="oculto" style="margin-top: 10px;">
+          <input type="number" id="inputHorasCustom" min="1" max="168" placeholder="Digite a quantidade de horas (ex: 8)" />
+        </div>
+        <p class="nota">Ao publicar em manutenção, o cronômetro inicia automaticamente com esse tempo na tela do cliente.</p>
       </section>
 
-      <!-- 2. CONTROLE INTELIGENTE DO WHATSAPP -->
+      <!-- 2. CONTROLE DO WHATSAPP -->
       <section class="bloco">
-        <div class="bloco-titulo">
-          <span>2. Botão de WhatsApp na Manutenção</span>
-        </div>
+        <div class="bloco-titulo">2. Botão de WhatsApp na Manutenção</div>
         <div class="grid-2">
           <button type="button" id="btnZapLiberado" class="card-opcao" onclick="definirBloqueioZap(false)">
             <span class="icone">💬</span>
@@ -352,14 +394,12 @@
 
         <label class="campo-label" for="inputWhatsapp">Número do WhatsApp (com DDI + DDD):</label>
         <input type="tel" id="inputWhatsapp" placeholder="Ex: 5512991301885" />
-        <p class="nota" id="notaWhatsapp">Quando bloqueado, o botão exibe um cadeado e impede cliques mesmo com seu número salvo aqui.</p>
+        <p class="nota">Quando bloqueado, o botão exibe um cadeado e impede cliques mesmo com seu número salvo aqui.</p>
       </section>
 
-      <!-- 3. IDENTIDADE VISUAL -->
+      <!-- 3. FOTO DE PERFIL -->
       <section class="bloco">
-        <div class="bloco-titulo">
-          <span>3. Logo / Foto de Perfil</span>
-        </div>
+        <div class="bloco-titulo">3. Arquivo da Foto de Perfil</div>
         <input type="text" id="inputFoto" value="file_00000000e7b4820eae64ccd78f20da50.png" />
       </section>
 
@@ -391,10 +431,23 @@
     const SENHA_PAINEL = "2026";
     const ARQUIVO_DADOS = "fotos_de_WhatsApp.json";
     const REPO_PADRAO = "maonaobrageral-cmyk/acesso-cliente";
+    const URL_FOTO_GITHUB = "https://maonaobrageral-cmyk.github.io/acesso-cliente/file_00000000e7b4820eae64ccd78f20da50.png";
 
     let telaSelecionada = "aplicativo";
     let whatsappBloqueado = false;
     let shaArquivoAtual = null;
+
+    // Carrega foto de perfil na tela de login e no topo
+    function aplicarFotosPerfil(url) {
+      const fallbackSvg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='66' height='66'><rect width='100%' height='100%' fill='%230056b3'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='%23facc15' font-family='Segoe UI, sans-serif' font-size='24' font-weight='bold'>MM</text></svg>";
+      ['fotoLogin', 'fotoTopbar'].forEach(id => {
+        const img = document.getElementById(id);
+        if (!img) return;
+        img.onerror = function() { this.onerror = null; this.src = fallbackSvg; };
+        img.src = url + '?v=' + Date.now();
+      });
+    }
+    aplicarFotosPerfil(URL_FOTO_GITHUB);
 
     function entrarNoPainel() {
       const digitada = document.getElementById('campoSenha').value.trim();
@@ -404,7 +457,7 @@
         abrirTelaPrincipal();
       } else {
         aviso.textContent = "Senha incorreta. Tente novamente.";
-        aviso.style.display = "block";
+        aviso.className = "aviso erro";
       }
     }
 
@@ -429,6 +482,39 @@
 
     function alternarConfig() {
       document.getElementById('areaConfig').classList.toggle('oculto');
+    }
+
+    function verificarTempoCustom() {
+      const sel = document.getElementById('selectTempo').value;
+      const box = document.getElementById('boxTempoCustom');
+      if (sel === 'custom') {
+        box.classList.remove('oculto');
+      } else {
+        box.classList.add('oculto');
+      }
+    }
+
+    function obterHorasEscolhidas() {
+      const sel = document.getElementById('selectTempo').value;
+      if (sel === 'custom') {
+        const val = parseInt(document.getElementById('inputHorasCustom').value, 10);
+        return (val && val > 0) ? val : 6;
+      }
+      return parseInt(sel, 10) || 6;
+    }
+
+    function preencherSeletorTempo(horas) {
+      const h = parseInt(horas, 10) || 6;
+      const sel = document.getElementById('selectTempo');
+      const opcoesFixas = ['1', '2', '3', '4', '6', '12', '24'];
+      if (opcoesFixas.includes(String(h))) {
+        sel.value = String(h);
+        document.getElementById('boxTempoCustom').classList.add('oculto');
+      } else {
+        sel.value = 'custom';
+        document.getElementById('boxTempoCustom').classList.remove('oculto');
+        document.getElementById('inputHorasCustom').value = h;
+      }
     }
 
     function salvarConfigLocal() {
@@ -511,11 +597,16 @@
         const modoAtual = (item.tela || (item.manutencao ? "manutencao" : "aplicativo")).toLowerCase();
         selecionarTela(modoAtual.includes('manut') ? 'manutencao' : 'aplicativo');
 
+        if (item.tempoHoras) preencherSeletorTempo(item.tempoHoras);
+
         document.getElementById('inputWhatsapp').value = item.whatsapp || "";
         const estaBloqueado = item.whatsappBloqueado === true || !item.whatsapp;
         definirBloqueioZap(estaBloqueado);
 
-        if (item.foto) document.getElementById('inputFoto').value = item.foto;
+        if (item.foto) {
+          document.getElementById('inputFoto').value = item.foto;
+          aplicarFotosPerfil(`https://maonaobrageral-cmyk.github.io/acesso-cliente/${item.foto}`);
+        }
 
         if (modoAtual.includes('manut')) {
           badge.textContent = "🚧 EM MANUTENÇÃO";
@@ -550,9 +641,14 @@
       const zapDigitado = document.getElementById('inputWhatsapp').value.trim();
       const fotoDigitada = document.getElementById('inputFoto').value.trim() || "file_00000000e7b4820eae64ccd78f20da50.png";
       const bloqueioFinal = whatsappBloqueado || zapDigitado.length < 10;
+      const horasEscolhidas = obterHorasEscolhidas();
+      const agora = Date.now();
 
       const novoObjeto = {
         tela: telaSelecionada,
+        tempoHoras: horasEscolhidas,
+        inicioManutencao: agora,
+        fimManutencao: agora + (horasEscolhidas * 60 * 60 * 1000),
         whatsapp: zapDigitado,
         whatsappBloqueado: bloqueioFinal,
         foto: fotoDigitada
@@ -593,7 +689,7 @@
         const resultado = await putRes.json();
         shaArquivoAtual = resultado.content.sha;
 
-        mostrarAviso("Publicado com sucesso! O sistema já está atualizado.", "sucesso");
+        mostrarAviso(`Publicado com sucesso! (${horasEscolhidas}h de previsão)`, "sucesso");
         carregarDadosAtuais();
       } catch (erro) {
         mostrarAviso("Erro ao publicar: " + erro.message, "erro");
