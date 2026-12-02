@@ -12,44 +12,43 @@
       font-family: 'Segoe UI', Tahoma, sans-serif;
     }
 
-    /* Fundo da página limpo e claro */
+    /* A PÁGINA INTEIRA AGORA */
     body {
       min-height: 100vh;
+      width: 100vw;
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: #f4f7f6;
+      /* Fundo azul claro combinando com a marca */
+      background: linear-gradient(135deg, #e6f0fa 0%, #d1e3f8 100%);
       color: #333;
       padding: 20px;
     }
 
-    /* Cartão principal */
+    /* CAIXA PRINCIPAL (Sem bordas e sem sombra, integrada ao fundo) */
     .container {
-      max-width: 850px;
       width: 100%;
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 40px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-      border-top: 8px solid #0056b3; /* Azul da sua logo */
+      max-width: 900px;
       
-      /* Flexbox para colocar a imagem ao lado do texto sem quebrar linha */
+      /* Flexbox para a foto e o texto ficarem lado a lado */
       display: flex;
       flex-direction: row;
       align-items: center;
+      justify-content: center;
       gap: 40px;
     }
 
-    /* Estilo da Foto de Perfil (Logo) */
+    /* ESTILO DA FOTO DE PERFIL */
     .profile-pic {
-      width: 200px;
-      height: 200px;
+      width: 220px;
+      height: 220px;
       border-radius: 50%;
       object-fit: cover;
-      border: 4px solid #ffcc00; /* Amarelo da sua logo */
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-      flex-shrink: 0; /* Impede que a imagem diminua e quebre a linha */
+      border: 5px solid #ffcc00; /* Borda amarela */
+      box-shadow: 0 10px 25px rgba(0, 86, 179, 0.2); /* Sombra azul suave */
+      flex-shrink: 0; /* Impede a foto de ser esmagada */
       animation: pulse 3s infinite;
+      background-color: #fff;
     }
 
     @keyframes pulse {
@@ -57,23 +56,23 @@
       50%      { transform: scale(1.03); }
     }
 
-    /* Conteúdo de texto */
+    /* ÁREA DO TEXTO */
     .content {
       flex: 1;
     }
 
     h1 {
-      font-size: 26px;
+      font-size: 32px;
       color: #0056b3;
       margin-bottom: 15px;
-      line-height: 1.3;
+      line-height: 1.2;
     }
 
     p {
-      font-size: 16px;
+      font-size: 17px;
       line-height: 1.6;
-      color: #555;
-      margin-bottom: 12px;
+      color: #444;
+      margin-bottom: 15px;
     }
 
     .highlight {
@@ -84,19 +83,20 @@
     .alert-text {
       color: #d9534f;
       font-weight: 700;
-      margin-top: 15px;
-      margin-bottom: 15px;
-      font-size: 17px;
+      margin-top: 20px;
+      margin-bottom: 20px;
+      font-size: 18px;
     }
 
-    /* Barra de progresso */
+    /* BARRA DE PROGRESSO */
     .progress-bar {
       width: 100%;
-      height: 8px;
-      background: #e0e0e0;
+      max-width: 400px;
+      height: 10px;
+      background: #cbd6e2;
       border-radius: 10px;
       overflow: hidden;
-      margin: 20px 0 15px;
+      margin: 15px 0;
     }
 
     .progress {
@@ -104,7 +104,7 @@
       width: 0%;
       background: linear-gradient(90deg, #ffcc00, #f0b400);
       border-radius: 10px;
-      animation: loading 3s infinite;
+      animation: loading 10s infinite;
     }
 
     @keyframes loading {
@@ -113,48 +113,73 @@
       100% { width: 5%; }
     }
 
+    /* CONTADOR */
     .timer {
-      font-size: 14px;
-      color: #777;
-      font-weight: 600;
+      font-size: 16px;
+      color: #0056b3;
+      font-weight: 700;
+      background: #ffffff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      display: inline-block;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
     }
 
-    /* Responsividade para celulares: mantém lado a lado mas diminui o tamanho */
-    @media (max-width: 650px) {
+    /* RESPONSIVIDADE: TELA DE CELULAR */
+    @media (max-width: 768px) {
       .container {
-        flex-direction: row; /* Mantém a foto ao lado do texto */
-        padding: 25px 20px;
+        /* Mantém lado a lado no celular, mas com menos espaço */
+        flex-direction: row; 
         gap: 15px;
+        padding: 0 10px;
       }
 
       .profile-pic {
-        width: 90px;
-        height: 90px;
+        width: 110px;
+        height: 110px;
         border-width: 3px;
       }
 
       h1 {
-        font-size: 18px;
+        font-size: 20px;
       }
 
       p {
         font-size: 13px;
         line-height: 1.4;
+        margin-bottom: 10px;
       }
       
       .alert-text {
         font-size: 14px;
+        margin-top: 10px;
+        margin-bottom: 10px;
       }
+
+      .timer {
+        font-size: 13px;
+        padding: 8px 12px;
+      }
+    }
+    
+    /* Telas muito pequenas (ajuste fino) */
+    @media (max-width: 400px) {
+      .profile-pic {
+        width: 90px;
+        height: 90px;
+      }
+      h1 { font-size: 18px; }
+      p { font-size: 12px; }
     }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <!-- FOTO DE PERFIL LADO A LADO -->
-    <img src="logo.png" alt="Marcondes Mão na Obra" class="profile-pic">
+    <!-- FOTO DE PERFIL (Certifique-se que o nome está correto) -->
+    <img src="logo.png" alt="Logo Marcondes Mão na Obra" class="profile-pic">
 
-    <!-- TEXTO DETALHADO -->
+    <!-- TEXTO -->
     <div class="content">
       <h1>Estamos em Manutenção</h1>
       
@@ -166,20 +191,22 @@
         Estamos organizando nossa plataforma para os serviços de <strong>Construção, Reforma, Manutenção e Serviços Gerais</strong>.
       </p>
 
-      <p class="alert-text">🚧 O acesso será liberado em breve! 🚧</p>
+      <p class="alert-text">🚧 O acesso será liberado em até 6 horas! 🚧</p>
 
       <div class="progress-bar">
         <div class="progress"></div>
       </div>
 
-      <div class="timer" id="timer">Aguarde alguns instantes...</div>
+      <div class="timer" id="timer">Calculando tempo restante...</div>
     </div>
   </div>
 
   <script>
-    // ⏱️ Contador regressivo (ex.: 15 minutos)
-    const TEMPO_ESTIMADO_MINUTOS = 15;
-    const fim = Date.now() + TEMPO_ESTIMADO_MINUTOS * 60 * 1000;
+    // ⏱️ Contador regressivo definido para 6 HORAS
+    const TEMPO_ESTIMADO_HORAS = 6;
+    
+    // Cálculo: Horas * Minutos * Segundos * Milissegundos
+    const fim = Date.now() + (TEMPO_ESTIMADO_HORAS * 60 * 60 * 1000);
 
     function atualizarTimer() {
       const restante = fim - Date.now();
@@ -190,10 +217,16 @@
         return;
       }
 
-      const min = Math.floor(restante / 60000);
-      const seg = Math.floor((restante % 60000) / 1000);
+      const horas = Math.floor(restante / (1000 * 60 * 60));
+      const minutos = Math.floor((restante % (1000 * 60 * 60)) / (1000 * 60));
+      const segundos = Math.floor((restante % (1000 * 60)) / 1000);
+
+      const hFormat = horas.toString().padStart(2, '0');
+      const mFormat = minutos.toString().padStart(2, '0');
+      const sFormat = segundos.toString().padStart(2, '0');
+
       document.getElementById('timer').innerText =
-        `⏱️ Tempo estimado: ${min}m ${seg.toString().padStart(2, '0')}s`;
+        `⏱️ Tempo restante: ${hFormat}h ${mFormat}m ${sFormat}s`;
     }
 
     setInterval(atualizarTimer, 1000);
