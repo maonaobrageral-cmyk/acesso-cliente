@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   
-  <!-- PROÍBE O NAVEGADOR DE GUARDAR O SITE NO CACHE -->
+  <!-- BLOQUEIO TOTAL DE CACHE NO NAVEGADOR -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
@@ -14,17 +14,25 @@
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
     html, body { height: 100vh; width: 100vw; overflow: hidden; background: linear-gradient(135deg, #e6f0fa 0%, #d1e3f8 100%); color: #333; }
     .container { height: 100%; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; transform: translateY(-2vh); }
+    
+    /* FOTO DE PERFIL */
     .profile-pic { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 4px solid #ffcc00; box-shadow: 0 10px 25px rgba(0, 86, 179, 0.2); animation: pulse 3s infinite; background-color: #fff; margin-bottom: 15px; }
     @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+    
+    /* TEXTOS */
     .content { max-width: 500px; }
     h1 { font-size: 24px; color: #0056b3; margin-bottom: 10px; line-height: 1.2; }
     p { font-size: 15px; line-height: 1.5; color: #444; margin-bottom: 10px; }
     .highlight { color: #0056b3; font-weight: 700; }
     .alert-text { color: #d9534f; font-weight: 700; margin-top: 10px; margin-bottom: 10px; font-size: 16px; }
+    
+    /* BARRA E CONTADOR */
     .progress-bar { width: 100%; max-width: 300px; height: 8px; background: #cbd6e2; border-radius: 10px; overflow: hidden; margin: 10px auto; }
     .progress { height: 100%; width: 0%; background: linear-gradient(90deg, #ffcc00, #f0b400); border-radius: 10px; animation: loading 5s infinite; }
     @keyframes loading { 0% { width: 5%; } 50% { width: 85%; } 100% { width: 5%; } }
     .timer { font-size: 14px; color: #0056b3; font-weight: 700; background: #ffffff; padding: 8px 15px; border-radius: 8px; display: inline-block; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
+    
+    /* BOTÃO WHATSAPP */
     .btn-whatsapp { display: inline-flex; align-items: center; justify-content: center; background-color: #25d366; color: white; text-decoration: none; padding: 12px 24px; border-radius: 50px; font-size: 16px; font-weight: bold; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); transition: transform 0.2s; }
     .btn-whatsapp:hover { transform: scale(1.05); }
     .btn-whatsapp svg { width: 22px; height: 22px; margin-right: 8px; fill: currentColor; }
@@ -32,7 +40,9 @@
 </head>
 <body>
   <div class="container">
-    <img src="file_00000000e7b4820eae64ccd78f20da50.png" alt="Logo" class="profile-pic">
+    <!-- A FOTO AGORA TEM UM ID PARA SER ATUALIZADA -->
+    <img id="fotoPerfil" src="file_00000000e7b4820eae64ccd78f20da50.png" alt="Logo" class="profile-pic">
+    
     <div class="content">
       <h1>Estamos em Manutenção</h1>
       <p>A empresa <span class="highlight">Marcondes Mão na Obra</span> está realizando uma atualização no sistema para continuar oferecendo a você um atendimento de excelência.</p>
@@ -51,7 +61,15 @@
 
   <script>
     // =======================================================
-    // 1. ATUALIZAÇÃO DO LINK DO WHATSAPP (A CADA 5 SEGUNDOS)
+    // 1. ATUALIZAÇÃO FORÇADA DA FOTO (ANTI-CACHE)
+    // =======================================================
+    // Isso engana o navegador, fazendo ele achar que a foto é nova toda vez.
+    const foto = document.getElementById('fotoPerfil');
+    const urlFoto = new URL(foto.src);
+    foto.src = urlFoto.origin + urlFoto.pathname + '?v=' + Date.now();
+
+    // =======================================================
+    // 2. ATUALIZAÇÃO DO LINK DO WHATSAPP (DIRETO DO ARQUIVO)
     // =======================================================
     function buscarNumeroAtualizado() {
       fetch('WhatsApp_index.html?v=' + Date.now(), { cache: 'no-store' })
@@ -63,44 +81,45 @@
           document.getElementById('linkWhatsApp').href = "https://wa.me/5512982159309";
         });
     }
-    buscarNumeroAtualizado(); // Busca assim que abre
-    setInterval(buscarNumeroAtualizado, 5000); // Verifica a cada 5 segundos
+    buscarNumeroAtualizado(); 
 
     // =======================================================
-    // 2. O "VIGIA" ANTI-CACHE (PARA ATUALIZAR A PÁGINA INTEIRA)
+    // 3. O VIGIA DE 5 SEGUNDOS (PARA O APLICATIVO)
     // =======================================================
-    // Se você trocar essa página de manutenção pelo aplicativo no GitHub,
-    // o cliente que estiver com a tela aberta vai receber a atualização sozinho.
-    
-    // Opção A: Recarrega a página a cada 2 minutos (120.000 milissegundos)
-    setTimeout(function() {
-        window.location.reload(true); // O "true" força buscar do servidor ignorando o cache
-    }, 120000);
-
-    // Opção B: Se o cliente sair do navegador (ir pro WhatsApp, por exemplo) 
-    // e voltar, ele atualiza na hora.
-    document.addEventListener("visibilitychange", function() {
-        if (document.visibilityState === "visible") {
-            // Se a aba voltou a ficar visível, verifica se o link do whats atualizou
-            buscarNumeroAtualizado(); 
-            // O trecho abaixo (opcional) recarrega a página toda se você quiser:
-            // window.location.reload(true); 
-        }
-    });
+    // Se você liberar o app, o cliente é redirecionado em 5s.
+    setInterval(function() {
+        window.location.reload(); 
+    }, 5000); 
 
     // =======================================================
-    // 3. CONTADOR DE 6 HORAS
+    // 4. CONTADOR DE 6 HORAS COM MEMÓRIA (NÃO RESETA AO ATUALIZAR)
     // =======================================================
-    const TEMPO_ESTIMADO_HORAS = 6;
-    const fim = Date.now() + (TEMPO_ESTIMADO_HORAS * 60 * 60 * 1000);
+    // Verifica se já existe um tempo salvo no celular do cliente
+    let fim = localStorage.getItem('fimManutencao');
+
+    // Se não existir, cria um novo de 6 horas e salva
+    if (!fim) {
+        fim = Date.now() + (6 * 60 * 60 * 1000);
+        localStorage.setItem('fimManutencao', fim);
+    } else {
+        fim = parseInt(fim); // Transforma o texto de volta em número
+    }
+
     function atualizarTimer() {
       const restante = fim - Date.now();
-      if (restante <= 0) { document.getElementById('timer').innerText = '⏳ Finalizando...'; return; }
+      
+      if (restante <= 0) { 
+          document.getElementById('timer').innerText = '⏳ Finalizando...'; 
+          return; 
+      }
+      
       const h = Math.floor(restante / (1000 * 60 * 60)).toString().padStart(2, '0');
       const m = Math.floor((restante % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
       const s = Math.floor((restante % (1000 * 60)) / 1000).toString().padStart(2, '0');
+      
       document.getElementById('timer').innerText = `⏱️ Tempo restante: ${h}h ${m}m ${s}s`;
     }
+    
     setInterval(atualizarTimer, 1000);
     atualizarTimer();
   </script>
