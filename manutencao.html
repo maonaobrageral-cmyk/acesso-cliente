@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -232,6 +233,8 @@
 
   <script>
     const FOTO_PADRAO = 'file_00000000e7b4820eae64ccd78f20da50.png';
+    const REPO_OFICIAL = 'maonaobrageral-cmyk/acesso-cliente';
+    const ARQUIVO_CONTROLE = 'fotos_de_WhatsApp.json';
     const ICONE_WHATSAPP = '<svg viewBox="0 0 24 24"><path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.127.554 4.195 1.606 6.026L.056 24l6.092-1.598c1.76.96 3.762 1.469 5.883 1.469 6.646 0 12.031-5.385 12.031-12.031S18.677 0 12.031 0zm0 22.013c-1.829 0-3.611-.492-5.166-1.423l-.37-.22-3.833 1.006 1.023-3.736-.242-.385a9.957 9.957 0 0 1-1.53-5.224c0-5.523 4.493-10.016 10.017-10.016 5.524 0 10.017 4.493 10.017 10.016 0 5.524-4.493 10.017-10.017 10.017zm5.502-7.502c-.301-.15-1.781-.879-2.056-.979-.276-.1-.476-.15-.677.15-.2.301-.777.979-.952 1.179-.175.2-.351.226-.652.075-.301-.15-1.272-.469-2.422-1.494-.896-.799-1.5-1.786-1.675-2.087-.175-.301-.019-.464.132-.613.136-.134.301-.351.451-.526.15-.175.2-.301.301-.501.1-.2.05-.376-.025-.526-.075-.15-.677-1.63-.927-2.231-.244-.586-.492-.507-.677-.516l-.577-.01c-.2 0-.526.075-.802.376-.276.301-1.053 1.029-1.053 2.509 0 1.48 1.078 2.91 1.228 3.11.15.2 2.121 3.239 5.137 4.542.718.31 1.278.495 1.715.634.721.229 1.378.197 1.897.12.578-.087 1.781-.728 2.032-1.431.251-.702.251-1.305.175-1.431-.075-.126-.276-.201-.577-.351z"/></svg>';
     const ICONE_CADEADO = '<svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>';
 
@@ -353,13 +356,53 @@
     }
     atualizarDataHoraRetorno();
 
+    async function lerControleSemCache() {
+      try {
+        const resApi = await fetch(
+          `https://api.github.com/repos/${REPO_OFICIAL}/contents/${ARQUIVO_CONTROLE}?t=${Date.now()}`,
+          {
+            cache: 'no-store',
+            headers: { 'Accept': 'application/vnd.github.v3+json' }
+          }
+        );
+        if (resApi.ok) {
+          const info = await resApi.json();
+          if (info && info.content) {
+            const decodificado = decodeURIComponent(escape(atob(info.content.replace(/\n/g, ''))));
+            const dados = JSON.parse(decodificado);
+            return Array.isArray(dados) ? dados[0] : dados;
+          }
+        }
+      } catch (eApi) {}
+
+      try {
+        const resLocal = await fetch(linkSemCache(ARQUIVO_CONTROLE), { cache: 'no-store' });
+        if (resLocal.ok) {
+          const dados = await resLocal.json();
+          return Array.isArray(dados) ? dados[0] : dados;
+        }
+      } catch (eLocal) {}
+
+      return null;
+    }
+
     async function sincronizarPainel() {
       try {
-        const res = await fetch(linkSemCache('fotos_de_WhatsApp.json'), { cache: 'no-store' });
-        if (!res.ok) return;
-        const dados = await res.json();
-        const item = Array.isArray(dados) ? dados[0] : dados;
+        const item = await lerControleSemCache();
         if (!item || typeof item !== 'object') return;
+
+        // Se você liberou o aplicativo no Painel Executivo e alguém abriu manutencao.html direto,
+        // redireciona automaticamente de volta para o aplicativo liberado.
+        const telaStr = String(item.tela || (item.manutencao ? 'manutencao' : 'aplicativo')).toLowerCase().trim();
+        if (!telaStr.includes('manut')) {
+          try {
+            localStorage.setItem('mmo_ultimo_estado_oficial_v1', 'Aplicativo.html');
+          } catch (e) {}
+          if (window.self === window.top) {
+            window.location.replace(linkSemCache('index.html'));
+          }
+          return;
+        }
 
         atualizarBotaoWhatsApp(item.whatsapp || '', item.whatsappBloqueado === true);
 
@@ -386,7 +429,7 @@
       const restante = fimAlvo - Date.now();
       const elTimer = document.getElementById('timer');
       if (restante <= 0) {
-        elTimer.innerText = '⏳ Concluindo liberação do sistema...';
+        elTimer.innerText = '⏳ Aguardando liberação final da equipe...';
         return;
       }
       const d = Math.floor(restante / (1000 * 60 * 60 * 24));
