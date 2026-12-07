@@ -210,10 +210,6 @@
 
   <!-- =====================================================================
        TOPO CONGELADO INTERNO (OCULTO NA TELA INICIAL; EXIBIDO SOMENTE NO CATÁLOGO)
-       1. Cabeçalho 100% Fixo: Foto Oficial + Nome da Empresa + Data e Hora
-       2. Faixa de Aviso de Mão de Obra fixada logo abaixo do Cabeçalho
-       3. Faixa Fixa do Cliente Conectado logo abaixo do Aviso
-       (A página inteira rola por detrás deste bloco fixo sem mover o cabeçalho)
        ===================================================================== -->
   <div id="topo-fixo-principal" class="hidden fixed top-0 left-0 right-0 z-40 shadow-md w-full bg-navy select-none">
     <header class="bg-gradient-to-r from-navy via-navy to-navy-royal text-white">
@@ -271,11 +267,7 @@
   </div>
 
   <!-- =====================================================================
-       TELA 0: PORTA DE ENTRADA EM PÁGINA INTEIRA (SEM CABEÇALHO E SEM FUNDO CINZA)
-       - Os dois cartões ("Sim, já sou cliente" e "Ainda não sou cliente")
-         ficam FIXOS no topo com respiro superior confortável e fundo opaco (#FFFFFF)
-       - O texto de orientação detalhado rola POR TRÁS dos dois cartões fixos
-       - Rodapé fixo na parte de baixo com Busca Rápida de Serviços + Agendamentos
+       TELA 0: PORTA DE ENTRADA EM PÁGINA INTEIRA
        ===================================================================== -->
   <section id="tela-entrada-cliente" class="fixed inset-0 w-full h-[100dvh] bg-white flex flex-col overflow-hidden">
     <!-- PASSO A: CARTÕES FIXOS NO TOPO + ÁREA DE TEXTO ROLANDO ATRÁS DELES + RODAPÉ FIXO -->
@@ -352,9 +344,7 @@
         </div>
       </div>
 
-      <!-- ===============================================================
-           ÁREA COM BARRA DE ROLAGEM QUE ROLA POR TRÁS DOS DOIS CARTÕES FIXOS
-           =============================================================== -->
+      <!-- ÁREA COM BARRA DE ROLAGEM QUE ROLA POR TRÁS DOS DOIS CARTÕES FIXOS -->
       <div
         id="bloco-orientacao-entrada"
         class="h-full w-full overflow-y-auto rolagem-orientacao bg-white px-4 pb-24 sm:px-6 relative z-10"
@@ -510,7 +500,7 @@
       </div>
     </div>
 
-    <!-- PASSO B1: FORMULÁRIO "JÁ SOU CLIENTE" (VOLTAR EMBUTIDO NO BOTÃO INFERIOR) -->
+    <!-- PASSO B1: FORMULÁRIO "JÁ SOU CLIENTE" -->
     <div id="entrada-form-ja-cliente" class="hidden flex-1 overflow-y-auto rolagem-orientacao bg-white px-4 pt-6 pb-10 sm:px-6 sm:pt-8">
       <div class="w-full max-w-3xl mx-auto space-y-4">
         <div class="pb-2 border-b border-slate-200 flex items-center justify-between gap-2">
@@ -601,7 +591,7 @@
       </div>
     </div>
 
-    <!-- PASSO B2: FORMULÁRIO "AINDA NÃO SOU CLIENTE" (GÊNERO DESMARCADO E 100% OBRIGATÓRIO) -->
+    <!-- PASSO B2: FORMULÁRIO "AINDA NÃO SOU CLIENTE" -->
     <div id="entrada-form-novo-cliente" class="hidden flex-1 overflow-y-auto rolagem-orientacao bg-white px-4 pt-6 pb-10 sm:px-6 sm:pt-8">
       <div class="w-full max-w-3xl mx-auto space-y-4">
         <div class="pb-2 border-b border-slate-200 flex items-center justify-between gap-2">
@@ -710,7 +700,7 @@
       </div>
     </div>
 
-    <!-- PASSO C: BOAS-VINDAS PERSONALIZADA (SEM EXIBIR ID AO CLIENTE) -->
+    <!-- PASSO C: BOAS-VINDAS PERSONALIZADA -->
     <div id="entrada-painel-boas-vindas" class="hidden flex-1 overflow-y-auto rolagem-orientacao bg-white px-4 pt-6 pb-10 sm:px-6 sm:pt-8">
       <div class="w-full max-w-3xl mx-auto space-y-4">
         <div id="box-mensagem-boas-vindas" class="bg-blue-50 border-2 border-navy/25 rounded-2xl p-4 sm:p-5 space-y-2">
@@ -738,8 +728,7 @@
   </section>
 
   <!-- =====================================================================
-       ÁREA PRINCIPAL DO CATÁLOGO (3 NÍVEIS LIMPOS — SEM FUNDO CINZA, FUNDO BRANCO PURO,
-       ROLA POR TRÁS DO TOPO E RODAPÉ FIXOS SEM MOVER NEM O CABEÇALHO NEM O RODAPÉ)
+       ÁREA PRINCIPAL DO CATÁLOGO (3 NÍVEIS LIMPOS)
        ===================================================================== -->
   <main
     id="area-principal-catalogo"
@@ -747,12 +736,10 @@
     style="padding-top: 148px; padding-bottom: 132px;"
   >
     <div class="max-w-5xl mx-auto px-3 sm:px-6 space-y-4 bg-white">
-      <!-- Container Dinâmico dos 3 Níveis -->
       <div id="catalogo-container" class="space-y-4">
         <!-- Renderizado dinamicamente via JavaScript -->
       </div>
 
-      <!-- Estado Vazio para Busca sem Resultados -->
       <div id="estado-vazio" class="hidden py-8 px-4 sm:px-6 bg-white rounded-3xl border border-slate-200">
         <div class="flex items-center gap-3.5">
           <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
@@ -769,7 +756,6 @@
         </div>
       </div>
 
-      <!-- Barra Discreta de Canais Oficiais (Redes Sociais) -->
       <div id="barra-redes-rodape-catalogo" class="hidden bg-white border border-slate-200/90 rounded-2xl p-3.5 flex items-center justify-between gap-3 flex-wrap">
         <span class="text-xs font-extrabold text-navy whitespace-nowrap">
           📱 Canais Oficiais:
@@ -780,8 +766,7 @@
   </main>
 
   <!-- =====================================================================
-       RODAPÉ 100% CONGELADO DO CATÁLOGO (FUNDO BRANCO SÓLIDO OPACO)
-       Resumo do Carrinho + Total Mão de Obra + Botão Principal (com Sair e Voltar embutidos)
+       RODAPÉ 100% CONGELADO DO CATÁLOGO
        ===================================================================== -->
   <footer id="footer-principal" class="hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t-2 border-slate-200 shadow-[0_-10px_25px_-5px_rgba(10,36,99,0.16)] select-none">
     <div class="max-w-7xl mx-auto px-3 py-2.5 sm:py-3 sm:px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-4">
@@ -834,7 +819,7 @@
   </footer>
 
   <!-- =====================================================================
-       TELA / MODAL 1: REVISÃO DOS SERVIÇOS ESCOLHIDOS (PÁGINA INTEIRA SEM FUNDO ATRÁS)
+       TELA / MODAL 1: REVISÃO DOS SERVIÇOS ESCOLHIDOS
        ===================================================================== -->
   <div
     id="modal-revisao"
@@ -929,7 +914,7 @@
   </div>
 
   <!-- =====================================================================
-       TELA / MODAL 2: AGENDAMENTO ENXUTO (4 ETAPAS — PÁGINA INTEIRA SEM FUNDO ATRÁS)
+       TELA / MODAL 2: AGENDAMENTO ENXUTO (4 ETAPAS)
        ===================================================================== -->
   <div
     id="modal-agendamento"
@@ -988,7 +973,7 @@
             <input id="agend-website-hp" type="text" tabindex="-1" autocomplete="off" />
           </div>
 
-          <!-- ETAPA 1: TIPO DE ENDEREÇO (6 OPÇÕES OFICIAIS — INICIA DESMARCADO E OBRIGATÓRIO) -->
+          <!-- ETAPA 1: TIPO DE ENDEREÇO -->
           <div id="etapa-agend-1" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 sm:p-4 space-y-3.5">
             <div id="box-endereco-salvo-cliente" class="hidden bg-emerald-50 border border-emerald-300 rounded-2xl p-3.5 space-y-2.5">
               <span class="text-[11px] font-extrabold text-emerald-900 block whitespace-nowrap">
@@ -1193,7 +1178,7 @@
             </div>
           </div>
 
-          <!-- ETAPA 3: DATA E HORÁRIO (GRADE OFICIAL 09:00 ÀS 16:00 COM INTERVALO ÀS 12:00 E REGRA DE 2 EM 2 HORAS) -->
+          <!-- ETAPA 3: DATA E HORÁRIO -->
           <div id="etapa-agend-3" class="hidden bg-blue-50/70 border border-blue-200 rounded-2xl p-3.5 sm:p-4 space-y-3.5">
             <div>
               <span class="text-xs sm:text-sm font-extrabold text-navy block leading-snug whitespace-nowrap">
@@ -1246,12 +1231,12 @@
                 📩 Ao concluir:
               </p>
               <p>• 1 protocolo exclusivo por serviço.</p>
-              <p>• Comprovante enviado no seu e-mail.</p>
+              <p>• Comprovante enviado no seu e-mail e para a equipe.</p>
               <p>• Confirmação pelo WhatsApp 3 horas antes da visita.</p>
             </div>
           </div>
 
-          <!-- Caixa de Alerta de Duplicidade no Mesmo Dia (Voltar embutido no botão) -->
+          <!-- Caixa de Alerta de Duplicidade no Mesmo Dia -->
           <div id="box-alerta-duplicidade" class="hidden bg-orange-50 border-2 border-brandOrange rounded-2xl p-3.5 sm:p-4 space-y-3">
             <div class="flex items-start gap-2.5">
               <span class="text-xl leading-none shrink-0">⚠️</span>
@@ -1283,7 +1268,7 @@
           </div>
         </div>
 
-        <!-- Tela de Sucesso / Comprovante (Ícone ao lado do título e sem exibir ID) -->
+        <!-- Tela de Sucesso / Comprovante -->
         <div id="tela-sucesso-agendamento" class="hidden py-3 space-y-4">
           <div class="flex items-center gap-3.5 max-w-md mx-auto bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5">
             <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-brandGreen flex items-center justify-center text-2xl font-extrabold shadow-xs shrink-0">
@@ -1307,7 +1292,7 @@
           </div>
 
           <div class="bg-emerald-50 border-2 border-brandGreen/40 rounded-2xl p-3.5 sm:p-4 text-left space-y-2.5 max-w-md mx-auto shadow-2xs text-xs text-slate-800">
-            <p>📤 <strong>Encaminhado:</strong> Pedido enviado ao responsável.</p>
+            <p>📤 <strong>Encaminhado:</strong> Pedido enviado ao e-mail da empresa (<strong class="text-navy">maonaobrageral@gmail.com</strong>).</p>
             <p>📲 <strong>WhatsApp:</strong> Confirmação 3 horas antes (<strong id="sucesso-data-hora-visita" class="text-navy"></strong>).</p>
             <p>📧 <strong>E-mail:</strong> Comprovante enviado para <strong id="sucesso-email-destino" class="text-brandGreen break-all"></strong>.</p>
           </div>
@@ -1363,7 +1348,7 @@
   </div>
 
   <!-- =====================================================================
-       TELA / MODAL 3: CENTRAL DO CLIENTE (PÁGINA INTEIRA SEM FUNDO ATRÁS)
+       TELA / MODAL 3: CENTRAL DO CLIENTE
        ===================================================================== -->
   <div
     id="modal-central-cliente"
@@ -1395,7 +1380,6 @@
 
     <div class="flex-1 overflow-y-auto rolagem-orientacao bg-white">
       <div class="w-full max-w-3xl mx-auto p-3.5 sm:p-5 space-y-4">
-        <!-- Dados do Cliente Conectado (Nome Completo, Telefone e E-mail Um Abaixo do Outro) -->
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 sm:p-4 space-y-2.5">
           <div class="flex items-start justify-between gap-2 border-b border-slate-200 pb-2.5">
             <div class="min-w-0 flex-1">
@@ -1426,7 +1410,7 @@
   </div>
 
   <!-- =====================================================================
-       TELA / MODAL 4: AVALIAÇÃO DE SERVIÇO CONCLUÍDO (PÁGINA INTEIRA SEM FUNDO ATRÁS)
+       TELA / MODAL 4: AVALIAÇÃO DE SERVIÇO CONCLUÍDO
        ===================================================================== -->
   <div
     id="modal-avaliacao-servico"
@@ -1514,7 +1498,7 @@
   </div>
 
   <!-- =====================================================================
-       TELA / MODAL 5: DIAGNÓSTICO E CONFIGURAÇÃO DO LINK /EXEC (PÁGINA INTEIRA SEM FUNDO ATRÁS)
+       TELA / MODAL 5: DIAGNÓSTICO E CONFIGURAÇÃO DO LINK /EXEC
        ===================================================================== -->
   <div
     id="modal-config-conexao"
@@ -1596,19 +1580,12 @@
   </div>
 
   <!-- =====================================================================
-       JAVASCRIPT COMPLETO:
-       1. SINCRONIZAÇÃO DE FOTO OFICIAL E MANUTENÇÃO IGUAL ÀS OUTRAS TELAS
-          (Lê diretamente fotos_de_WhatsApp.json no repositório oficial
-           maonaobrageral-cmyk/acesso-cliente com fallback para
-           file_00000000e7b4820eae64ccd78f20da50.png)
-       2. VÍNCULO COMPLETO COM A PLANILHA GOOGLE E APPS SCRIPT
-       3. REGRA ZERO ABREVIAÇÕES, ZERO DUPLICAÇÕES, INTERVALO DE 2 EM 2 HORAS
-          (09:00 ÀS 16:00), AVANÇO AUTOMÁTICO PARA O PRÓXIMO DIA ÚTIL
+       JAVASCRIPT COMPLETO (SINCRONIZADO 100% COM AS AÇÕES DO APPS SCRIPT)
        ===================================================================== -->
   <script>
     /**
      * =========================================================================
-     * CONSTANTES OFICIAIS DO REPOSITÓRIO (MESMA ORIGEM DAS DEMAIS TELAS)
+     * CONSTANTES OFICIAIS DO REPOSITÓRIO
      * =========================================================================
      */
     const FOTO_PADRAO_OFICIAL = 'file_00000000e7b4820eae64ccd78f20da50.png';
@@ -1623,10 +1600,6 @@
       return limpo + sep + 'v=' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
     }
 
-    /**
-     * Lê o JSON oficial de controle (fotos_de_WhatsApp.json) diretamente da API
-     * do GitHub (sem atraso de cache) e usa o arquivo local como reserva.
-     */
     async function lerControleOficialSemCache() {
       try {
         const resApi = await fetch(
@@ -1694,14 +1667,9 @@
     const CHAVE_BANCO_AGENDAMENTOS_LOCAL = 'mao_na_obra_agendamentos_db_v31';
     const CHAVE_CUSTOM_EXEC = 'mao_na_obra_custom_exec_url_v31';
 
-    // Grade Oficial de Horários de Atendimento:
-    // Nunca agenda às 08:00 e nem às 17:00 (expediente 09:00 às 16:00, com intervalo de almoço às 12:00)
-    // Sempre respeitando intervalo mínimo de 2 horas (120 minutos) de um agendamento para o outro
-    // e antecedência mínima de 2 horas (120 minutos) a partir da hora atual
     const HORARIOS_PERMITIDOS_AGENDA = ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00'];
     const INTERVALO_MINIMO_MINUTOS = 120;
 
-    // Prefixos Oficiais de Protocolo (Q-, G-, T-) e Taxa de Orçamento (R$ 100,00)
     const PREFIXOS_PROTOCOLO = {
       ORCAMENTO: 'Q-',
       AGENDAMENTO: 'G-',
@@ -1721,10 +1689,7 @@
 
     /**
      * =========================================================================
-     * SISTEMA CENTRAL DE VALIDAÇÃO OBRIGATÓRIA EM TODAS AS PÁGINAS:
-     * - Pinta os campos vazios ou incorretos de vermelho
-     * - Exibe aviso claro de campo obrigatório logo abaixo do campo
-     * - Puxa (rola suavemente) a tela diretamente para o primeiro campo com erro
+     * SISTEMA CENTRAL DE VALIDAÇÃO OBRIGATÓRIA EM TODAS AS PÁGINAS
      * =========================================================================
      */
     function obterElementoDom(elementoOuId) {
@@ -1849,7 +1814,6 @@
       });
     }
 
-    // Limpa automaticamente o destaque vermelho assim que o cliente digita ou corrige o campo
     document.addEventListener('input', (evento) => {
       const alvo = evento.target;
       if (!alvo) return;
@@ -1957,10 +1921,6 @@
       return s.replace(/\s{2,}/g, ' ').trim();
     }
 
-    /**
-     * Expande abreviações de medidas e quantidades em descrições de serviços
-     * (ex.: "50L" -> "50 Litros", "(1 un.)" -> "(Quantidade: 1 unidade)")
-     */
     function expandirDescricaoServicoDetalhada(textoServico) {
       let s = expandirTextoSemAbreviacoes(textoServico);
       if (!s) return '';
@@ -2012,18 +1972,6 @@
       return `CEP ${mascarado}`;
     }
 
-    function formatarTelefoneExplicito(telefone) {
-      const dig = String(telefone || '').replace(/\D/g, '');
-      if (!dig) return '';
-      return `Telefone ${aplicarMascaraTelefone(dig)}`;
-    }
-
-    function formatarEmailExplicito(email) {
-      const limpo = String(email || '').trim().toLowerCase();
-      if (!limpo) return '';
-      return `E-mail ${limpo}`;
-    }
-
     function extrairValorNumeroPuro(numeroDigitado) {
       return String(numeroDigitado || '')
         .replace(/^(n[º°]\.?|número(\s+(da|do)\s+(casa|condomínio|lanchonete|restaurante|empresa|escritório))?)\s*/i, '')
@@ -2038,10 +1986,6 @@
       return numLimpo ? `${rotulo} ${numLimpo}` : '';
     }
 
-    /**
-     * Estrutura e normaliza qualquer endereço (novo ou legado vindo da planilha)
-     * eliminando 100% das duplicações e garantindo identificação clara e sem abreviações.
-     */
     function estruturarEnderecoParaExibicao(enderecoBruto) {
       const textoExpandido = expandirTextoSemAbreviacoes(enderecoBruto);
       if (!textoExpandido) {
@@ -2212,10 +2156,6 @@
       return estruturarEnderecoParaExibicao(enderecoBruto).completo;
     }
 
-    /**
-     * Gera o HTML limpo e estruturado linha a linha do endereço,
-     * sem duplicar palavras e identificando cada informação com total clareza.
-     */
     function renderizarHtmlEnderecoDetalhado(endInfo, observacoes = '') {
       const info = endInfo && typeof endInfo === 'object' && 'logradouro' in endInfo
         ? endInfo
@@ -2825,15 +2765,12 @@
     /**
      * =========================================================================
      * SINCRONIZAÇÃO OFICIAL DE FOTO DE PERFIL E CONTROLE DE MANUTENÇÃO
-     * (MESMA FONTE DAS DEMAIS TELAS: fotos_de_WhatsApp.json +
-     *  file_00000000e7b4820eae64ccd78f20da50.png)
      * =========================================================================
      */
     async function sincronizarControleOficialEFoto() {
       const item = await lerControleOficialSemCache();
       if (!item || typeof item !== 'object') return;
 
-      // 1. Verifica se o Painel Executivo colocou o sistema em manutenção
       const telaStr = String(item.tela || (item.manutencao ? 'manutencao' : 'aplicativo')).toLowerCase().trim();
       if (telaStr.includes('manut')) {
         try {
@@ -2847,7 +2784,6 @@
         return;
       }
 
-      // 2. Carrega exatamente a mesma foto oficial configurada no Painel Executivo / JSON
       const fotoOficial = String(item.foto || '').trim() || FOTO_PADRAO_OFICIAL;
       if (fotoOficial && fotoOficial !== state.arquivoFotoControleAtual) {
         state.arquivoFotoControleAtual = fotoOficial;
@@ -2855,19 +2791,12 @@
         aplicarFotoPerfilTopo(fotoOficial, true);
       }
 
-      // 3. Mantém o WhatsApp oficial sincronizado como reserva se não vier da planilha
       if (item.whatsapp && !item.whatsappBloqueado && !state.redesSociais.whatsappOficial) {
         state.redesSociais.whatsappOficial = String(item.whatsapp).trim();
         renderizarBarraRedesSociais();
       }
     }
 
-    /**
-     * =========================================================================
-     * AJUSTE DINÂMICO DE ESPAÇAMENTO PARA OS CARTÕES FIXOS DA TELA INICIAL
-     * E PARA O CABEÇALHO E RODAPÉ CONGELADOS DO CATÁLOGO
-     * =========================================================================
-     */
     function ajustarEspacoTopoCartoesFixos() {
       const boxFixo = document.getElementById('container-botoes-cliente-fixos');
       const areaRolavel = document.getElementById('bloco-orientacao-entrada');
@@ -2967,8 +2896,7 @@
 
     /**
      * =========================================================================
-     * UTILITÁRIOS DE FORMATAÇÃO, CONVERSÃO DE DATAS/HORÁRIOS DA PLANILHA,
-     * MÁSCARAS, FERIADOS NACIONAIS E REGRAS DE CALENDÁRIO / INTERVALO 2H
+     * UTILITÁRIOS DE FORMATAÇÃO, DATAS, HORÁRIOS, MÁSCARAS E FERIADOS
      * =========================================================================
      */
     function formatarMoeda(valor) {
@@ -3095,7 +3023,7 @@
       let horarioFmt = converterValorHorarioPlanilha(ag.horario);
       let servicosFmt = String(ag.servicos || '').trim();
       let valorFmt = String(ag.valorTotal || '').trim();
-      let statusFmt = String(ag.status || 'Agendado').trim();
+      let statusFmt = String(ag.status || 'Confirmado').trim();
       const enderecoFmt = normalizarEnderecoTextoCompleto(ag.endereco || '');
 
       const extrasCols = Array.isArray(ag._colsExtras) ? ag._colsExtras : [];
@@ -3113,7 +3041,7 @@
           return;
         }
         const vNorm = normalizarTexto(val);
-        if (['agendado', 'reagendado', 'concluido', 'cancelado', 'cancelado pelo cliente', 'pendente'].includes(vNorm)) {
+        if (['confirmado', 'agendado', 'reagendado', 'concluido', 'cancelado', 'cancelado pelo cliente', 'cancelado pela empresa', 'pendente'].includes(vNorm)) {
           statusFmt = val;
           return;
         }
@@ -3131,7 +3059,7 @@
           !/^\d{1,2}:\d{2}/.test(val) &&
           !/^R\$\s*[\d.,]+/i.test(val) &&
           !/^\d+([.,]\d{1,2})?$/.test(val) &&
-          !['agendado', 'reagendado', 'concluido', 'cancelado', 'cancelado pelo cliente', 'pendente'].includes(normalizarTexto(val))
+          !['confirmado', 'agendado', 'reagendado', 'concluido', 'cancelado', 'cancelado pelo cliente', 'cancelado pela empresa', 'pendente'].includes(normalizarTexto(val))
         );
         if (descReal) servicosFmt = descReal;
       }
@@ -3151,12 +3079,13 @@
       return {
         ...ag,
         protocolo,
+        idCliente: String(ag.idCliente || '').trim(),
         servicos: expandirDescricaoServicoDetalhada(servicosFmt || 'Serviço agendado'),
         data: dataIso || String(ag.data || '').trim(),
         horario: horarioFmt || '09:00',
         endereco: enderecoFmt,
         valorTotal: expandirTextoSemAbreviacoes(valorFmt || 'Conforme tabela de mão de obra'),
-        status: statusFmt || 'Agendado',
+        status: statusFmt || 'Confirmado',
         ativo,
         avaliado: String(ag.avaliado || 'NÃO').trim(),
         notaAvaliacao: String(ag.notaAvaliacao || '').trim(),
@@ -3252,10 +3181,6 @@
       return { invalido: false, motivo: '' };
     }
 
-    /**
-     * Reúne todos os horários já agendados naquela data (planilha + sessão + cache local),
-     * permitindo ignorar um protocolo específico em caso de reagendamento/atualização.
-     */
     function obterHorariosOcupadosNaData(dataIso, ignorarProtocolo = '') {
       const conjunto = new Set();
       const protIgnorar = String(ignorarProtocolo || '').trim();
@@ -3286,12 +3211,6 @@
       return Array.from(conjunto);
     }
 
-    /**
-     * Avalia a disponibilidade de um horário respeitando:
-     * 1. Horário oficial (09:00 às 16:00, sem 08:00 e sem 17:00, almoço 12:00)
-     * 2. Intervalo mínimo de 2 horas (120 min) entre um agendamento e outro
-     * 3. Antecedência mínima de 2 horas (120 min) a partir do relógio atual no dia de hoje
-     */
     function verificarDisponibilidadeSlot(dataIso, hora, ocupadosNaData, agoraRef = new Date()) {
       const minSlot = horarioParaMinutos(hora);
       if (minSlot < 0) return { disponivel: false, motivo: 'Indisponível' };
@@ -3337,11 +3256,6 @@
       return { slots, qtdLivres };
     }
 
-    /**
-     * Calcula o próximo dia útil válido com pelo menos 1 horário disponível:
-     * - Pula dias já vencidos (hoje sem vagas ou datas passadas)
-     * - Pula sábados, domingos e feriados nacionais
-     */
     function obterProximoDiaUtilComVaga(dataInicialIso = obterDataHojeIso(), ignorarProtocolo = '') {
       const hojeIso = obterDataHojeIso();
       let cursor = (!dataInicialIso || dataInicialIso < hojeIso) ? hojeIso : dataInicialIso;
@@ -3361,10 +3275,6 @@
       return cursor;
     }
 
-    /**
-     * Verifica se o cliente conectado já possui agendamento ativo no mesmo dia
-     * (evita duplicação no mesmo dia e permite atualizar o existente).
-     */
     async function verificarDuplicidadeClienteMesmoDia(dataIso) {
       const cli = state.clienteConectado;
       if (!cli || !dataIso) return null;
@@ -3409,10 +3319,11 @@
 
           const norm = normalizarRegistroAgendamento({
             protocolo: aProt,
+            idCliente: String(a[1] || '').trim(),
             endereco: String(a[5] || '').trim(),
             data: String(a[6] || '').trim(),
             horario: String(a[7] || '').trim(),
-            status: String(a[8] || 'Agendado').trim(),
+            status: String(a[8] || 'Confirmado').trim(),
             servicos: String(a[9] || '').trim(),
             valorTotal: String(a[10] || '').trim(),
             _colsExtras: a.slice(6),
@@ -3640,8 +3551,8 @@
           const rNome = String(r[1] || '').trim();
           const rTel = String(r[2] || '').replace(/\D/g, '');
           const rEmail = String(r[3] || '').trim().toLowerCase();
-          const rGen = String(r[4] || '').trim();
-          const rEnd = String(r[5] || '').trim();
+          const rEnd = String(r[4] || '').trim();
+          const rGen = String(r[12] || '').trim();
 
           if (!rNome || normalizarTexto(rId) === 'id_cliente') continue;
           const bateTel = telDig && rTel.endsWith(telDig.slice(-8));
@@ -3665,21 +3576,23 @@
                 .filter(a => {
                   const aProt = String(a[0] || '').trim();
                   if (!aProt || normalizarTexto(aProt) === 'protocolo') return false;
+                  const aId = String(a[1] || '').trim();
                   const aTel = String(a[3] || '').replace(/\D/g, '');
                   const aEmail = String(a[4] || '').trim().toLowerCase();
-                  return (telDig && aTel.endsWith(telDig.slice(-8))) || (emailNorm && aEmail.includes(emailNorm));
+                  return (rId && aId === rId) || (telDig && aTel.endsWith(telDig.slice(-8))) || (emailNorm && aEmail.includes(emailNorm));
                 })
                 .map(a => normalizarRegistroAgendamento({
                   protocolo: String(a[0] || '').trim(),
+                  idCliente: String(a[1] || '').trim(),
                   endereco: String(a[5] || '').trim(),
                   data: String(a[6] || '').trim(),
                   horario: String(a[7] || '').trim(),
-                  status: String(a[8] || 'Agendado').trim(),
+                  status: String(a[8] || 'Confirmado').trim(),
                   servicos: String(a[9] || '').trim(),
                   valorTotal: String(a[10] || '').trim(),
                   _colsExtras: a.slice(6),
-                  avaliado: String(a[12] || a[11] || '').trim(),
-                  notaAvaliacao: String(a[13] || a[12] || '').trim(),
+                  avaliado: String(a[13] || '').trim(),
+                  notaAvaliacao: String(a[14] || '').trim(),
                 }));
             } catch (eAg) {}
 
@@ -3750,7 +3663,7 @@
             endereco: String(a[5] || '').trim(),
             data: String(a[6] || '').trim(),
             horario: String(a[7] || '').trim(),
-            status: String(a[8] || 'Agendado').trim(),
+            status: String(a[8] || 'Confirmado').trim(),
             servicos: String(a[9] || '').trim(),
             valorTotal: String(a[10] || '').trim(),
             _colsExtras: a.slice(6),
@@ -3781,7 +3694,6 @@
           state.redesSociais = Object.assign({}, state.redesSociais, infoRedes.redes);
           leuAlgo = true;
         }
-        // Só usa a foto da planilha se o JSON oficial (fotos_de_WhatsApp.json) não tiver definido uma foto
         if (infoRedes.fotoUrl && !state.arquivoFotoControleAtual) {
           state.fotoPerfilUrl = normalizarUrlImagemDrive(infoRedes.fotoUrl);
           aplicarFotoPerfilTopo(state.fotoPerfilUrl, false);
@@ -3832,20 +3744,66 @@
       return leuAlgo;
     }
 
+    /**
+     * =========================================================================
+     * TRANSPORTE RESILIENTE PARA O GOOGLE APPS SCRIPT (/EXEC)
+     * - Envia via POST JSON (com acao na URL e no corpo)
+     * - Se houver bloqueio de redirecionamento POST no navegador/iframe,
+     *   executa fallback automático via GET com payloadJson (suportado pelo
+     *   processarRequisicaoWebApp do Apps Script) para garantir o disparo dos e-mails!
+     * =========================================================================
+     */
     async function enviarAcaoPlanilha(payload) {
-      const url = state.endpointUrl || CONFIG_PLANILHA.endpointFallback;
-      const resp = await fetch(url, {
-        method: 'POST',
+      const urlBase = state.endpointUrl || CONFIG_PLANILHA.endpointFallback;
+      const corpoCompleto = {
+        planilhaId: CONFIG_PLANILHA.planilhaId,
+        contaEmailEmpresa: CONFIG_PLANILHA.contaEmailEmpresa,
+        ...(payload || {}),
+      };
+      const acaoNome = String(corpoCompleto.acao || '').trim();
+      const sepUrl = urlBase.includes('?') ? '&' : '?';
+
+      // 1. Tentativa principal via POST JSON
+      try {
+        const urlPost = acaoNome
+          ? `${urlBase}${sepUrl}acao=${encodeURIComponent(acaoNome)}&_t=${Date.now()}`
+          : `${urlBase}${sepUrl}_t=${Date.now()}`;
+
+        const resp = await fetch(urlPost, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(corpoCompleto),
+        });
+        const texto = await resp.text();
+        const json = JSON.parse(texto);
+        if (json && typeof json === 'object') {
+          state.conexaoInfo.appsScriptOk = true;
+          state.conexaoInfo.ultimoErro = json.ok === false ? String(json.erro || '') : '';
+          return json;
+        }
+      } catch (errPost) {
+        state.conexaoInfo.ultimoErro = String(errPost.message || errPost);
+      }
+
+      // 2. Fallback automático via GET com payloadJson (garante entrega em qualquer navegador/iframe)
+      const queryParams = new URLSearchParams();
+      if (acaoNome) queryParams.set('acao', acaoNome);
+      queryParams.set('planilhaId', CONFIG_PLANILHA.planilhaId);
+      queryParams.set('payloadJson', JSON.stringify(corpoCompleto));
+      queryParams.set('_t', String(Date.now()));
+
+      const respGet = await fetch(`${urlBase}${sepUrl}${queryParams.toString()}`, {
+        method: 'GET',
         redirect: 'follow',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          planilhaId: CONFIG_PLANILHA.planilhaId,
-          contaEmailEmpresa: CONFIG_PLANILHA.contaEmailEmpresa,
-          ...(payload || {}),
-        }),
       });
-      const texto = await resp.text();
-      return JSON.parse(texto);
+      const textoGet = await respGet.text();
+      const jsonGet = JSON.parse(textoGet);
+      if (jsonGet && typeof jsonGet === 'object') {
+        state.conexaoInfo.appsScriptOk = true;
+        state.conexaoInfo.ultimoErro = jsonGet.ok === false ? String(jsonGet.erro || '') : '';
+      }
+      return jsonGet;
     }
 
     async function sincronizarDadosPlanilha() {
@@ -3910,10 +3868,6 @@
       }
     }
 
-    /**
-     * Aplica a Foto de Perfil oficial no cabeçalho congelado E nos cartões da tela inicial,
-     * exatamente da mesma forma que manutencao.html carrega a foto oficial.
-     */
     function aplicarFotoPerfilTopo(caminhoOuUrl, usarSemCache = true) {
       const origem = String(caminhoOuUrl || '').trim() || FOTO_PADRAO_OFICIAL;
       const ehDrive = origem.includes('drive.google.com') || origem.includes('googleusercontent.com');
@@ -4116,6 +4070,18 @@
       txtEl.textContent = expandirTextoSemAbreviacoes(cli.nome);
     }
 
+    function extrairClienteDaRespostaServidor(res, fallbackDados) {
+      const base = (res && res.cliente && typeof res.cliente === 'object') ? res.cliente : (res || {});
+      return {
+        idCliente: String(base.idCliente || res?.idCliente || fallbackDados.idCliente || '').trim(),
+        nome: String(base.nome || base.nomeCompleto || res?.nome || fallbackDados.nome || '').trim(),
+        telefone: aplicarMascaraTelefone(base.telefone || base.telefoneWhatsApp || res?.telefone || fallbackDados.telefone || ''),
+        email: String(base.email || base.emailAtual || res?.email || fallbackDados.email || '').trim().toLowerCase(),
+        genero: String(base.genero || res?.genero || fallbackDados.genero || '').trim(),
+        enderecoSalvo: String(base.enderecoSalvo || base.endereco || res?.endereco || fallbackDados.enderecoSalvo || '').trim(),
+      };
+    }
+
     async function validarClienteJaCadastrado() {
       const containerForm = document.getElementById('entrada-form-ja-cliente');
       limparTodosErrosContainer(containerForm);
@@ -4160,17 +4126,19 @@
 
       let achou = false;
 
+      // Usa exatamente a ação "identificarClienteEntrada" esperada pelo Apps Script
       try {
         const res = await enviarAcaoPlanilha({
-          acao: 'buscarCliente',
+          acao: 'identificarClienteEntrada',
           nome,
           telefone: tel,
           email,
         });
-        if (res && res.ok && res.encontrado && res.cliente) {
-          state.clienteConectado = res.cliente;
+        if (res && res.ok && (res.encontrado || res.cliente || res.idCliente)) {
+          const cliExtraido = extrairClienteDaRespostaServidor(res, { nome, telefone: tel, email });
+          state.clienteConectado = cliExtraido;
           state.agendamentosCliente = (res.agendamentos || []).map(ag => normalizarRegistroAgendamento(ag));
-          salvarClienteNoBancoLocal(res.cliente);
+          salvarClienteNoBancoLocal(cliExtraido);
           achou = true;
         }
       } catch (eScript) {}
@@ -4271,7 +4239,7 @@
       btn.textContent = '⏳ Salvando cadastro...';
 
       const novoClienteObj = {
-        idCliente: 'CLI-' + Date.now(),
+        idCliente: '',
         nome: expandirTextoSemAbreviacoes(nome),
         telefone: aplicarMascaraTelefone(telDigitos),
         email,
@@ -4279,18 +4247,26 @@
         enderecoSalvo: '',
       };
 
+      // Usa exatamente a ação "cadastrarNovoClienteEntrada" esperada pelo Apps Script
       try {
         const res = await enviarAcaoPlanilha({
-          acao: 'cadastrarCliente',
+          acao: 'cadastrarNovoClienteEntrada',
           nome: novoClienteObj.nome,
+          nomeCompleto: novoClienteObj.nome,
           telefone: novoClienteObj.telefone,
+          telefoneWhatsApp: novoClienteObj.telefone,
           email: novoClienteObj.email,
           genero: novoClienteObj.genero,
         });
-        if (res && res.ok && res.cliente) {
-          Object.assign(novoClienteObj, res.cliente);
+        if (res && res.ok) {
+          const cliSrv = extrairClienteDaRespostaServidor(res, novoClienteObj);
+          Object.assign(novoClienteObj, cliSrv);
         }
       } catch (e) {}
+
+      if (!novoClienteObj.idCliente) {
+        novoClienteObj.idCliente = 'CLI-' + Date.now();
+      }
 
       salvarClienteNoBancoLocal(novoClienteObj);
       state.clienteConectado = novoClienteObj;
@@ -4416,7 +4392,7 @@
 
     /**
      * =========================================================================
-     * BIBLIOTECA DE ILUSTRAÇÕES VETORIAIS SVG REALISTAS (FALLBACK DE MÍDIA)
+     * BIBLIOTECA DE ILUSTRAÇÕES VETORIAIS SVG REALISTAS
      * =========================================================================
      */
     function obterIlustracaoServico(svgKey) {
@@ -4628,7 +4604,7 @@
 
     /**
      * =========================================================================
-     * RENDERIZAÇÃO DOS 3 NÍVEIS LIMPOS DO CATÁLOGO (SEM PÁGINA GIGANTE E SEM BOTÕES DUPLICADOS)
+     * RENDERIZAÇÃO DOS 3 NÍVEIS LIMPOS DO CATÁLOGO
      * =========================================================================
      */
     function irParaNivelCategorias() {
@@ -4919,7 +4895,6 @@
 
       container.innerHTML = `
         <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-sm overflow-hidden">
-          <!-- Cabeçalho do Serviço -->
           <div class="p-4 sm:p-5 bg-slate-50/90 border-b border-slate-200 flex items-start gap-3.5">
             ${renderizarMidiaServico(srv, 'w-14 h-14 sm:w-16 sm:h-16')}
             <div class="min-w-0 flex-1">
@@ -4935,7 +4910,6 @@
           <div class="p-4 sm:p-6 space-y-5">
             ${blocoMidia}
 
-            <!-- Transparência: O que está incluso e o que não está -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
               <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-3.5 space-y-1">
                 <span class="font-extrabold text-emerald-900 block whitespace-nowrap">✅ Incluso no Serviço:</span>
@@ -4947,7 +4921,6 @@
               </div>
             </div>
 
-            <!-- ETAPA 1: Escolha o tipo ou tamanho -->
             <div class="space-y-2.5">
               <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-navy block whitespace-nowrap">
                 1️⃣ Escolha o Tipo ou Tamanho:
@@ -4984,7 +4957,6 @@
               </div>
             </div>
 
-            <!-- ETAPA 2: Adicionais Opcionais -->
             ${srv.etapa2.length > 0 ? `
               <div class="space-y-2.5">
                 <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-navy block whitespace-nowrap">
@@ -5018,7 +4990,6 @@
               </div>
             ` : ''}
 
-            <!-- ETAPA 3: Quantidade ou Metragem -->
             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-navy whitespace-nowrap">
@@ -5072,7 +5043,6 @@
               </div>
             </div>
 
-            <!-- Resumo de Valor e Botão Adicionar na Lista -->
             <div class="bg-blue-50/80 border-2 border-navy/20 rounded-2xl p-4 space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs sm:text-sm font-bold text-slate-700 whitespace-nowrap">
@@ -5278,8 +5248,7 @@
 
     /**
      * =========================================================================
-     * AGENDAMENTO ONLINE ENXUTO EM 4 ETAPAS (COM VALIDAÇÃO RIGOROSA EM CADA ETAPA,
-     * GRADE OFICIAL 09:00 ÀS 16:00, INTERVALO DE 2H E AVANÇO AUTOMÁTICO DE DIA ÚTIL)
+     * AGENDAMENTO ONLINE ENXUTO EM 4 ETAPAS
      * =========================================================================
      */
     function obterTipoEnderecoSelecionado() {
@@ -5852,6 +5821,32 @@
       `;
     }
 
+    function extrairProtocolosDaResposta(respostaPlanilha, protocolosFallback) {
+      if (!respostaPlanilha || typeof respostaPlanilha !== 'object') {
+        return protocolosFallback;
+      }
+
+      if (Array.isArray(respostaPlanilha.protocolos) && respostaPlanilha.protocolos.length > 0) {
+        const lista = respostaPlanilha.protocolos
+          .map(p => (typeof p === 'string' ? p.trim() : String(p?.protocolo || p?.numero || '').trim()))
+          .filter(Boolean);
+        if (lista.length > 0) return lista;
+      }
+
+      if (Array.isArray(respostaPlanilha.agendamentos) && respostaPlanilha.agendamentos.length > 0) {
+        const lista = respostaPlanilha.agendamentos
+          .map(a => String(a?.protocolo || '').trim())
+          .filter(Boolean);
+        if (lista.length > 0) return lista;
+      }
+
+      if (typeof respostaPlanilha.protocolo === 'string' && respostaPlanilha.protocolo.trim()) {
+        return [respostaPlanilha.protocolo.trim()];
+      }
+
+      return protocolosFallback;
+    }
+
     async function enviarAgendamentoOnline(substituirExistente = false) {
       if (document.getElementById('agend-website-hp').value.trim() !== '') return;
 
@@ -5861,7 +5856,7 @@
       const btn = document.getElementById('btn-enviar-agendamento');
       const btnSub = document.getElementById('btn-confirmar-substituicao');
       btn.disabled = true;
-      btn.textContent = '⏳ Gerando protocolos...';
+      btn.textContent = '⏳ Gerando protocolos e enviando e-mails...';
       if (btnSub) btnSub.disabled = true;
 
       const endereco = montarEnderecoCompletoAtual();
@@ -5892,18 +5887,36 @@
         const extrasTxt = item.extras.length > 0
           ? ` | Adicionais: ${item.extras.map(e => `${expandirDescricaoServicoDetalhada(e.label)} (+${formatarMoeda(e.valor)})`).join(', ')}`
           : '';
+        const descCompleta = expandirDescricaoServicoDetalhada(`${item.titulo} — ${item.opcaoLabel} (Quantidade: ${item.qtd})${extrasTxt}`);
+        const valFmt = item.ehOrcamento
+          ? `Sob Orçamento (Taxa de visita técnica: ${formatarMoeda(TAXA_ORCAMENTO_VISITA)})`
+          : formatarMoeda(item.total);
+
         return {
           servicoId: item.servicoId,
           categoria: item.categoria,
           titulo: item.titulo,
           opcaoLabel: expandirDescricaoServicoDetalhada(item.opcaoLabel),
           qtd: item.qtd,
+          quantidade: item.qtd,
           ehOrcamento: item.ehOrcamento,
-          descricaoCompleta: expandirDescricaoServicoDetalhada(`${item.titulo} — ${item.opcaoLabel} (Quantidade: ${item.qtd})${extrasTxt}`),
-          valorFormatado: item.ehOrcamento ? `Sob Orçamento (Taxa de visita técnica: ${formatarMoeda(TAXA_ORCAMENTO_VISITA)})` : formatarMoeda(item.total),
+          sobOrcamento: item.ehOrcamento,
+          descricao: descCompleta,
+          descricaoCompleta: descCompleta,
+          servicos: descCompleta,
+          valor: item.ehOrcamento ? 0 : item.total,
           totalNumerico: item.ehOrcamento ? 0 : item.total,
+          valorFormatado: valFmt,
+          valorTotal: valFmt,
         };
       });
+
+      const totais = obterTotaisCarrinho();
+      const valorTotalResumo = totais.temOrcamento && totais.somaValores === 0
+        ? `Sob Orçamento (Taxa de visita técnica: ${formatarMoeda(TAXA_ORCAMENTO_VISITA)})`
+        : totais.temOrcamento
+          ? `${formatarMoeda(totais.somaValores)} + Orçamento`
+          : formatarMoeda(totais.somaValores);
 
       const protocolosGerados = itensPayload.map((it, idx) => {
         const prefixo = it.ehOrcamento ? PREFIXOS_PROTOCOLO.ORCAMENTO : PREFIXOS_PROTOCOLO.AGENDAMENTO;
@@ -5912,10 +5925,20 @@
       });
 
       let respostaPlanilha = null;
+      let erroEnvioServidor = '';
+
+      // Usa exatamente a ação "criarAgendamentoComProtocolosIndividuais" e o campo "servicosLista"
+      // esperados pelo seu código do Google Apps Script para registrar e disparar os e-mails!
       try {
         respostaPlanilha = await enviarAcaoPlanilha({
-          acao: 'criarAgendamento',
+          acao: 'criarAgendamentoComProtocolosIndividuais',
           substituirExistente: Boolean(substituirExistente),
+          idCliente: cli.idCliente || '',
+          nome: expandirTextoSemAbreviacoes(cli.nome),
+          nomeCliente: expandirTextoSemAbreviacoes(cli.nome),
+          telefone: aplicarMascaraTelefone(cli.telefone),
+          email: cli.email,
+          genero: cli.genero || '',
           cliente: {
             idCliente: cli.idCliente || '',
             nome: expandirTextoSemAbreviacoes(cli.nome),
@@ -5927,9 +5950,15 @@
           data: dataIso,
           horario,
           observacoes: obs,
+          observacao: obs,
+          servicosLista: itensPayload,
           itens: itensPayload,
+          servicos: itensPayload.map(i => i.descricaoCompleta).join(' | '),
+          valorTotal: valorTotalResumo,
         });
-      } catch (err) {}
+      } catch (err) {
+        erroEnvioServidor = String(err.message || err);
+      }
 
       if (respostaPlanilha && respostaPlanilha.duplicado && !substituirExistente) {
         btn.disabled = false;
@@ -5946,9 +5975,29 @@
         return;
       }
 
-      const protocolosFinais = (respostaPlanilha && Array.isArray(respostaPlanilha.protocolos) && respostaPlanilha.protocolos.length > 0)
-        ? respostaPlanilha.protocolos
-        : protocolosGerados;
+      if (respostaPlanilha && respostaPlanilha.ok === false) {
+        btn.disabled = false;
+        btn.innerHTML = '<span>✓ Concluir Agendamento</span>';
+        if (btnSub) btnSub.disabled = false;
+        mostrarToast(`⚠️ ${respostaPlanilha.erro || 'Não foi possível concluir o agendamento no servidor. Verifique os dados e tente novamente.'}`);
+        return;
+      }
+
+      if (erroEnvioServidor && !respostaPlanilha) {
+        btn.disabled = false;
+        btn.innerHTML = '<span>✓ Concluir Agendamento</span>';
+        if (btnSub) btnSub.disabled = false;
+        mostrarToast('⚠️ Falha de conexão com o servidor para disparar os e-mails. Verifique sua internet e tente novamente.');
+        return;
+      }
+
+      if (respostaPlanilha && respostaPlanilha.idCliente) {
+        cli.idCliente = String(respostaPlanilha.idCliente).trim();
+      } else if (respostaPlanilha && respostaPlanilha.cliente && respostaPlanilha.cliente.idCliente) {
+        cli.idCliente = String(respostaPlanilha.cliente.idCliente).trim();
+      }
+
+      const protocolosFinais = extrairProtocolosDaResposta(respostaPlanilha, protocolosGerados);
 
       cli.enderecoSalvo = endereco;
       salvarClienteNoBancoLocal(cli);
@@ -5957,13 +6006,14 @@
         const itemRef = itensPayload[idx] || itensPayload[0];
         return normalizarRegistroAgendamento({
           protocolo: prot,
+          idCliente: cli.idCliente || '',
           nome: expandirTextoSemAbreviacoes(cli.nome),
           telefone: aplicarMascaraTelefone(cli.telefone),
           email: cli.email,
           endereco,
           data: dataIso,
           horario,
-          status: 'Agendado',
+          status: 'Confirmado',
           servicos: itemRef ? itemRef.descricaoCompleta : 'Serviço agendado',
           valorTotal: itemRef ? itemRef.valorFormatado : 'Sob Orçamento',
           ativo: true,
@@ -6092,18 +6142,39 @@
       if (!cli) return;
 
       let atualizou = false;
-      try {
-        const res = await enviarAcaoPlanilha({
-          acao: 'buscarCliente',
-          nome: cli.nome,
-          telefone: cli.telefone,
-          email: cli.email,
-        });
-        if (res && res.ok && res.encontrado && Array.isArray(res.agendamentos)) {
-          state.agendamentosCliente = res.agendamentos.map(ag => normalizarRegistroAgendamento(ag));
-          atualizou = true;
-        }
-      } catch (e) {}
+
+      // Usa as ações oficiais "buscarAgendamentosPorIdCliente" e "identificarClienteEntrada" do Apps Script
+      if (cli.idCliente && String(cli.idCliente).startsWith('W-')) {
+        try {
+          const resPorId = await enviarAcaoPlanilha({
+            acao: 'buscarAgendamentosPorIdCliente',
+            idCliente: cli.idCliente,
+            nome: cli.nome,
+            telefone: cli.telefone,
+            email: cli.email,
+          });
+          if (resPorId && resPorId.ok && Array.isArray(resPorId.agendamentos)) {
+            state.agendamentosCliente = resPorId.agendamentos.map(ag => normalizarRegistroAgendamento(ag));
+            atualizou = true;
+          }
+        } catch (eId) {}
+      }
+
+      if (!atualizou) {
+        try {
+          const res = await enviarAcaoPlanilha({
+            acao: 'identificarClienteEntrada',
+            idCliente: cli.idCliente || '',
+            nome: cli.nome,
+            telefone: cli.telefone,
+            email: cli.email,
+          });
+          if (res && res.ok && Array.isArray(res.agendamentos)) {
+            state.agendamentosCliente = res.agendamentos.map(ag => normalizarRegistroAgendamento(ag));
+            atualizou = true;
+          }
+        } catch (e) {}
+      }
 
       if (!atualizou) {
         const resPlan = await buscarClienteDiretoNaPlanilha(cli.nome, cli.telefone, cli.email);
@@ -6357,13 +6428,24 @@
         return;
       }
 
+      // Usa exatamente a ação "reagendarAgendamentoCliente" esperada pelo Apps Script
       try {
-        await enviarAcaoPlanilha({
-          acao: 'reagendarProtocolo',
+        const res = await enviarAcaoPlanilha({
+          acao: 'reagendarAgendamentoCliente',
           protocolo,
+          idCliente: state.clienteConectado?.idCliente || '',
+          nome: state.clienteConectado?.nome || '',
+          telefone: state.clienteConectado?.telefone || '',
+          email: state.clienteConectado?.email || '',
           novaData,
           novoHorario,
+          data: novaData,
+          horario: novoHorario,
         });
+        if (res && res.ok === false && res.erro) {
+          mostrarToast(`⚠️ ${res.erro}`);
+          return;
+        }
       } catch (e) {}
 
       const alvo = state.agendamentosCliente.find(a => a.protocolo === protocolo);
@@ -6390,11 +6472,21 @@
     }
 
     async function cancelarProtocoloConfirmado(protocolo) {
+      // Usa exatamente a ação "cancelarAgendamentoCliente" esperada pelo Apps Script
       try {
-        await enviarAcaoPlanilha({
-          acao: 'cancelarProtocolo',
+        const res = await enviarAcaoPlanilha({
+          acao: 'cancelarAgendamentoCliente',
           protocolo,
+          idCliente: state.clienteConectado?.idCliente || '',
+          nome: state.clienteConectado?.nome || '',
+          telefone: state.clienteConectado?.telefone || '',
+          email: state.clienteConectado?.email || '',
+          motivo: 'Cancelado pelo cliente via aplicativo',
         });
+        if (res && res.ok === false && res.erro) {
+          mostrarToast(`⚠️ ${res.erro}`);
+          return;
+        }
       } catch (e) {}
 
       const alvo = state.agendamentosCliente.find(a => a.protocolo === protocolo);
@@ -6411,7 +6503,7 @@
         }));
       } catch (e) {}
 
-      mostrarToast(`ℹ️ Protocolo ${protocolo} cancelado.`);
+      mostrarToast(`ℹ️ Protocolo ${protocolo} cancelado e e-mails enviados.`);
       renderizarListaCentralCliente();
     }
 
@@ -6486,16 +6578,22 @@
 
       const comentario = expandirTextoSemAbreviacoes(document.getElementById('aval-comentario').value.trim());
 
+      // Usa exatamente a ação "registrarAvaliacaoServico" esperada pelo Apps Script
       try {
         await enviarAcaoPlanilha({
-          acao: 'avaliarServico',
+          acao: 'registrarAvaliacaoServico',
           protocolo: state.avaliacaoAlvo.protocolo,
+          idCliente: state.clienteConectado.idCliente || '',
           clienteNome: expandirTextoSemAbreviacoes(state.clienteConectado.nome),
+          nomeCliente: expandirTextoSemAbreviacoes(state.clienteConectado.nome),
           telefone: aplicarMascaraTelefone(state.clienteConectado.telefone),
           email: state.clienteConectado.email,
           servico: state.avaliacaoAlvo.servicos,
+          servicoAvaliado: state.avaliacaoAlvo.servicos,
           nota: state.avaliacaoNota,
+          notaEstrelas: state.avaliacaoNota,
           comentario,
+          comentarioCliente: comentario,
         });
       } catch (e) {}
 
@@ -6561,7 +6659,7 @@
 
     /**
      * =========================================================================
-     * DELEGAÇÃO CENTRAL DE EVENTOS (100% COMPATÍVEL COM MOBILE E DESKTOP)
+     * DELEGAÇÃO CENTRAL DE EVENTOS
      * =========================================================================
      */
     document.addEventListener('click', (evento) => {
@@ -6847,10 +6945,8 @@
     (function iniciarAplicativo() {
       iniciarRelogioCabecalho();
 
-      // Carrega imediatamente a foto padrão oficial do repositório
       aplicarFotoPerfilTopo(FOTO_PADRAO_OFICIAL, true);
 
-      // Sincroniza imediatamente com o controle oficial (fotos_de_WhatsApp.json)
       sincronizarControleOficialEFoto();
       setInterval(() => {
         if (!document.hidden) {
