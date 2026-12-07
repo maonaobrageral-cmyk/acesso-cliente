@@ -1,14 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>Marcondes Mão na Obra</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     html, body, iframe {
       width: 100%;
       height: 100vh;
@@ -16,54 +17,185 @@
       border: none;
       display: block;
       overflow: hidden;
-      background-color: #e6f0fa;
+      background-color: #0f172a;
+    }
+
+    /* Tela de verificação rápida antes de liberar qualquer página (impede piscar e voltar ao normal) */
+    #telaVerificacao {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(160deg, #0f172a 0%, #004494 55%, #0056b3 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      gap: 14px;
+      transition: opacity 0.25s ease;
+    }
+    #telaVerificacao.oculto {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border: 4px solid rgba(255, 255, 255, 0.22);
+      border-top-color: #facc15;
+      border-radius: 50%;
+      animation: girar 0.8s linear infinite;
+    }
+    @keyframes girar {
+      to { transform: rotate(360deg); }
+    }
+    .texto-verif {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      letter-spacing: 0.2px;
     }
   </style>
 </head>
 <body>
+  <!-- Tela de carregamento inicial enquanto confirma o estado real no GitHub -->
+  <div id="telaVerificacao">
+    <div class="spinner"></div>
+    <span class="texto-verif">Conectando ao sistema...</span>
+  </div>
+
   <iframe id="telaSistema" title="Marcondes Mão na Obra" allow="geolocation; camera; microphone; clipboard-write; autoplay"></iframe>
 
   <script>
+    /**
+     * =========================================================================
+     * CONTROLADOR PRINCIPAL DE ESTADO (INDEX.HTML)
+     * - Consulta diretamente a API oficial do GitHub (sem cache de CDN) e usa
+     *   o JSON local como reserva, garantindo que ao atualizar (F5) ou limpar
+     *   o cache do navegador o estado salvo no Painel Executivo permaneça ativo.
+     * - Nunca assume "aplicativo" antes de receber a confirmação oficial.
+     * =========================================================================
+     */
     const ARQUIVO_APP = "Aplicativo.html";
     const ARQUIVO_MANUT = "manutencao.html";
     const ARQUIVO_CONTROLE = "fotos_de_WhatsApp.json";
+    const REPO_OFICIAL = "maonaobrageral-cmyk/acesso-cliente";
+    const CHAVE_ULTIMO_ESTADO = "mmo_ultimo_estado_oficial_v1";
 
     const iframe = document.getElementById('telaSistema');
+    const telaVerificacao = document.getElementById('telaVerificacao');
+
     let arquivoAtual = "";
     let conteudoAtual = "";
+    let primeiraCargaConcluida = false;
 
     function semCache(arquivo) {
       const sep = arquivo.includes('?') ? '&' : '?';
-      return arquivo + sep + 'v=' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      return arquivo + sep + 'v=' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    /**
+     * Busca o JSON de controle sem cache de servidor:
+     * 1º Tenta direto na API do GitHub (atualiza no mesmo segundo em que o Painel salva)
+     * 2º Se a API atingir limite de requisições, tenta o arquivo JSON do GitHub Pages
+     */
+    async function obterEstadoControleOficial() {
+      // 1. Consulta direta à API do GitHub (sem atraso de cache do GitHub Pages)
+      try {
+        const resApi = await fetch(
+          `https://api.github.com/repos/${REPO_OFICIAL}/contents/${ARQUIVO_CONTROLE}?t=${Date.now()}`,
+          {
+            cache: 'no-store',
+            headers: { 'Accept': 'application/vnd.github.v3+json' }
+          }
+        );
+        if (resApi.ok) {
+          const info = await resApi.json();
+          if (info && info.content) {
+            const decodificado = decodeURIComponent(escape(atob(info.content.replace(/\n/g, ''))));
+            const dados = JSON.parse(decodificado);
+            const item = Array.isArray(dados) ? dados[0] : dados;
+            if (item && typeof item === 'object') {
+              return item;
+            }
+          }
+        }
+      } catch (eApi) {}
+
+      // 2. Fallback: leitura direta do arquivo JSON hospedado no GitHub Pages
+      try {
+        const resLocal = await fetch(semCache(ARQUIVO_CONTROLE), {
+          cache: 'no-store',
+          headers: {
+            'Cache-Control': 'no-cache, no-store, must-revalidate',
+            'Pragma': 'no-cache'
+          }
+        });
+        if (resLocal.ok) {
+          const dados = await resLocal.json();
+          const item = Array.isArray(dados) ? dados[0] : dados;
+          if (item && typeof item === 'object') {
+            return item;
+          }
+        }
+      } catch (eLocal) {}
+
+      return null;
+    }
+
+    function extrairDestinoDoItem(item) {
+      if (!item || typeof item !== 'object') return null;
+      const telaStr = String(item.tela || (item.manutencao ? 'manutencao' : 'aplicativo')).toLowerCase().trim();
+      return telaStr.includes('manut') ? ARQUIVO_MANUT : ARQUIVO_APP;
     }
 
     async function verificarPainel() {
-      let destino = ARQUIVO_APP;
+      const itemControle = await obterEstadoControleOficial();
+      let destino = extrairDestinoDoItem(itemControle);
 
-      // 1. Lê a decisão salva pelo seu Painel de Controle em fotos_de_WhatsApp.json
-      try {
-        const res = await fetch(semCache(ARQUIVO_CONTROLE), {
-          cache: 'no-store',
-          headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate', 'Pragma': 'no-cache' }
-        });
-        if (res.ok) {
-          const dados = await res.json();
-          const item = Array.isArray(dados) ? dados[0] : dados;
-          if (item && item.tela && String(item.tela).toLowerCase().includes('manut')) {
-            destino = ARQUIVO_MANUT;
-          }
+      if (destino) {
+        // Grava o último estado confirmado no navegador como segurança extra
+        try {
+          localStorage.setItem(CHAVE_ULTIMO_ESTADO, destino);
+        } catch (e) {}
+      } else {
+        // Se houver oscilação momentânea de internet, mantém o último estado confirmado
+        // (nunca derruba a manutenção para o aplicativo por falha de rede)
+        let estadoSalvo = "";
+        try {
+          estadoSalvo = localStorage.getItem(CHAVE_ULTIMO_ESTADO) || "";
+        } catch (e) {}
+
+        if (arquivoAtual) {
+          destino = arquivoAtual;
+        } else if (estadoSalvo === ARQUIVO_MANUT || estadoSalvo === ARQUIVO_APP) {
+          destino = estadoSalvo;
+        } else {
+          destino = ARQUIVO_APP;
         }
-      } catch (e) {}
+      }
 
-      // 2. Se mudou entre Manutenção e Aplicativo, troca na hora
+      // Se houve mudança entre Manutenção e Aplicativo (ou primeira abertura), carrega imediatamente
       if (destino !== arquivoAtual) {
         arquivoAtual = destino;
         conteudoAtual = "";
+        iframe.onload = () => {
+          if (!primeiraCargaConcluida) {
+            primeiraCargaConcluida = true;
+            telaVerificacao.classList.add('oculto');
+          }
+        };
         iframe.src = semCache(arquivoAtual);
         return;
       }
 
-      // 3. Se você editou algo dentro do arquivo aberto, atualiza também
+      // Garante que a tela de verificação some mesmo se o iframe já estiver carregado
+      if (!primeiraCargaConcluida) {
+        primeiraCargaConcluida = true;
+        telaVerificacao.classList.add('oculto');
+      }
+
+      // Se você atualizou o código HTML do arquivo atualmente aberto, recarrega automaticamente
       try {
         const resArq = await fetch(semCache(arquivoAtual), { cache: 'no-store' });
         if (resArq.ok) {
