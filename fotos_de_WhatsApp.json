@@ -1,8 +1,8 @@
 {
-  "tela": "manutencao",
+  "tela": "aplicativo",
   "tempoHoras": 6,
-  "inicioManutencao": 1797017553697,
-  "fimManutencao": 1797039153697,
+  "inicioManutencao": 1797404089443,
+  "fimManutencao": 1797425689443,
   "whatsapp": "00000000000000000",
   "whatsappBloqueado": false,
   "foto": "file_00000000e7b4820eae64ccd78f20da50.png"
