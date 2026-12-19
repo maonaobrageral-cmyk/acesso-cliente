@@ -2878,7 +2878,7 @@ function abrirConfigCores() {
       <button type="button" class="btn" onclick="salvarNovaSenha()">Salvar senha</button>
     </div>`);
 
-  requestAnimationFrame(() => requestAnimationFrame(ajustarTextosModal));
+requestAnimationFrame(() => requestAnimationFrame(ajustarTextosModal));
 }
 function atualizarRotuloCor(idInput, idSpan) { const i = document.getElementById(idInput), s = document.getElementById(idSpan); if (i && s) s.textContent = i.value; }
 function aplicarCoresModal() {
@@ -2951,7 +2951,14 @@ function linkSemCacheManutencao(caminho) {
 
 function manutencaoEstaAtiva() { try { return localStorage.getItem(CHAVE_MNT_ATIVA) === '1'; } catch (e) { return false; } }
 function manutencaoEstaEmOverrideManual() { try { return localStorage.getItem(CHAVE_MNT_OVERRIDE) === '1'; } catch (e) { return false; } }
-function obterHorasManutencao() { try { return Math.max(1, Math.min(720, parseInt(localStorage.getItem(CHAVE_MNT_HORAS), 10) || 6)); } catch (e) { return 6; } }
+
+function obterHorasManutencao() {
+  try {
+    const v = parseFloat(String(localStorage.getItem(CHAVE_MNT_HORAS)).replace(',', '.'));
+    return Math.max(0.0001, Math.min(720, isNaN(v) ? 6 : v));
+  } catch (e) { return 6; }
+}
+
 function obterWhatsappManutencao() { try { return (localStorage.getItem(CHAVE_MNT_ZAP) || '').trim(); } catch (e) { return ''; } }
 function whatsappManutencaoBloqueado() { try { return localStorage.getItem(CHAVE_MNT_ZAP_BLOQ) !== '0'; } catch (e) { return true; } }
 
@@ -3034,9 +3041,20 @@ function ajustarTextosModal() {
 }
 
 function formatarDuracaoManutencao(horas) {
-  const h = parseInt(horas, 10) || 6;
+  const h = parseFloat(String(horas).replace(',', '.'));
+  if (!Number.isFinite(h) || h <= 0) return '6 horas';
+
+  if (h < 1 / 60) {
+    const seg = Math.max(1, Math.round(h * 3600));
+    return seg === 1 ? '1 segundo' : `${seg} segundos`;
+  }
+  if (h < 1) {
+    const min = Math.max(1, Math.round(h * 60));
+    return min === 1 ? '1 minuto' : `${min} minutos`;
+  }
+
   if (h === 1) return '1 hora';
-  if (h < 24) return `${h} horas`;
+  if (h < 24) return `${Number.isInteger(h) ? h : h.toFixed(2)} horas`;
   if (h === 24) return '24 horas (1 dia)';
   if (h === 48) return '48 horas (2 dias)';
   if (h === 72) return '72 horas (3 dias)';
@@ -3056,7 +3074,7 @@ function formatarDuracaoManutencao(horas) {
     return `${dias} dias (${h} horas)`;
   }
   const dias = Math.floor(h / 24);
-  const restoHoras = h % 24;
+  const restoHoras = Math.round(h % 24);
   return `${dias} ${dias === 1 ? 'dia' : 'dias'} e ${restoHoras}h`;
 }
 
@@ -3144,7 +3162,12 @@ function atualizarTimerManutencao() {
   const restante = fimAlvo - Date.now();
   let texto = '';
   if (restante <= 0) {
-    texto = '⏳ Aguardando liberação final da equipe...';
+    try {
+      localStorage.setItem(CHAVE_MNT_ATIVA, '0');
+      localStorage.removeItem(CHAVE_MNT_FIM);
+    } catch (e) {}
+    aplicarEstadoManutencao();
+    return;
   } else {
     const d = Math.floor(restante / (1000 * 60 * 60 * 24));
     const h = String(Math.floor((restante % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
@@ -3155,7 +3178,7 @@ function atualizarTimerManutencao() {
       : `⏱️ Tempo restante para o app voltar: ${h}h ${m}m ${s}s`;
   }
   elTimer.textContent = texto;
-  const formato = (restante <= 0 ? 'fim' : (texto.length + ':' + elTimer.clientWidth));
+  const formato = (texto.length + ':' + elTimer.clientWidth);
   if (formato !== mntUltimoFormatoTimer || (elTimer.clientWidth > 0 && elTimer.scrollWidth > elTimer.clientWidth + 1)) {
     mntUltimoFormatoTimer = formato;
     ajustarElementoLinhaUnica(elTimer, 7.5, false, 0);
@@ -3225,7 +3248,12 @@ async function sincronizarControleRemotoManutencao(forcarSync) {
 
     const telaStr = String(item.tela || (item.manutencao ? 'manutencao' : 'aplicativo')).toLowerCase().trim();
     const ativaRemota = telaStr.includes('manut');
-    const horasRemota = Math.max(1, Math.min(720, parseInt(item.tempoHoras, 10) || 6));
+
+    const horasRemota = (() => {
+      const v = parseFloat(String(item.tempoHoras).replace(',', '.'));
+      return Math.max(0.0001, Math.min(720, isNaN(v) ? 6 : v));
+    })();
+
     const fimRemoto = (item.fimManutencao && Number(item.fimManutencao) > 0) ? Number(item.fimManutencao) : 0;
     const zapRemoto = typeof item.whatsapp === 'string' ? item.whatsapp.trim() : '';
     const zapBloqRemoto = item.whatsappBloqueado === true;
@@ -3280,7 +3308,11 @@ function salvarManutencaoModal() {
   const ativa = !!(document.getElementById('cfg-mnt-ativa') && document.getElementById('cfg-mnt-ativa').checked);
   const horasEl = document.getElementById('cfg-mnt-horas');
   const zapEl = document.getElementById('cfg-mnt-zap');
-  const horas = Math.max(1, Math.min(720, parseInt(horasEl ? horasEl.value : 6, 10) || 6));
+
+  const bruto = horasEl ? String(horasEl.value).replace(',', '.') : '6';
+  const num = parseFloat(bruto);
+  const horas = Math.max(0.0001, Math.min(720, isNaN(num) ? 6 : num));
+
   const zap = (zapEl ? zapEl.value : '').trim();
   const zapBloq = !!(document.getElementById('cfg-mnt-zap-bloq') && document.getElementById('cfg-mnt-zap-bloq').checked);
 
@@ -3360,4 +3392,4 @@ sincronizarControleRemotoManutencao(false);
 </script>
 </body>
 </html>
-
+  
